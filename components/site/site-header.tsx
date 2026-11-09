@@ -11,6 +11,7 @@ const navItems = [
   { href: '/concesiones', label: 'Concesiones' },
   { href: '/evidencia', label: 'La evidencia' },
   { href: '/exigimos', label: 'Lo que exigimos' },
+  { href: '/galeria', label: 'Galería' },
   { href: '/#noticias', label: 'Noticias' },
   { href: '/quienes-somos', label: '¿Quiénes somos?' },
 ]
