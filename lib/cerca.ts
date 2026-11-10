@@ -91,9 +91,11 @@ export function poligonosProvisionales(): PoligonoProvisional[] {
 }
 
 export type ResultadoCerca = PoligonoProvisional & {
-  /** Distancia en km al BORDE del polígono provisional (0 si estás dentro). */
+  /** Distancia en km al BORDE del polígono (0 si estás dentro). */
   distanciaKm: number
   dentro: boolean
+  /** true si la distancia se calculó con el polígono real del shapefile ANM */
+  geometriaReal: boolean
   minCarro: number
   minBus: number
 }
@@ -101,9 +103,97 @@ export type ResultadoCerca = PoligonoProvisional & {
 const VEL_CARRO = 30 // km/h urbano
 const VEL_BUS = 18 // km/h urbano
 
-/** Ranking de cercanía de una ubicación a todos los expedientes. */
-export function calcularCercania(usuario: LatLng): ResultadoCerca[] {
-  return poligonosProvisionales()
+/** Distancia mínima desde un punto al anillo de un polígono GeoJSON (km),
+ *  incluyendo prueba punto-dentro (ray casting). */
+function distanciaAPoligono(
+  usuario: LatLng,
+  anilloGeo: number[][], // [[lon, lat], …] formato GeoJSON
+): { distanciaKm: number; dentro: boolean } {
+  const anillo = anilloGeo.map(([lon, lat]) => ({ x: lat, y: lon }))
+  const u = { x: usuario[0], y: usuario[1] }
+
+  // punto-en-polígono (ray casting)
+  let dentro = false
+  for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) {
+    const a = anillo[i]
+    const b = anillo[j]
+    if (a.y > u.y !== b.y > u.y && u.x < ((b.x - a.x) * (u.y - a.y)) / (b.y - a.y) + a.y) {
+      dentro = !dentro
+    }
+  }
+  if (dentro) return { distanciaKm: 0, dentro: true }
+
+  // distancia mínima punto-segmento (lon corregido por cos(latitud))
+  const cosLat = Math.cos((u.x * Math.PI) / 180)
+  let minDeg = Infinity
+  for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) {
+    const a = { x: anillo[i].x, y: anillo[i].y * cosLat }
+    const b = { x: anillo[j].x, y: anillo[j].y * cosLat }
+    const p = { x: u.x, y: u.y * cosLat }
+    const dx = b.x - a.x
+    const dy = b.y - a.y
+    const len2 = dx * dx + dy * dy
+    let t = len2 === 0 ? 0 : ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2
+    t = Math.max(0, Math.min(1, t))
+    const ex = a.x + t * dx - p.x
+    const ey = a.y + t * dy - p.y
+    minDeg = Math.min(minDeg, Math.sqrt(ex * ex + ey * ey))
+  }
+  return { distanciaKm: minDeg * 111.32, dentro: false }
+}
+
+type FeatureReal = {
+  properties: {
+    id: string
+    codigo: string
+    titular: string
+    titulo_estado: string
+    area_ha: number
+    minerales: string
+    minerales_grupo: string
+    fecha_radicacion: string | null
+    activo: boolean
+  }
+  geometry: { type: 'Polygon'; coordinates: number[][][] }
+}
+
+/** Ranking de cercanía de una ubicación a todos los expedientes.
+ *  Con `geoReal` usa los POLÍGONOS REALES del shapefile ANM (9-nov-2026);
+ *  sin él, cae a los círculos provisionales. */
+export function calcularCercania(
+  usuario: LatLng,
+  geoReal?: { type: 'FeatureCollection'; features: FeatureReal[] } | null,
+): ResultadoCerca[] {
+  const provisionales = poligonosProvisionales()
+
+  if (geoReal?.features?.length) {
+    return geoReal.features
+      .map((f) => {
+        const id = f.properties.id
+        const p = provisionales.find((x) => x.id === id)
+        const cuenca = concessions.find((c) => c.id === id)?.rivers[0] ?? 'Cauca'
+        const { distanciaKm, dentro } = distanciaAPoligono(usuario, f.geometry.coordinates[0])
+        return {
+          id,
+          nombre: f.properties.codigo,
+          estado: f.properties.titulo_estado,
+          cuenca,
+          hectareas: f.properties.area_ha,
+          traslape: p?.traslape,
+          center: p?.center ?? concessions.find((c) => c.id === id)?.position ?? usuario,
+          radioMetros: 0,
+          poligono: [],
+          distanciaKm,
+          dentro,
+          geometriaReal: true,
+          minCarro: Math.round((distanciaKm / VEL_CARRO) * 60),
+          minBus: Math.round((distanciaKm / VEL_BUS) * 60),
+        }
+      })
+      .sort((a, b) => a.distanciaKm - b.distanciaKm)
+  }
+
+  return provisionales
     .map((p) => {
       const alCentro = haversineKm(usuario, p.center)
       const distanciaKm = Math.max(0, alCentro - p.radioMetros / 1000)
@@ -111,6 +201,7 @@ export function calcularCercania(usuario: LatLng): ResultadoCerca[] {
         ...p,
         distanciaKm,
         dentro: distanciaKm === 0,
+        geometriaReal: false,
         minCarro: Math.round((distanciaKm / VEL_CARRO) * 60),
         minBus: Math.round((distanciaKm / VEL_BUS) * 60),
       }

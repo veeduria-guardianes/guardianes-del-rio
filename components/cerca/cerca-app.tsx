@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight,
   Bus,
@@ -15,6 +15,7 @@ import {
   PenLine,
 } from 'lucide-react'
 import type { LatLng } from '@/lib/mapa-data'
+import { cargarPoligonos, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
 import {
   FUENTE,
   NOTA_METODOLOGICA,
@@ -155,8 +156,17 @@ export function CercaApp() {
   const [nombreUbicacion, setNombreUbicacion] = useState('')
   const [copiado, setCopiado] = useState(false)
   const [generandoPng, setGenerandoPng] = useState(false)
+  const [poligonosReales, setPoligonosReales] = useState<GeoJSONConcesiones | null>(null)
 
-  const resultados = useMemo(() => (usuario ? calcularCercania(usuario) : []), [usuario])
+  // Polígonos REALES del shapefile ANM (una descarga por visita, solo al servidor propio)
+  useEffect(() => {
+    cargarPoligonos().then(setPoligonosReales)
+  }, [])
+
+  const resultados = useMemo(
+    () => (usuario ? calcularCercania(usuario, poligonosReales) : []),
+    [usuario, poligonosReales],
+  )
   const masCercana = resultados[0]
 
   function usarTexto(nombre: string) {
