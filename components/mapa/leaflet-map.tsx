@@ -177,35 +177,37 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           </Polygon>
         ))}
 
-      {/* Los trazos manuales de los 4 ríos se retiraron: el mapa base OSM
-          dibuja los cauces con claridad. Solo el Cauca conserva su etiqueta
-          (el usuario la pidió explícitamente); Molino, Pisojé y Las Piedras
-          quedan sin etiqueta. */}
+      {/* El nombre de cada río aparece solo cuando el cursor pasa encima
+          del cauce (tooltip sticky del polígono/fila inferior). */}
       {activeLayers.rios &&
-        rivers
-          .filter((river) => river.id === 'cauca')
-          .map((river) => {
-            const n = expedientesPorRio(river.name.replace('Río ', ''))
-            return (
-              <Marker
-                key={`${river.id}-etiqueta`}
-                position={puntoMedio(river.path)}
-                icon={rioEtiqueta(river.name, n)}
-                interactive
-                zIndexOffset={-800}
-                eventHandlers={{
-                  click: (e) => {
-                    L.popup()
-                      .setLatLng(e.latlng)
-                      .setContent(
-                        `<b>${river.name}</b><br/>${river.rol}${n > 0 ? `<br/><b>${n} expediente${n > 1 ? 's' : ''} minero${n > 1 ? 's' : ''} sobre su cuenca</b>` : ''}`,
-                      )
-                      .openOn(e.target._map)
-                  },
-                }}
-              />
-            )
-          })}
+        rivers.map((river) => {
+          const n = expedientesPorRio(river.name.replace('Río ', ''))
+          return (
+            <Polyline
+              key={`${river.id}-hover`}
+              positions={river.path}
+              pathOptions={{
+                color: 'transparent',
+                weight: 18,
+                opacity: 0,
+                lineCap: 'round',
+              }}
+              interactive
+            >
+              <Tooltip sticky>
+                <b>{river.name}</b>
+                <br />
+                {river.rol}
+                {n > 0 && (
+                  <>
+                    <br />
+                    <b>{n} expediente{n > 1 ? 's' : ''} minero{n > 1 ? 's' : ''} sobre su cuenca</b>
+                  </>
+                )}
+              </Tooltip>
+            </Polyline>
+          )
+        })}
 
       {activeLayers.protegidas &&
         protectedZones.map((zone) => (
