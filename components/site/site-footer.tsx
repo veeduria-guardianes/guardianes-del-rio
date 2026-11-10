@@ -1,22 +1,25 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Logo } from '@/components/site/logo'
-import { FACEBOOK, WHATSAPP } from '@/lib/contacto'
+import { FACEBOOK } from '@/lib/contacto'
 
 const menu = [
   { href: '/mapa', label: 'Mapa del Agua' },
   { href: '/concesiones', label: 'Concesiones' },
   { href: '/evidencia', label: 'La evidencia' },
   { href: '/exigimos', label: 'Lo que exigimos' },
+  { href: '/pacto', label: 'Pacto por el Agua' },
+  { href: '/galeria', label: 'Galería' },
   { href: '/#noticias', label: 'Noticias' },
   { href: '/quienes-somos', label: '¿Quiénes somos?' },
   { href: '/sumate', label: 'Súmate' },
 ]
 
-// Redes oficiales de la veeduría (Facebook) + WhatsApp de contacto.
+// Canales oficiales + páginas de transparencia (ver /redes).
 const redes = [
+  { href: '/redes', label: 'Canales oficiales' },
   { href: FACEBOOK, label: 'Facebook', externa: true },
-  { href: WHATSAPP, label: 'WhatsApp', externa: true },
+  { href: '/privacidad', label: 'Privacidad' },
 ]
 
 export function SiteFooter() {
@@ -55,18 +58,24 @@ export function SiteFooter() {
           >
             veeduriaguardianesdelriocauca@gmail.com
           </a>
-          <p className="mt-5 text-surface/75">Síguenos</p>
+          <p className="mt-5 text-surface/75">Síguenos y verifica</p>
           <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-2">
             {redes.map((red) => (
               <li key={red.label}>
-                <a
-                  href={red.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-surface/85 hover:text-surface hover:underline"
-                >
-                  {red.label}
-                </a>
+                {'externa' in red && red.externa ? (
+                  <a
+                    href={red.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-surface/85 hover:text-surface hover:underline"
+                  >
+                    {red.label}
+                  </a>
+                ) : (
+                  <Link href={red.href} className="text-surface/85 hover:text-surface hover:underline">
+                    {red.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

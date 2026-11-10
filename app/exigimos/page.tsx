@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, FileCheck2, Gavel, Handshake } from 'lucide-react'
+import { ArrowRight, FileCheck2, FileDown, Gavel, Handshake } from 'lucide-react'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { cifrasVeeduria } from '@/lib/mapa-data'
+import { peticionesRadicadas, peticionesActualizadas } from '@/lib/datos-campana'
 
 export const metadata: Metadata = {
   title: 'Lo que exigimos · Guardianes y Guardianas del Río',
@@ -126,6 +127,60 @@ export default function ExigimosPage() {
                 </Link>
               </li>
             </ul>
+          </section>
+
+          {/* ── Actúa: derecho de petición descargable ── */}
+          <section id="actua" aria-labelledby="actua-title" className="mt-16 scroll-mt-4 rounded-2xl bg-mist p-8 md:p-10">
+            <h2 id="actua-title" className="text-3xl">Radica tu derecho de petición</h2>
+            <p className="mt-2 max-w-3xl text-ink-soft">
+              La herramienta ciudadana más poderosa: plantilla lista con los
+              fundamentos legales, lista para radicar ante la ANM o la CRC.
+            </p>
+
+            <ol className="mt-6 grid gap-4 md:grid-cols-3">
+              {[
+                { n: 1, t: 'Llénala', d: 'Descarga la plantilla, completa tus datos y añade un párrafo con tu experiencia en la vereda o el barrio.' },
+                { n: 2, t: 'Radícala', d: 'Imprime dos copias y entrégalas en la oficina de correspondencia de la entidad (o su PQRS en línea). Pide sello en una copia.' },
+                { n: 3, t: 'Cuéntanos', d: 'Escríbenos al canal oficial con una foto del sello: sumamos tu petición al contador público de la campaña.' },
+              ].map(({ n, t, d }) => (
+                <li key={n} className="flex gap-3 rounded-xl bg-surface p-5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-forest font-display text-lg text-surface">{n}</span>
+                  <div>
+                    <h3 className="font-sans text-lg font-semibold text-forest">{t}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">{d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href="/documentos/derecho-de-peticion-plantilla.pdf"
+                download
+                className="inline-flex h-13 items-center gap-2 rounded-full bg-ember px-7 text-base font-semibold text-surface transition-colors hover:bg-[#a83d0e]"
+              >
+                <FileDown className="size-5" aria-hidden="true" />
+                Descarga el derecho de petición
+              </a>
+              <a
+                href="/documentos/manifiesto-por-el-agua.pdf"
+                download
+                className="inline-flex h-13 items-center gap-2 rounded-full border-2 border-teal px-7 text-base font-semibold text-teal transition-colors hover:bg-teal hover:text-surface"
+              >
+                <FileDown className="size-5" aria-hidden="true" />
+                Manifiesto imprimible (1 página)
+              </a>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-surface p-5">
+              <p className="font-display text-2xl text-forest">
+                {peticionesRadicadas.toLocaleString('es-CO')} peticiones radicadas
+              </p>
+              <p className="text-sm text-ink-soft">
+                Actualizado: {peticionesActualizadas}. Contador manual verificado
+                por la veeduría.
+              </p>
+            </div>
           </section>
         </div>
       </main>

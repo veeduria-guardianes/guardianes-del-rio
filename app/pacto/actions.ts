@@ -1,0 +1,59 @@
+'use server'
+
+import { guardarFirma, pactoConfigurado } from '@/lib/backend-pacto'
+
+export type EstadoPacto =
+  | { status: 'idle' }
+  | { status: 'error'; mensaje: string; errores?: Partial<Record<'nombre' | 'correo' | 'barrio', string>>; valores?: { nombre: string; correo: string; barrio: string } }
+  | { status: 'exito'; nombre: string }
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+/** SHA-256(sal + correo) con Web Crypto del servidor — el correo en texto
+ *  plano nunca sale de esta función. La sal es aleatoria por firma. */
+async function hashearCorreo(correo: string): Promise<{ hash: string; sal: string }> {
+  const sal = crypto.randomUUID().replace(/-/g, '')
+  const dato = new TextEncoder().encode(sal + correo.trim().toLowerCase())
+  const digest = await crypto.subtle.digest('SHA-256', dato)
+  const hash = Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+  return { hash, sal }
+}
+
+export async function adherirPacto(
+  _prev: EstadoPacto,
+  formData: FormData,
+): Promise<EstadoPacto> {
+  const nombre = String(formData.get('nombre') ?? '').trim().slice(0, 120)
+  const correo = String(formData.get('correo') ?? '').trim().slice(0, 160)
+  const barrio = String(formData.get('barrio') ?? '').trim().slice(0, 120)
+
+  const errores: Partial<Record<'nombre' | 'correo' | 'barrio', string>> = {}
+  if (nombre.length < 3) errores.nombre = 'Escribe tu nombre completo.'
+  if (!EMAIL_RE.test(correo)) errores.correo = 'Escribe un correo válido.'
+  if (barrio.length < 2) errores.barrio = 'Dinos tu barrio o vereda.'
+  if (Object.keys(errores).length > 0) {
+    return {
+      status: 'error',
+      mensaje: 'Revisa los campos marcados.',
+      errores,
+      valores: { nombre, correo, barrio },
+    }
+  }
+
+  if (pactoConfigurado()) {
+    const { hash, sal } = await hashearCorreo(correo)
+    const ok = await guardarFirma({ nombre, barrio, correoHash: hash, sal })
+    if (!ok) {
+      return {
+        status: 'error',
+        mensaje:
+          'No pudimos registrar tu adhesión ahora. Intenta de nuevo en unos minutos.',
+        valores: { nombre, correo, barrio },
+      }
+    }
+  }
+
+  return { status: 'exito', nombre: nombre.split(' ')[0] }
+}

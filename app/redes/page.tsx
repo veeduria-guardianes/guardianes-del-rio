@@ -1,0 +1,97 @@
+import type { Metadata } from 'next'
+import { BadgeCheck, ShieldAlert, Users } from 'lucide-react'
+import { SiteHeader } from '@/components/site/site-header'
+import { SiteFooter } from '@/components/site/site-footer'
+import { WhatsAppButton } from '@/components/site/whatsapp-button'
+import { CANALES_OFICIALES, EMAIL } from '@/lib/contacto'
+
+export const metadata: Metadata = {
+  title: 'Canales oficiales · Guardianes y Guardianas del Río',
+  description:
+    'Lista verificable de los canales oficiales de la veeduría. Si recibes mensajes desde otro lado, no somos nosotros.',
+}
+
+export default function RedesPage() {
+  return (
+    <>
+      <SiteHeader />
+      <main id="contenido" className="bg-paper pb-20 md:pb-28">
+        <header className="mx-auto w-full max-w-[900px] px-6 pb-6 pt-10 md:px-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+            Verifica antes de creer
+          </p>
+          <h1 className="mt-2 text-4xl md:text-5xl">Canales oficiales de la veeduría</h1>
+          <p className="mt-3 max-w-2xl text-lg text-ink-soft">
+            Estos son los únicos perfiles y canales que usamos. Esta página es
+            la referencia permanente: compártela cuando alguien dude de un
+            mensaje que dice venir de nosotros.
+          </p>
+        </header>
+
+        <div className="mx-auto w-full max-w-[900px] px-6 md:px-10">
+          <ul className="grid gap-5">
+            {CANALES_OFICIALES.map((c) => (
+              <li key={c.nombre} className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-6">
+                <span className={`grid size-12 shrink-0 place-items-center rounded-full ${c.estado === 'verificado' ? 'bg-mist text-teal' : 'bg-paper text-ink-soft'}`}>
+                  <BadgeCheck className="size-6" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-lg">{c.nombre}</h2>
+                  <p className="text-sm text-ink-soft">{c.detalle}</p>
+                </div>
+                {c.estado === 'verificado' && c.href.startsWith('http') ? (
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center rounded-full bg-ember px-5 text-sm font-semibold text-surface transition-colors hover:bg-[#a83d0e]"
+                  >
+                    Abrir
+                  </a>
+                ) : (
+                  <span className="rounded-full bg-peach/40 px-4 py-1.5 text-sm font-semibold text-forest">
+                    {c.estado === 'proximo' ? 'En creación' : 'Interno'}
+                  </span>
+                )}
+              </li>
+            ))}
+            <li className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-6">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-mist text-teal">
+                <Users className="size-6" strokeWidth={1.75} aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-lg">Correo oficial</h2>
+                <p className="text-sm text-ink-soft">Para peticiones, reportes, datos y colaboración</p>
+              </div>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="text-sm font-semibold text-teal underline-offset-4 hover:underline"
+              >
+                {EMAIL}
+              </a>
+            </li>
+          </ul>
+
+          <section className="mt-10 rounded-2xl border-2 border-ember/50 bg-surface p-6 md:p-8" role="alert">
+            <h2 className="flex items-center gap-2 text-2xl text-forest">
+              <ShieldAlert className="size-6 text-ember" strokeWidth={1.75} aria-hidden="true" />
+              Si recibes un mensaje «nuestro» desde otro lado, no somos nosotros
+            </h2>
+            <p className="mt-3 leading-relaxed text-ink-soft">
+              Nuestra única comunicación es a través de los canales listados
+              arriba. Si alguien te escribe por WhatsApp, Facebook o cualquier
+              red <strong>desde una cuenta que no está aquí</strong>, es una
+              suplantación: no compartas datos, no hagas clic en enlaces y
+              repórtalo al canal oficial.
+            </p>
+            <p className="mt-3 text-sm font-medium text-teal">
+              Verifica siempre en esta página: guardianesdelrio.org/redes
+            </p>
+          </section>
+        </div>
+      </main>
+      <SiteFooter />
+      <WhatsAppButton />
+    </>
+  )
+}

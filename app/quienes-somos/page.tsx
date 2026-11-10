@@ -5,7 +5,7 @@ import { ClipboardList, Droplets, Flag, Mail, MapPinned, MessageCircle, Scale, U
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
-import { FACEBOOK, WHATSAPP } from '@/lib/contacto'
+import { enlaceWhatsApp, FACEBOOK } from '@/lib/contacto'
 import { cifrasVeeduria } from '@/lib/mapa-data'
 
 export const metadata: Metadata = {
@@ -164,7 +164,7 @@ export default function QuienesSomosPage() {
               </li>
               <li>
                 <a
-                  href={WHATSAPP}
+                  href={enlaceWhatsApp('Hola, quiero contactar a la veeduría.')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-12 items-center gap-2 rounded-full bg-surface px-6 font-semibold text-forest transition-colors hover:bg-paper"

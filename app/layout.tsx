@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Alkatra } from 'next/font/google'
 import localFont from 'next/font/local'
+import { SaludoRef } from '@/components/site/saludo-ref'
 import './globals.css'
 
 const display = Alkatra({
@@ -71,7 +72,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${display.variable} ${body.variable} bg-background`}>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <SaludoRef />
+        {children}
+      </body>
     </html>
   )
 }

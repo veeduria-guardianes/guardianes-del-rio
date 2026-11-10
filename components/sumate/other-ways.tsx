@@ -1,5 +1,5 @@
 import { ArrowUpRight, Megaphone, MessageCircle, Search } from 'lucide-react'
-import { WHATSAPP } from '@/lib/contacto'
+import { enlaceWhatsApp } from '@/lib/contacto'
 
 const ways = [
   {
@@ -16,18 +16,14 @@ const ways = [
     title: 'Invita a una asamblea',
     text: 'Llevamos la información a tu junta de acción comunal o acueducto.',
     cta: 'Proponer una fecha',
-    href: `${WHATSAPP}?text=${encodeURIComponent(
-      'Hola, quiero invitar a la veeduría a una asamblea en mi comunidad.',
-    )}`,
+    href: enlaceWhatsApp('Hola, quiero invitar a la veeduría a una asamblea en mi comunidad.'),
   },
   {
     icon: Search,
     title: 'Reporta un hallazgo',
     text: 'Maquinaria, vertimientos o cambios en el río: cuéntanos con una foto.',
     cta: 'Enviar reporte',
-    href: `${WHATSAPP}?text=${encodeURIComponent(
-      'Hola, quiero reportar un hallazgo en el territorio.',
-    )}`,
+    href: enlaceWhatsApp('Hola, quiero reportar un hallazgo en el territorio.'),
   },
 ]
 
