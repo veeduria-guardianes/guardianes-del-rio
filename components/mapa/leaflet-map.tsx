@@ -2,7 +2,7 @@
 
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import {
   MAP_CENTER,
@@ -16,6 +16,7 @@ import {
   type LatLng,
   type LayerId,
 } from '@/lib/mapa-data'
+import { aLeaflet, cargarPoligonos, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
 
 type LeafletMapProps = {
   activeLayers: Record<LayerId, boolean>
@@ -69,6 +70,11 @@ function FocusController({ focus }: { focus: LeafletMapProps['focus'] }) {
 }
 
 export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }: LeafletMapProps) {
+  const [datosReales, setDatosReales] = useState<GeoJSONConcesiones | null>(null)
+  useEffect(() => {
+    cargarPoligonos().then(setDatosReales)
+  }, [])
+
   const icons = useMemo(
     () => ({
       otorgado: pinIcon(layerColors.otorgados),
@@ -233,6 +239,46 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
                 {c.name} · {c.status}
               </Tooltip>
             </Marker>
+          )
+        })}
+
+      {/* POLÍGONOS REALES: geometría oficial de la ANM (shapefile 9-nov-2026).
+          Se renderizan cuando el fetch del GeoJSON termina; si falla, solo
+          quedan los pines aproximados de arriba. */}
+      {datosReales &&
+        activeLayers.viabilizadas &&
+        datosReales.features.map((f) => {
+          const p = f.properties
+          const ring = aLeaflet(f.geometry.coordinates[0])
+          const activo = p.activo
+          return (
+            <Polygon
+              key={`real-${p.id}`}
+              positions={ring}
+              pathOptions={{
+                color: activo ? '#df5e1d' : '#e6dccb',
+                weight: activo ? 2.5 : 1.5,
+                fillColor: activo ? '#df5e1d' : '#f9ba6b',
+                fillOpacity: activo ? 0.3 : 0.15,
+                dashArray: activo ? undefined : '4 4',
+              }}
+            >
+              <Tooltip sticky>
+                <b>{p.codigo}</b> — {p.titulo_estado}
+                <br />
+                {p.area_ha.toLocaleString('es-CO')} ha · {p.clasificacion}
+                <br />
+                {p.minerales_grupo || p.minerales}
+                <br />
+                <span style={{ fontSize: '0.85em' }}>Titular: {p.titular}</span>
+                {p.fecha_radicacion && (
+                  <>
+                    <br />
+                    <span style={{ fontSize: '0.85em' }}>Radicada: {p.fecha_radicacion}</span>
+                  </>
+                )}
+              </Tooltip>
+            </Polygon>
           )
         })}
     </MapContainer>
