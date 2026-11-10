@@ -17,9 +17,14 @@ import {
   type LayerId,
 } from '@/lib/mapa-data'
 import { aLeaflet, cargarPoligonos, centroidePoligono, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
+import { fichasTerritorio } from '@/lib/territorio-data'
 import {
   aLeafletIgac,
   aLeafletReservas,
+  cargarCascoUrbano,
+  cargarRiosOsm,
+  type SectorUrbano as SectorUrbanoProps,
+  type TramoAgua as TramoAguaProps,
   cargarDrenajesIgac,
   cargarLimiteMunicipal,
   cargarReservasForestales,
@@ -63,6 +68,22 @@ function puntoMedio(path: LatLng[]): LatLng {
 
 /** Banderita al centroide de cada polígono real: asta verde bosque con
  *  banderín del color del estado de la solicitud. */
+function centroPoligono(geom: { type: string; coordinates: number[][][] | number[][][][] }): [number, number] {
+  const pols = geom.type === 'Polygon' ? [geom.coordinates as number[][][]] : (geom.coordinates as number[][][][])
+  let sLat = 0
+  let sLon = 0
+  let n = 0
+  const mayor = pols.reduce((mejor, pol) =>
+    pol[0].length > mejor[0].length ? pol : mejor,
+  )
+  for (const [lon, lat] of mayor[0]) {
+    sLat += lat
+    sLon += lon
+    n += 1
+  }
+  return [sLat / n, sLon / n]
+}
+
 function banderaIcon(color: string, seleccionado: boolean) {
   const h = seleccionado ? 52 : 42
   return L.divIcon({
@@ -96,11 +117,15 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
   const [limiteMunicipal, setLimiteMunicipal] = useState<LimiteMunicipalProps | null>(null)
   const [drenajesIgac, setDrenajesIgac] = useState<DrenajeIgacProps[] | null>(null)
   const [reservasForestales, setReservasForestales] = useState<ReservaForestalProps[] | null>(null)
+  const [cascoUrbano, setCascoUrbano] = useState<SectorUrbanoProps[] | null>(null)
+  const [riosOsm, setRiosOsm] = useState<TramoAguaProps[] | null>(null)
   useEffect(() => {
     cargarPoligonos().then(setDatosReales)
     cargarLimiteMunicipal().then(setLimiteMunicipal)
     cargarDrenajesIgac().then(setDrenajesIgac)
     cargarReservasForestales().then(setReservasForestales)
+    cargarCascoUrbano().then(setCascoUrbano)
+    cargarRiosOsm().then(setRiosOsm)
   }, [])
 
   const icons = useMemo(
@@ -277,6 +302,42 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
 
       {/* CAPAS OFICIALES IGAC: límite municipal de Popayán + drenajes 500k.
           Fuentes: mapas.igac.gov.co (servicios ArcGIS REST). */}
+      {/* CASCO URBANO de Popayán (IGAC): dónde está la ciudad, bien notorio */}
+      {cascoUrbano &&
+        cascoUrbano.map((s, i) => (
+          <Polygon
+            key={`igac-casco-${i}`}
+            positions={aLeafletIgac(
+              (s.geometry.coordinates as unknown as number[][][])[0],
+            )}
+            pathOptions={{
+              color: '#366f77',
+              weight: 3.5,
+              fillColor: '#366f77',
+              fillOpacity: 0.1,
+            }}
+          >
+            <Tooltip sticky>
+              <b>Casco urbano de Popayán</b>
+              <br />
+              Sector: {s.properties.codigo}
+              <br />
+              {(s.properties.area_m2 / 1000000).toLocaleString('es-CO', { maximumFractionDigits: 1 })} km²
+              <br />
+              <span style={{ fontSize: '0.85em' }}>Fuente: IGAC — Sectores Urbanos</span>
+            </Tooltip>
+          </Polygon>
+        ))}
+      {cascoUrbano &&
+        cascoUrbano.some((s) => s.properties.principal) && (
+          <Marker
+            key="casco-etiqueta"
+            position={[2.4415, -76.6063]}
+            icon={rioEtiqueta('Popayán · casco urbano', 0)}
+            interactive
+          />
+        )}
+
       {limiteMunicipal && (
         <Marker
           key="igac-limite-etiqueta"
@@ -307,6 +368,23 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
         </Polygon>
       )}
 
+      {/* Ríos y quebradas FIELES al mapa base: geometría OSM (misma fuente
+          del mapa base) resaltada en azul agua para que se vea por dónde
+          fluye el agua. */}
+      {riosOsm &&
+        activeLayers.rios &&
+        riosOsm.map((d, i) => (
+          <Polyline
+            key={`osm-agua-${i}`}
+            positions={aLeafletIgac(d.geometry.coordinates as unknown as number[][])}
+            pathOptions={{ color: '#5aa7d6', weight: 2.5, opacity: 0.85 }}
+          >
+            {d.properties.nombre !== 'stream' && d.properties.nombre !== 'river' && (
+              <Tooltip sticky>{d.properties.nombre}</Tooltip>
+            )}
+          </Polyline>
+        ))}
+
       {drenajesIgac &&
         activeLayers.rios &&
         drenajesIgac.map((d, i) => (
@@ -323,7 +401,8 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           />
         ))}
 
-      {/* RESERVAS FORESTALES LEY 2ª (IGAC): polígono verde lima translúcido */}
+      {/* RESERVAS FORESTALES LEY 2ª (IGAC): polígono verde lima translúcido
+          + banderitas en las 8 mayores que enlazan a su ficha. */}
       {reservasForestales &&
         activeLayers.reservas &&
         reservasForestales.map((r, i) => (
@@ -347,6 +426,36 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             </Tooltip>
           </Polygon>
         ))}
+
+      {/* BANDERITAS DE RESERVAS: en las 8 áreas más grandes; clic abre ficha */}
+      {reservasForestales &&
+        activeLayers.reservas &&
+        [...reservasForestales]
+          .sort(
+            (a, b) =>
+              Math.sqrt(b.properties.area_ha) - Math.sqrt(a.properties.area_ha),
+          )
+          .slice(0, 8)
+          .map((r, i) => {
+            const centro = centroPoligono(r.geometry)
+            return (
+              <Marker
+                key={`reserva-bandera-${i}`}
+                position={centro}
+                icon={banderaIcon('#6f9a1f', false)}
+                title="Reserva forestal Ley 2ª — ficha"
+                eventHandlers={{
+                  click: () => {
+                    window.location.href = '/territorio/reserva-forestal-central'
+                  },
+                }}
+              >
+                <Tooltip direction="top" offset={[0, -34]}>
+                  Reserva forestal Ley 2ª · clic para saber más
+                </Tooltip>
+              </Marker>
+            )
+          })}
     </MapContainer>
   )
 }

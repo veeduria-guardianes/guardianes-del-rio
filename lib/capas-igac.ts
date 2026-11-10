@@ -22,7 +22,7 @@ export type LimiteMunicipal = {
 }
 
 export type DrenajeIgac = {
-  geometry: { type: 'LineString'; coordinates: number[][][] | number[][] }
+  geometry: { type: 'LineString'; coordinates: number[][] }
 }
 
 let cacheLimite: LimiteMunicipal | null = null
@@ -86,4 +86,48 @@ export async function cargarReservasForestales(): Promise<ReservaForestal[] | nu
 export function aLeafletReservas(geom: ReservaForestal['geometry']): [number, number][][] {
   const pols = geom.type === 'Polygon' ? [geom.coordinates as number[][][]] : (geom.coordinates as number[][][][])
   return pols.map((pol) => aLeafletIgac(pol[0]))
+}
+
+export type SectorUrbano = {
+  properties: {
+    codigo: string
+    area_m2: number
+    principal: boolean
+  }
+  geometry: { type: 'Polygon' | 'MultiPolygon'; coordinates: number[][][] | number[][][][] }
+}
+
+let cacheCasco: SectorUrbano[] | null = null
+
+export async function cargarCascoUrbano(): Promise<SectorUrbano[] | null> {
+  if (cacheCasco) return cacheCasco
+  try {
+    const resp = await fetch('/data/igac/casco-urbano.geo.json')
+    if (!resp.ok) return null
+    const d = (await resp.json()) as { features: SectorUrbano[] }
+    cacheCasco = d.features
+    return cacheCasco
+  } catch {
+    return null
+  }
+}
+
+export type TramoAgua = {
+  properties: { nombre: string }
+  geometry: { type: 'LineString'; coordinates: number[][] }
+}
+
+let cacheRiosOsm: TramoAgua[] | null = null
+
+export async function cargarRiosOsm(): Promise<TramoAgua[] | null> {
+  if (cacheRiosOsm) return cacheRiosOsm
+  try {
+    const resp = await fetch('/data/osm/rios-osm.geo.json')
+    if (!resp.ok) return null
+    const d = (await resp.json()) as { features: TramoAgua[] }
+    cacheRiosOsm = d.features
+    return cacheRiosOsm
+  } catch {
+    return null
+  }
 }
