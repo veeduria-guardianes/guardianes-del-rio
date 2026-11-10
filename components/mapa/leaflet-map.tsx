@@ -17,6 +17,13 @@ import {
   type LayerId,
 } from '@/lib/mapa-data'
 import { aLeaflet, cargarPoligonos, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
+import {
+  aLeafletIgac,
+  cargarDrenajesIgac,
+  cargarLimiteMunicipal,
+  type DrenajeIgac as DrenajeIgacProps,
+  type LimiteMunicipal as LimiteMunicipalProps,
+} from '@/lib/capas-igac'
 
 type LeafletMapProps = {
   activeLayers: Record<LayerId, boolean>
@@ -71,8 +78,12 @@ function FocusController({ focus }: { focus: LeafletMapProps['focus'] }) {
 
 export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }: LeafletMapProps) {
   const [datosReales, setDatosReales] = useState<GeoJSONConcesiones | null>(null)
+  const [limiteMunicipal, setLimiteMunicipal] = useState<LimiteMunicipalProps | null>(null)
+  const [drenajesIgac, setDrenajesIgac] = useState<DrenajeIgacProps[] | null>(null)
   useEffect(() => {
     cargarPoligonos().then(setDatosReales)
+    cargarLimiteMunicipal().then(setLimiteMunicipal)
+    cargarDrenajesIgac().then(setDrenajesIgac)
   }, [])
 
   const icons = useMemo(
@@ -281,6 +292,45 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             </Polygon>
           )
         })}
+
+      {/* CAPAS OFICIALES IGAC: límite municipal de Popayán + drenajes 500k.
+          Fuentes: mapas.igac.gov.co (servicios ArcGIS REST). */}
+      {limiteMunicipal && (
+        <Polygon
+          key="igac-limite"
+          positions={aLeafletIgac(limiteMunicipal.geometry.coordinates[0])}
+          pathOptions={{
+            color: '#225130',
+            weight: 3,
+            dashArray: '10 6',
+            fill: false,
+          }}
+        >
+          <Tooltip sticky>
+            <b>Limite municipal de {limiteMunicipal.properties.nombre}</b>
+            <br />
+            POT {limiteMunicipal.properties.pot_aprobacion} · vigencia{' '}
+            {limiteMunicipal.properties.pot_vigencia}
+            <br />
+            <span style={{ fontSize: '0.85em' }}>Fuente: IGAC — datosnacionalespot</span>
+          </Tooltip>
+        </Polygon>
+      )}
+
+      {drenajesIgac &&
+        drenajesIgac.map((d, i) => (
+          <Polyline
+            key={`igac-dren-${i}`}
+            positions={aLeafletIgac(
+              d.geometry.coordinates as unknown as number[][],
+            )}
+            pathOptions={{
+              color: '#7fb9e6',
+              weight: 2,
+              opacity: 0.6,
+            }}
+          />
+        ))}
     </MapContainer>
   )
 }

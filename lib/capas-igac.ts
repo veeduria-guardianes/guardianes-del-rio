@@ -1,0 +1,59 @@
+/**
+ * Capas oficiales IGAC — carga de límite municipal de Popayán y drenajes
+ * oficiales 500k (servicios ArcGIS REST de mapas.igac.gov.co).
+ *
+ * Archivos generados por herramientas (consultas REST + simplificación):
+ *  - /data/igac/limite-popayan.geo.json  (polígono municipal, 408 vértices,
+ *    atributos POT: tipo, vigencia, aprobación — Acuerdo 006 de 2002)
+ *  - /data/igac/drenajes-igac.geo.json   (114 drenajes oficiales 1:500k
+ *    dentro del límite municipal)
+ */
+
+export type LimiteMunicipal = {
+  properties: {
+    nombre: string
+    codigo_dane: string
+    pot_tipo: string
+    pot_vigencia: string
+    pot_aprobacion: string
+    fuente: string
+  }
+  geometry: { type: 'Polygon'; coordinates: number[][][] }
+}
+
+export type DrenajeIgac = {
+  geometry: { type: 'LineString'; coordinates: number[][][] | number[][] }
+}
+
+let cacheLimite: LimiteMunicipal | null = null
+let cacheDrenajes: DrenajeIgac[] | null = null
+
+export async function cargarLimiteMunicipal(): Promise<LimiteMunicipal | null> {
+  if (cacheLimite) return cacheLimite
+  try {
+    const resp = await fetch('/data/igac/limite-popayan.geo.json')
+    if (!resp.ok) return null
+    const d = (await resp.json()) as { features: LimiteMunicipal[] }
+    cacheLimite = d.features[0] ?? null
+    return cacheLimite
+  } catch {
+    return null
+  }
+}
+
+export async function cargarDrenajesIgac(): Promise<DrenajeIgac[] | null> {
+  if (cacheDrenajes) return cacheDrenajes
+  try {
+    const resp = await fetch('/data/igac/drenajes-igac.geo.json')
+    if (!resp.ok) return null
+    const d = (await resp.json()) as { features: DrenajeIgac[] }
+    cacheDrenajes = d.features
+    return cacheDrenajes
+  } catch {
+    return null
+  }
+}
+
+export function aLeafletIgac(coords: number[][]): [number, number][] {
+  return coords.map(([lon, lat]) => [lat, lon] as [number, number])
+}
