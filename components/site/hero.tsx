@@ -35,10 +35,16 @@ export function Hero() {
             {/* TODO (video): cuando exista el video tutorial (60–90 s), abrirlo aquí
                 con un botón fantasma "▶ Mira cómo usar esta herramienta". */}
             <a
+              href="/cerca"
+              className="inline-flex h-13 items-center rounded-full bg-surface px-7 text-base font-bold text-ember transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
+            >
+              📍 ¿Qué tan cerca está la minería de TI?
+            </a>
+            <a
               href="/mapa"
               className="inline-flex h-13 items-center rounded-full bg-ember px-7 text-base font-semibold text-surface transition-colors hover:bg-[#a83d0e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
             >
-              Descubre de dónde viene tu agua
+              Ver el mapa del agua
             </a>
             <Link
               href="/sumate"
