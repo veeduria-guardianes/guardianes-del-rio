@@ -22,6 +22,7 @@ const initialLayers: Record<LayerId, boolean> = {
   rios: true,
   acueductos: true,
   protegidas: true,
+  reservas: true,
 }
 
 export function MapExplorer() {

@@ -20,7 +20,7 @@
  * oficiales (Celda Minera).
  */
 
-export type LayerId = 'otorgados' | 'viabilizadas' | 'tramite' | 'rios' | 'acueductos' | 'protegidas'
+export type LayerId = 'otorgados' | 'viabilizadas' | 'tramite' | 'rios' | 'acueductos' | 'protegidas' | 'reservas'
 
 export type LatLng = [number, number]
 
@@ -606,4 +606,7 @@ export const layerColors: Record<LayerId, string> = {
   rios: '#7fb9e6',
   acueductos: '#7fb9e6',
   protegidas: '#9dc044',
+  reservas: '#6f9a1f',
 }
+
+export const layerColorsReservas = '#9dc044'

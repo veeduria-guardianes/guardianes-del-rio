@@ -57,3 +57,33 @@ export async function cargarDrenajesIgac(): Promise<DrenajeIgac[] | null> {
 export function aLeafletIgac(coords: number[][]): [number, number][] {
   return coords.map(([lon, lat]) => [lat, lon] as [number, number])
 }
+
+export type ReservaForestal = {
+  properties: {
+    zona: string
+    tipo_zonificacion: string
+    soporte: string
+    area_ha: number
+  }
+  geometry: { type: 'Polygon' | 'MultiPolygon'; coordinates: number[][][] | number[][][][] }
+}
+
+let cacheReservas: ReservaForestal[] | null = null
+
+export async function cargarReservasForestales(): Promise<ReservaForestal[] | null> {
+  if (cacheReservas) return cacheReservas
+  try {
+    const resp = await fetch('/data/igac/reservas-forestales.geo.json')
+    if (!resp.ok) return null
+    const d = (await resp.json()) as { features: ReservaForestal[] }
+    cacheReservas = d.features
+    return cacheReservas
+  } catch {
+    return null
+  }
+}
+
+export function aLeafletReservas(geom: ReservaForestal['geometry']): [number, number][][] {
+  const pols = geom.type === 'Polygon' ? [geom.coordinates as number[][][]] : (geom.coordinates as number[][][][])
+  return pols.map((pol) => aLeafletIgac(pol[0]))
+}

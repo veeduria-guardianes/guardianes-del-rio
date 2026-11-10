@@ -24,6 +24,7 @@ const layers: { id: LayerId; label: string; icon: LucideIcon }[] = [
   { id: 'otorgados', label: 'Títulos otorgados', icon: Pickaxe },
   { id: 'acueductos', label: 'Acueductos y captaciones', icon: Droplets },
   { id: 'protegidas', label: 'Áreas de interés hídrico', icon: Trees },
+  { id: 'reservas', label: 'Reservas forestales (Ley 2ª)', icon: Trees },
 ]
 
 const legend = [
@@ -116,7 +117,8 @@ export function ControlPanel({ activeLayers, onToggle, onGoTo }: ControlPanelPro
         <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-xs leading-relaxed text-ink-soft">
           La geometría de las 17 solicitudes es el shapefile oficial de la
           ANM (9-nov-2026). Los 19 títulos vigentes se agregan cuando el
-          catastro publique sus polígonos.
+          catastro publique sus polígonos. Las reservas forestales y el
+          límite municipal son capas oficiales del IGAC.
         </p>
       </fieldset>
 

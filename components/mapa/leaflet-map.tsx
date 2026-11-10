@@ -19,10 +19,13 @@ import {
 import { aLeaflet, cargarPoligonos, centroidePoligono, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
 import {
   aLeafletIgac,
+  aLeafletReservas,
   cargarDrenajesIgac,
   cargarLimiteMunicipal,
+  cargarReservasForestales,
   type DrenajeIgac as DrenajeIgacProps,
   type LimiteMunicipal as LimiteMunicipalProps,
+  type ReservaForestal as ReservaForestalProps,
 } from '@/lib/capas-igac'
 
 type LeafletMapProps = {
@@ -92,10 +95,12 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
   const [datosReales, setDatosReales] = useState<GeoJSONConcesiones | null>(null)
   const [limiteMunicipal, setLimiteMunicipal] = useState<LimiteMunicipalProps | null>(null)
   const [drenajesIgac, setDrenajesIgac] = useState<DrenajeIgacProps[] | null>(null)
+  const [reservasForestales, setReservasForestales] = useState<ReservaForestalProps[] | null>(null)
   useEffect(() => {
     cargarPoligonos().then(setDatosReales)
     cargarLimiteMunicipal().then(setLimiteMunicipal)
     cargarDrenajesIgac().then(setDrenajesIgac)
+    cargarReservasForestales().then(setReservasForestales)
   }, [])
 
   const icons = useMemo(
@@ -147,40 +152,9 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           </Polygon>
         ))}
 
-      {/* Las líneas gruesas de Cauca y Molino se retiraron: tapaban el cauce
-          real del mapa base. El río Pisojé no existe nominado en OSM y Las
-          Piedras es poco visible, así que sus trazos se conservan. */}
-      {activeLayers.rios &&
-        rivers
-          .filter((river) => river.id === 'pisoje' || river.id === 'piedras')
-          .map((river) => {
-            const peso = 5.5
-            const n = expedientesPorRio(river.name.replace('Río ', ''))
-            return (
-              <Polyline
-                key={`${river.id}-principal`}
-                positions={river.path}
-                pathOptions={{
-                  color: '#3f8fcf',
-                  weight: peso,
-                  opacity: 0.95,
-                  lineCap: 'round',
-                }}
-              >
-                <Tooltip sticky>
-                  <b>{river.name}</b>
-                  <br />
-                  {river.rol}
-                  {n > 0 && (
-                    <>
-                      <br />
-                      <b>{n} expediente{n > 1 ? 's' : ''} minero{n > 1 ? 's' : ''} sobre su cuenca</b>
-                    </>
-                  )}
-                </Tooltip>
-              </Polyline>
-            )
-          })}
+      {/* Los trazos manuales de los 4 ríos se retiraron: el mapa base OSM
+          dibuja los cauces con claridad y la capa IGAC añade los drenajes
+          oficiales. Los nombres quedan como etiquetas al pie de cada río. */}
       {activeLayers.rios &&
         rivers.map((river) => {
           const n = expedientesPorRio(river.name.replace('Río ', ''))
@@ -304,6 +278,14 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
       {/* CAPAS OFICIALES IGAC: límite municipal de Popayán + drenajes 500k.
           Fuentes: mapas.igac.gov.co (servicios ArcGIS REST). */}
       {limiteMunicipal && (
+        <Marker
+          key="igac-limite-etiqueta"
+          position={puntoMedio(aLeafletIgac(limiteMunicipal.geometry.coordinates[0]).slice(0, 6))}
+          icon={rioEtiqueta('Límite municipal de Popayán', 0)}
+          interactive
+        />
+      )}
+      {limiteMunicipal && (
         <Polygon
           key="igac-limite"
           positions={aLeafletIgac(limiteMunicipal.geometry.coordinates[0])}
@@ -326,6 +308,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
       )}
 
       {drenajesIgac &&
+        activeLayers.rios &&
         drenajesIgac.map((d, i) => (
           <Polyline
             key={`igac-dren-${i}`}
@@ -338,6 +321,31 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
               opacity: 0.6,
             }}
           />
+        ))}
+
+      {/* RESERVAS FORESTALES LEY 2ª (IGAC): polígono verde lima translúcido */}
+      {reservasForestales &&
+        activeLayers.reservas &&
+        reservasForestales.map((r, i) => (
+          <Polygon
+            key={`igac-reserva-${i}`}
+            positions={aLeafletReservas(r.geometry)}
+            pathOptions={{
+              color: '#6f9a1f',
+              weight: 1.5,
+              fillColor: '#9dc044',
+              fillOpacity: 0.25,
+            }}
+          >
+            <Tooltip sticky>
+              <b>Reserva forestal Ley 2ª — {r.properties.zona}</b>
+              <br />
+              Zonificación: {r.properties.tipo_zonificacion} ·{' '}
+              {r.properties.area_ha.toLocaleString('es-CO')} ha
+              <br />
+              {r.properties.soporte}
+            </Tooltip>
+          </Polygon>
         ))}
     </MapContainer>
   )
