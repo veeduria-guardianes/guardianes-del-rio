@@ -114,8 +114,9 @@ export function ControlPanel({ activeLayers, onToggle, onGoTo }: ControlPanelPro
           ))}
         </ul>
         <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-xs leading-relaxed text-ink-soft">
-          Los títulos otorgados se muestran apenas la ANM entregue los polígonos
-          oficiales de los 19 títulos vigentes.
+          La geometría de las 17 solicitudes es el shapefile oficial de la
+          ANM (9-nov-2026). Los 19 títulos vigentes se agregan cuando el
+          catastro publique sus polígonos.
         </p>
       </fieldset>
 

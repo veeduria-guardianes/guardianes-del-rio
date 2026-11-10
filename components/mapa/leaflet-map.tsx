@@ -16,7 +16,7 @@ import {
   type LatLng,
   type LayerId,
 } from '@/lib/mapa-data'
-import { aLeaflet, cargarPoligonos, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
+import { aLeaflet, cargarPoligonos, centroidePoligono, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
 import {
   aLeafletIgac,
   cargarDrenajesIgac,
@@ -56,6 +56,18 @@ function rioEtiqueta(nombre: string, expedientes: number) {
 /** Punto medio de un cauce para ubicar su etiqueta. */
 function puntoMedio(path: LatLng[]): LatLng {
   return path[Math.floor(path.length / 2)]
+}
+
+/** Banderita al centroide de cada polígono real: asta verde bosque con
+ *  banderín del color del estado de la solicitud. */
+function banderaIcon(color: string, seleccionado: boolean) {
+  const h = seleccionado ? 52 : 42
+  return L.divIcon({
+    className: '',
+    iconSize: [h * 0.7, h],
+    iconAnchor: [3, h - 2], // ancla en la base del asta
+    html: `<svg width="${Math.round(h * 0.7)}" height="${h}" viewBox="0 0 26 38" style="filter:drop-shadow(0 2px 4px rgba(31,58,42,.4))"><line x1="4" y1="2" x2="4" y2="36" stroke="#225130" stroke-width="3" stroke-linecap="round"/><path d="M7 3 L24 8.5 L7 14 Z" fill="${color}" stroke="#FFFDF8" stroke-width="2"/></svg>`,
+  })
 }
 
 function ResizeWatcher() {
@@ -135,49 +147,40 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           </Polygon>
         ))}
 
+      {/* Las líneas gruesas de Cauca y Molino se retiraron: tapaban el cauce
+          real del mapa base. El río Pisojé no existe nominado en OSM y Las
+          Piedras es poco visible, así que sus trazos se conservan. */}
       {activeLayers.rios &&
-        rivers.map((river) => {
-          const esCauca = river.id === 'cauca'
-          const peso = esCauca ? 8 : 5.5
-          const n = expedientesPorRio(river.name.replace('Río ', ''))
-          return (
-            <Polyline
-              key={river.id}
-              positions={river.path}
-              pathOptions={{ color: '#fffdf8', weight: peso + 4, opacity: 0.9, lineCap: 'round' }}
-            />
-          )
-        })}
-      {activeLayers.rios &&
-        rivers.map((river) => {
-          const esCauca = river.id === 'cauca'
-          const peso = esCauca ? 8 : 5.5
-          const n = expedientesPorRio(river.name.replace('Río ', ''))
-          return (
-            <Polyline
-              key={`${river.id}-principal`}
-              positions={river.path}
-              pathOptions={{
-                color: esCauca ? '#2f7fb8' : '#3f8fcf',
-                weight: peso,
-                opacity: 0.95,
-                lineCap: 'round',
-              }}
-            >
-              <Tooltip sticky>
-                <b>{river.name}</b>
-                <br />
-                {river.rol}
-                {n > 0 && (
-                  <>
-                    <br />
-                    <b>{n} expediente{n > 1 ? 's' : ''} minero{n > 1 ? 's' : ''} sobre su cuenca</b>
-                  </>
-                )}
-              </Tooltip>
-            </Polyline>
-          )
-        })}
+        rivers
+          .filter((river) => river.id === 'pisoje' || river.id === 'piedras')
+          .map((river) => {
+            const peso = 5.5
+            const n = expedientesPorRio(river.name.replace('Río ', ''))
+            return (
+              <Polyline
+                key={`${river.id}-principal`}
+                positions={river.path}
+                pathOptions={{
+                  color: '#3f8fcf',
+                  weight: peso,
+                  opacity: 0.95,
+                  lineCap: 'round',
+                }}
+              >
+                <Tooltip sticky>
+                  <b>{river.name}</b>
+                  <br />
+                  {river.rol}
+                  {n > 0 && (
+                    <>
+                      <br />
+                      <b>{n} expediente{n > 1 ? 's' : ''} minero{n > 1 ? 's' : ''} sobre su cuenca</b>
+                    </>
+                  )}
+                </Tooltip>
+              </Polyline>
+            )
+          })}
       {activeLayers.rios &&
         rivers.map((river) => {
           const n = expedientesPorRio(river.name.replace('Río ', ''))
@@ -220,55 +223,31 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           </Marker>
         ))}
 
-      {concessions
-        .filter((c) => activeLayers[layerOf(c.status)])
-        .map((c) => {
-          const selected = c.id === selectedId
-          const isOtorgado = c.status === 'Título vigente'
-          const isViabilizada = c.status === 'Viabilizada'
-          const icon = isOtorgado
-            ? selected
-              ? icons.otorgadoSel
-              : icons.otorgado
-            : isViabilizada
-              ? selected
-                ? icons.viabilizadaSel
-                : icons.viabilizada
-              : selected
-                ? icons.tramiteSel
-                : icons.tramite
-          return (
-            <Marker
-              key={c.id}
-              position={c.position}
-              icon={icon}
-              title={`${c.name} (${c.status})`}
-              zIndexOffset={selected ? 1000 : 500}
-              eventHandlers={{ click: () => onSelect(c.id) }}
-            >
-              <Tooltip direction="top" offset={[0, -14]}>
-                {c.name} · {c.status}
-              </Tooltip>
-            </Marker>
-          )
-        })}
-
-      {/* POLÍGONOS REALES: geometría oficial de la ANM (shapefile 9-nov-2026).
-          Se renderizan cuando el fetch del GeoJSON termina; si falla, solo
-          quedan los pines aproximados de arriba. */}
+      {/* POLÍGONOS REALES + BANDERITAS: geometría oficial de la ANM
+          (shapefile 9-nov-2026). El polígono ES el identificador visual;
+          la banderita en su centroide abre la ficha. Los círculos
+          provisionales se eliminaron. */}
       {datosReales &&
-        activeLayers.viabilizadas &&
         datosReales.features.map((f) => {
           const p = f.properties
           const ring = aLeaflet(f.geometry.coordinates[0])
           const activo = p.activo
+          const concession = concessions.find((c) => c.id === p.id)
+          const status = concession?.status
+          const capaVisible = status ? activeLayers[layerOf(status)] : true
+          if (!capaVisible) return null
+          const selected = p.id === selectedId
+          const isViabilizada = status === 'Viabilizada'
+          const colorBandera = isViabilizada ? '#df5e1d' : '#f9ba6b'
+          const centroide = centroidePoligono(f.geometry)
           return (
             <Polygon
               key={`real-${p.id}`}
               positions={ring}
+              eventHandlers={{ click: () => onSelect(p.id) }}
               pathOptions={{
-                color: activo ? '#df5e1d' : '#e6dccb',
-                weight: activo ? 2.5 : 1.5,
+                color: selected ? '#225130' : activo ? '#df5e1d' : '#e6dccb',
+                weight: selected ? 3.5 : activo ? 2.5 : 1.5,
                 fillColor: activo ? '#df5e1d' : '#f9ba6b',
                 fillOpacity: activo ? 0.3 : 0.15,
                 dashArray: activo ? undefined : '4 4',
@@ -290,6 +269,35 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
                 )}
               </Tooltip>
             </Polygon>
+          )
+        })}
+
+      {/* BANDERITAS: una por polígono real, en su centroide. Clic abre la
+          ficha del expediente. */}
+      {datosReales &&
+        datosReales.features.map((f) => {
+          const p = f.properties
+          const concession = concessions.find((c) => c.id === p.id)
+          const status = concession?.status
+          const capaVisible = status ? activeLayers[layerOf(status)] : true
+          if (!capaVisible) return null
+          const selected = p.id === selectedId
+          const isViabilizada = status === 'Viabilizada'
+          const colorBandera = isViabilizada ? '#df5e1d' : '#f9ba6b'
+          const centroide = centroidePoligono(f.geometry)
+          return (
+            <Marker
+              key={`bandera-${p.id}`}
+              position={centroide}
+              icon={banderaIcon(colorBandera, selected)}
+              title={`${p.codigo} (${concession?.status ?? p.titulo_estado})`}
+              zIndexOffset={selected ? 1000 : 500}
+              eventHandlers={{ click: () => onSelect(p.id) }}
+            >
+              <Tooltip direction="top" offset={[0, -30]}>
+                {p.codigo} · {concession?.status ?? p.titulo_estado}
+              </Tooltip>
+            </Marker>
           )
         })}
 
