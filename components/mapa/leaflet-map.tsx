@@ -178,31 +178,34 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
         ))}
 
       {/* Los trazos manuales de los 4 ríos se retiraron: el mapa base OSM
-          dibuja los cauces con claridad y la capa IGAC añade los drenajes
-          oficiales. Los nombres quedan como etiquetas al pie de cada río. */}
+          dibuja los cauces con claridad. Solo el Cauca conserva su etiqueta
+          (el usuario la pidió explícitamente); Molino, Pisojé y Las Piedras
+          quedan sin etiqueta. */}
       {activeLayers.rios &&
-        rivers.map((river) => {
-          const n = expedientesPorRio(river.name.replace('Río ', ''))
-          return (
-            <Marker
-              key={`${river.id}-etiqueta`}
-              position={puntoMedio(river.path)}
-              icon={rioEtiqueta(river.name, n)}
-              interactive
-              zIndexOffset={-800}
-              eventHandlers={{
-                click: (e) => {
-                  L.popup()
-                    .setLatLng(e.latlng)
-                    .setContent(
-                      `<b>${river.name}</b><br/>${river.rol}${n > 0 ? `<br/><b>${n} expediente${n > 1 ? 's' : ''} minero${n > 1 ? 's' : ''} sobre su cuenca</b>` : ''}`,
-                    )
-                    .openOn(e.target._map)
-                },
-              }}
-            />
-          )
-        })}
+        rivers
+          .filter((river) => river.id === 'cauca')
+          .map((river) => {
+            const n = expedientesPorRio(river.name.replace('Río ', ''))
+            return (
+              <Marker
+                key={`${river.id}-etiqueta`}
+                position={puntoMedio(river.path)}
+                icon={rioEtiqueta(river.name, n)}
+                interactive
+                zIndexOffset={-800}
+                eventHandlers={{
+                  click: (e) => {
+                    L.popup()
+                      .setLatLng(e.latlng)
+                      .setContent(
+                        `<b>${river.name}</b><br/>${river.rol}${n > 0 ? `<br/><b>${n} expediente${n > 1 ? 's' : ''} minero${n > 1 ? 's' : ''} sobre su cuenca</b>` : ''}`,
+                      )
+                      .openOn(e.target._map)
+                  },
+                }}
+              />
+            )
+          })}
 
       {activeLayers.protegidas &&
         protectedZones.map((zone) => (
@@ -300,52 +303,44 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           )
         })}
 
-      {/* CAPAS OFICIALES IGAC: límite municipal de Popayán + drenajes 500k.
-          Fuentes: mapas.igac.gov.co (servicios ArcGIS REST). */}
-      {/* CASCO URBANO de Popayán (IGAC): dónde está la ciudad, bien notorio */}
-      {cascoUrbano &&
-        cascoUrbano.map((s, i) => (
-          <Polygon
-            key={`igac-casco-${i}`}
-            positions={aLeafletIgac(
-              (s.geometry.coordinates as unknown as number[][][])[0],
-            )}
-            pathOptions={{
-              color: '#366f77',
-              weight: 3.5,
-              fillColor: '#366f77',
-              fillOpacity: 0.1,
-            }}
-          >
-            <Tooltip sticky>
-              <b>Casco urbano de Popayán</b>
-              <br />
-              Sector: {s.properties.codigo}
-              <br />
-              {(s.properties.area_m2 / 1000000).toLocaleString('es-CO', { maximumFractionDigits: 1 })} km²
-              <br />
-              <span style={{ fontSize: '0.85em' }}>Fuente: IGAC — Sectores Urbanos</span>
-            </Tooltip>
-          </Polygon>
-        ))}
-      {cascoUrbano &&
-        cascoUrbano.some((s) => s.properties.principal) && (
-          <Marker
-            key="casco-etiqueta"
-            position={[2.4415, -76.6063]}
-            icon={rioEtiqueta('Popayán · casco urbano', 0)}
-            interactive
-          />
-        )}
+      {/* CAPAS OFICIALES IGAC: casco urbano + límite municipal.
+          Fuentes: mapas.igac.gov.co (servicios ArcGIS REST). La capa IGAC de
+          drenajes 500k se retiró: sus líneas rectas no coinciden con el mapa
+          base — la capa OSM de arriba es fiel. */}
 
-      {limiteMunicipal && (
-        <Marker
-          key="igac-limite-etiqueta"
-          position={puntoMedio(aLeafletIgac(limiteMunicipal.geometry.coordinates[0]).slice(0, 6))}
-          icon={rioEtiqueta('Límite municipal de Popayán', 0)}
-          interactive
-        />
-      )}
+      {/* CASCO URBANO de Popayán (IGAC): dónde está la ciudad, bien notorio.
+          Maneja Polygon y MultiPolygon. */}
+      {cascoUrbano &&
+        cascoUrbano.map((s, i) => {
+          const g = s.geometry
+          const pols: number[][][][] =
+            g.type === 'Polygon'
+              ? [g.coordinates as unknown as number[][][]]
+              : (g.coordinates as unknown as number[][][][])
+          return pols.map((pol, j) => (
+            <Polygon
+              key={`igac-casco-${i}-${j}`}
+              positions={aLeafletIgac(pol[0])}
+              pathOptions={{
+                color: '#366f77',
+                weight: 3.5,
+                fillColor: '#366f77',
+                fillOpacity: 0.1,
+              }}
+            >
+              <Tooltip sticky>
+                <b>Casco urbano de Popayán</b>
+                <br />
+                Sector: {s.properties.codigo}
+                <br />
+                {(s.properties.area_m2 / 1000000).toLocaleString('es-CO', { maximumFractionDigits: 1 })} km²
+                <br />
+                <span style={{ fontSize: '0.85em' }}>Fuente: IGAC — Sectores Urbanos</span>
+              </Tooltip>
+            </Polygon>
+          ))
+        })}
+
       {limiteMunicipal && (
         <Polygon
           key="igac-limite"
@@ -383,22 +378,6 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
               <Tooltip sticky>{d.properties.nombre}</Tooltip>
             )}
           </Polyline>
-        ))}
-
-      {drenajesIgac &&
-        activeLayers.rios &&
-        drenajesIgac.map((d, i) => (
-          <Polyline
-            key={`igac-dren-${i}`}
-            positions={aLeafletIgac(
-              d.geometry.coordinates as unknown as number[][],
-            )}
-            pathOptions={{
-              color: '#7fb9e6',
-              weight: 2,
-              opacity: 0.6,
-            }}
-          />
         ))}
 
       {/* RESERVAS FORESTALES LEY 2ª (IGAC): polígono verde lima translúcido
