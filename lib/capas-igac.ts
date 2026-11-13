@@ -74,7 +74,7 @@ let cacheReservas: ReservaForestal[] | null = null
 export async function cargarReservasForestales(): Promise<ReservaForestal[] | null> {
   if (cacheReservas) return cacheReservas
   try {
-    const resp = await fetch('/data/igac/reservas-forestales.geo.json')
+    const resp = await fetch('/data/igac/reservas-forestales.geo.json?v=2')
     if (!resp.ok) return null
     const d = (await resp.json()) as { features: ReservaForestal[] }
     cacheReservas = d.features
@@ -103,7 +103,7 @@ let cacheCasco: SectorUrbano[] | null = null
 export async function cargarCascoUrbano(): Promise<SectorUrbano[] | null> {
   if (cacheCasco) return cacheCasco
   try {
-    const resp = await fetch('/data/igac/casco-urbano.geo.json')
+    const resp = await fetch('/data/igac/casco-urbano.geo.json?v=2')
     if (!resp.ok) return null
     const d = (await resp.json()) as { features: SectorUrbano[] }
     cacheCasco = d.features
@@ -113,8 +113,12 @@ export async function cargarCascoUrbano(): Promise<SectorUrbano[] | null> {
   }
 }
 
+export type NivelAgua = 'cauca' | 'rio' | 'quebrada' | 'menor'
+
+/** Un tramo de la red hídrica OSM. «nivel» = jerarquía para el grosor:
+ *  cauca > río > quebrada nombrada > quebrada menor. */
 export type TramoAgua = {
-  properties: { nombre: string }
+  properties: { nombre: string; tipo: string; nivel: NivelAgua }
   geometry: { type: 'LineString'; coordinates: number[][] }
 }
 
@@ -123,7 +127,7 @@ let cacheRiosOsm: TramoAgua[] | null = null
 export async function cargarRiosOsm(): Promise<TramoAgua[] | null> {
   if (cacheRiosOsm) return cacheRiosOsm
   try {
-    const resp = await fetch('/data/osm/rios-osm.geo.json')
+    const resp = await fetch('/data/osm/red-hidrica-osm.geo.json?v=1')
     if (!resp.ok) return null
     const d = (await resp.json()) as { features: TramoAgua[] }
     cacheRiosOsm = d.features

@@ -29,7 +29,7 @@ function Banderin({ color, forma }: { color: string; forma: FormaBanderin }) {
       <line x1="4" y1="2" x2="4" y2="36" stroke="#225130" strokeWidth="3" strokeLinecap="round" />
       {forma === 'titulo' && <path d="M7 3 H24 V14 H7 Z" fill={color} stroke={borde} strokeWidth="1.5" />}
       {forma === 'viabilizada' && <path d="M7 3 L24 8.5 L7 14 Z" fill={color} stroke={borde} strokeWidth="1.5" />}
-      {forma === 'tramite' && <path d="M7 3 L24 8.5 L7 14 L12.5 8.5 Z" fill={color} stroke={borde} strokeWidth="1.5" />}
+      {forma === 'tramite' && <path d="M7 3 L24 8.5 L7 14 L16.5 8.5 Z" fill={color} stroke={borde} strokeWidth="1.5" />}
       {forma === 'espera' && <circle cx="14.5" cy="8.5" r="6" fill={color} stroke={borde} strokeWidth="1.5" />}
     </svg>
   )
@@ -87,10 +87,10 @@ const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[]
   },
   {
     id: 'zonificacion',
-    label: 'Zonificación de tierras (IGAC 2009)',
+    label: 'Zonificación IGAC — Cauca completo (2,7 MB)',
     icon: Trees,
     porQue:
-      'Vocación oficial del suelo según el Estado colombiano. El 61% del Cauca tiene vocación de protección; 0 ha de vocación minera. Estudio a escala departamental, no sustituye el POT.',
+      'La vocación del suelo de Popayán ya se ve pintada siempre (tonos suaves). Este interruptor añade TODO el departamento: el 61% del Cauca tiene vocación de protección; 0 ha de vocación minera. Escala departamental, no sustituye el POT.',
   },
 ]
 

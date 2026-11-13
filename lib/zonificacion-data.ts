@@ -80,10 +80,27 @@ let cache: ZonificacionGeoJSON | null = null
 export async function cargarZonificacion(): Promise<ZonificacionGeoJSON | null> {
   if (cache) return cache
   try {
-    const resp = await fetch('/data/zonificacion.geojson')
+    const resp = await fetch('/data/zonificacion.geojson?v=2')
     if (!resp.ok) return null
     cache = (await resp.json()) as ZonificacionGeoJSON
     return cache
+  } catch {
+    return null
+  }
+}
+
+let cachePopayan: ZonificacionGeoJSON | null = null
+
+/** Recorte municipal (54 KB): carga SIEMPRE con el mapa para que la
+ *  vocación del suelo se vea sin activar nada. La capa completa del
+ *  departamento (2,7 MB) sigue siendo diferida tras el toggle. */
+export async function cargarZonificacionPopayan(): Promise<ZonificacionGeoJSON | null> {
+  if (cachePopayan) return cachePopayan
+  try {
+    const resp = await fetch('/data/zonificacion-popayan.geojson?v=1')
+    if (!resp.ok) return null
+    cachePopayan = (await resp.json()) as ZonificacionGeoJSON
+    return cachePopayan
   } catch {
     return null
   }

@@ -22,6 +22,7 @@ import { aLeaflet, cargarPoligonos, centroidePoligono, type GeoJSONConcesiones }
 import { fichasTerritorio } from '@/lib/territorio-data'
 import {
   cargarZonificacion,
+  cargarZonificacionPopayan,
   familiaPorClase,
   aLeafletZonificacion,
   simplificarAnillo,
@@ -113,7 +114,7 @@ function banderaIcon(color: string, seleccionado: boolean, forma: EstadoForma = 
   const trazos: Record<EstadoForma, string> = {
     titulo: '<path d="M7 3 H24 V14 H7 Z"',
     viabilizada: '<path d="M7 3 L24 8.5 L7 14 Z"',
-    tramite: '<path d="M7 3 L24 8.5 L7 14 L12.5 8.5 Z"',
+    tramite: '<path d="M7 3 L24 8.5 L7 14 L16.5 8.5 Z"',
     espera: '<circle cx="14.5" cy="8.5" r="6"',
   }
   const cuerpo = `${trazos[forma]} fill="${color}" stroke="#FFFDF8" stroke-width="2"/>`
@@ -160,11 +161,11 @@ function FocusController({ focus }: { focus: LeafletMapProps['focus'] }) {
 export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }: LeafletMapProps) {
   const [datosReales, setDatosReales] = useState<GeoJSONConcesiones | null>(null)
   const [limiteMunicipal, setLimiteMunicipal] = useState<LimiteMunicipalProps | null>(null)
-  const [drenajesIgac, setDrenajesIgac] = useState<DrenajeIgacProps[] | null>(null)
   const [reservasForestales, setReservasForestales] = useState<ReservaForestalProps[] | null>(null)
   const [cascoUrbano, setCascoUrbano] = useState<SectorUrbanoProps[] | null>(null)
   const [riosOsm, setRiosOsm] = useState<TramoAguaProps[] | null>(null)
   const [zonificacion, setZonificacion] = useState<ZonificacionGeoJSON | null>(null)
+  const [zonificacionPty, setZonificacionPty] = useState<ZonificacionGeoJSON | null>(null)
 
   // Carga diferida: el GeoJSON de 2,7 MB solo se descarga al activar la capa
   useEffect(() => {
@@ -176,10 +177,10 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
   useEffect(() => {
     cargarPoligonos().then(setDatosReales)
     cargarLimiteMunicipal().then(setLimiteMunicipal)
-    cargarDrenajesIgac().then(setDrenajesIgac)
     cargarReservasForestales().then(setReservasForestales)
     cargarCascoUrbano().then(setCascoUrbano)
     cargarRiosOsm().then(setRiosOsm)
+    cargarZonificacionPopayan().then(setZonificacionPty)
   }, [])
 
   const icons = useMemo(
@@ -398,9 +399,9 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
               positions={aLeafletIgac(pol[0])}
               pathOptions={{
                 color: '#366f77',
-                weight: 3.5,
+                weight: 4.5,
                 fillColor: '#366f77',
-                fillOpacity: 0.1,
+                fillOpacity: 0.16,
               }}
             >
               <Tooltip sticky>
@@ -440,29 +441,38 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
         </Polygon>
       )}
 
-      {/* Ríos y quebradas FIELES al mapa base: geometría OSM (misma fuente
-          del mapa base) resaltada en azul agua. Los 4 ríos vigilados tienen
-          ficha propia: clic sobre ellos la abre. */}
+      {/* RED HÍDRICA JERÁRQUICA del municipio (OSM, 157 vías): el grosor
+          cuenta la jerarquía — el Cauca, que recoge a todos, va grueso y
+          con halo crema hasta salir del municipio; los ríos afluentes en
+          medio; las quebradas nombradas finas; y las menores, muy finas,
+          proporcionales a su tamaño real. Los 4 ríos vigilados abren su
+          ficha al hacer clic. */}
       {riosOsm &&
         activeLayers.rios &&
-        riosOsm.map((d, i) => {
+        riosOsm.flatMap((d, i) => {
           const ficha = fichaRioPorNombre(d.properties.nombre)
-          return (
+          const nivel = d.properties.nivel ?? 'quebrada'
+          const estilo =
+            nivel === 'cauca'
+              ? { color: '#2f7fb8', weight: 6, opacity: 0.95 }
+              : nivel === 'rio'
+                ? { color: '#4f9fd4', weight: 3, opacity: 0.85 }
+                : nivel === 'quebrada'
+                  ? { color: '#6ab3e0', weight: 1.6, opacity: 0.75 }
+                  : { color: '#8cc3e8', weight: 0.9, opacity: 0.5 }
+          const posiciones = aLeafletIgac(d.geometry.coordinates as unknown as number[][])
+          const principal = (
             <Polyline
               key={`osm-agua-${i}`}
-              positions={aLeafletIgac(d.geometry.coordinates as unknown as number[][])}
-              pathOptions={{
-                color: '#5aa7d6',
-                weight: ficha ? 3 : 2,
-                opacity: 0.85,
-              }}
+              positions={posiciones}
+              pathOptions={estilo}
               eventHandlers={
                 ficha
                   ? { click: () => { window.location.href = `/territorio/${ficha}` } }
                   : undefined
               }
             >
-              {d.properties.nombre !== 'stream' && d.properties.nombre !== 'river' && (
+              {d.properties.nombre && (
                 <Tooltip sticky>
                   {d.properties.nombre}
                   {ficha && (
@@ -475,6 +485,19 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
               )}
             </Polyline>
           )
+          // El Cauca lleva un halo crema que lo hace protagonista
+          if (nivel === 'cauca') {
+            return [
+              <Polyline
+                key={`osm-agua-casing-${i}`}
+                positions={posiciones}
+                pathOptions={{ color: '#fffdf8', weight: 9, opacity: 0.75 }}
+                interactive={false}
+              />,
+              principal,
+            ]
+          }
+          return [principal]
         })}
 
       {/* RESERVAS FORESTALES LEY 2ª (IGAC): UNA masa verde continua —
@@ -531,6 +554,39 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             </Marker>
           )
         })()}
+
+      {/* ZONIFICACIÓN MUNICIPAL (IGAC 2009, recorte de 54 KB): la vocación
+          oficial del suelo se ve SIEMPRE — sin activar nada — con tonos
+          suaves que no compiten con las banderitas mineras. Al activar el
+          toggle se reemplaza por la capa completa del departamento. */}
+      {zonificacionPty &&
+        !activeLayers.zonificacion &&
+        zonificacionPty.features.flatMap((f, i) => {
+          const p = f.properties
+          const fam = familiaPorClase(p.clase)
+          return f.geometry.coordinates.map((parte, j) => (
+            <Polygon
+              key={`zonp-${i}-${j}`}
+              positions={parte.map((r) => aLeafletZonificacion(simplificarAnillo(r, 120)))}
+              pathOptions={{
+                color: fam.color,
+                weight: 1,
+                fillColor: fam.color,
+                fillOpacity: 0.16,
+              }}
+            >
+              <Tooltip sticky>
+                <b>{p.uso_princi}</b>
+                <br />
+                <span style={{ fontSize: '0.85em', color: '#366f77' }}>{fam.titulo}</span>
+                <br />
+                <span style={{ fontSize: '0.8em' }}>
+                  Vocación según IGAC, Zonificación 2009 · activa «Cauca completo» para el departamento
+                </span>
+              </Tooltip>
+            </Polygon>
+          ))
+        })}
 
       {/* ZONIFICACIÓN DE TIERRAS (IGAC 2009): vocación oficial del suelo.
           Carga diferida (2,7 MB solo al activar). Polígonos semitransparentes
