@@ -64,7 +64,9 @@ export type ZonificacionFeature = {
     area_ha: number
     color: string
   }
-  geometry: { type: 'Polygon'; coordinates: number[][][] }
+  /** MultiPolygon: cada clase aparece en varios parches del departamento.
+   *  Recuperado nov-2026: latitudes ×180 + jerarquía de anillos reconstruida. */
+  geometry: { type: 'MultiPolygon'; coordinates: number[][][][] }
 }
 
 export type ZonificacionGeoJSON = {

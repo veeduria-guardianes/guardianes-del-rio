@@ -459,14 +459,15 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           agrupados en 4 familias; popup ciudadano citando al IGAC. */}
       {zonificacion &&
         activeLayers.zonificacion &&
-        zonificacion.features.map((f, i) => {
+        zonificacion.features.flatMap((f, i) => {
           const p = f.properties
           const fam = familiaPorClase(p.clase)
-          const ring = simplificarAnillo(f.geometry.coordinates[0], 200)
-          return (
+          // MultiPolygon: cada clase tiene varios parches; cada parte es
+          // [anillo exterior, huecos…]. Leaflet acepta varios anillos por polígono.
+          return f.geometry.coordinates.map((parte, j) => (
             <Polygon
-              key={`zon-${i}`}
-              positions={aLeafletZonificacion(ring)}
+              key={`zon-${i}-${j}`}
+              positions={parte.map((r) => aLeafletZonificacion(simplificarAnillo(r, 160)))}
               pathOptions={{
                 color: fam.color,
                 weight: 1.5,
@@ -488,7 +489,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
                 </span>
               </Tooltip>
             </Polygon>
-          )
+          ))
         })}
     </MapContainer>
   )
