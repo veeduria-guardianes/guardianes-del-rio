@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Droplets, Trees } from 'lucide-react'
+import { ArrowRight, Droplets, Trees, Waves } from 'lucide-react'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 }
 
 export default function TerritorioPage() {
+  const rios = fichasTerritorio.filter((f) => f.tipo === 'rio')
   const reservas = fichasTerritorio.filter((f) => f.tipo === 'reserva')
   const acueductos = fichasTerritorio.filter((f) => f.tipo === 'acueducto')
 
@@ -24,7 +25,7 @@ export default function TerritorioPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
             El territorio que defendemos
           </p>
-          <h1 className="mt-2 text-4xl md:text-5xl">Fichas de reservas y acueductos</h1>
+          <h1 className="mt-2 text-4xl md:text-5xl">Fichas de ríos, reservas y acueductos</h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
             Cada ficha explica qué es, por qué importa y qué lo amenaza. La
             ubicación de los acueductos está generalizada por seguridad: nunca
@@ -33,8 +34,23 @@ export default function TerritorioPage() {
         </header>
 
         <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
+          {/* Ríos */}
+          <section aria-labelledby="rios" className="mt-4">
+            <h2 id="rios" className="flex items-center gap-2 text-2xl">
+              <Waves className="size-6 text-teal" aria-hidden="true" />
+              Ríos vigilados
+            </h2>
+            <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {rios.map((ficha) => (
+                <li key={ficha.id}>
+                  <FichaCard ficha={ficha} />
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {/* Reservas */}
-          <section aria-labelledby="reservas" className="mt-4">
+          <section aria-labelledby="reservas" className="mt-12">
             <h2 id="reservas" className="flex items-center gap-2 text-2xl">
               <Trees className="size-6 text-teal" aria-hidden="true" />
               Reservas forestales
@@ -77,7 +93,7 @@ function FichaCard({ ficha }: { ficha: (typeof fichasTerritorio)[number] }) {
       className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-shadow hover:shadow-md"
     >
       <span className="text-xs font-bold uppercase tracking-wider text-teal">
-        {ficha.tipo === 'reserva' ? '🌲 Reserva' : '💧 Acueducto'}
+        {ficha.tipo === 'rio' ? '🌊 Río' : ficha.tipo === 'reserva' ? '🌲 Reserva' : '💧 Acueducto'}
       </span>
       <h3 className="mt-1.5 font-display text-xl text-forest">{ficha.titulo}</h3>
       <p className="mt-1.5 text-sm text-ink-soft">{ficha.datoClave}</p>

@@ -135,6 +135,20 @@ function ResizeWatcher() {
   return null
 }
 
+/** Nombre OSM de un cauce → id de su ficha de río (si es uno de los 4 vigilados). */
+function fichaRioPorNombre(nombre: string | undefined): string | null {
+  if (!nombre) return null
+  const n = nombre
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+  if (n.includes('cauca')) return 'rio-cauca'
+  if (n.includes('pisoje')) return 'rio-pisoje'
+  if (n.includes('piedras')) return 'rio-las-piedras'
+  if (n.includes('molino')) return 'rio-molino'
+  return null
+}
+
 function FocusController({ focus }: { focus: LeafletMapProps['focus'] }) {
   const map = useMap()
   useEffect(() => {
@@ -411,21 +425,41 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
       )}
 
       {/* Ríos y quebradas FIELES al mapa base: geometría OSM (misma fuente
-          del mapa base) resaltada en azul agua para que se vea por dónde
-          fluye el agua. */}
+          del mapa base) resaltada en azul agua. Los 4 ríos vigilados tienen
+          ficha propia: clic sobre ellos la abre. */}
       {riosOsm &&
         activeLayers.rios &&
-        riosOsm.map((d, i) => (
-          <Polyline
-            key={`osm-agua-${i}`}
-            positions={aLeafletIgac(d.geometry.coordinates as unknown as number[][])}
-            pathOptions={{ color: '#5aa7d6', weight: 2.5, opacity: 0.85 }}
-          >
-            {d.properties.nombre !== 'stream' && d.properties.nombre !== 'river' && (
-              <Tooltip sticky>{d.properties.nombre}</Tooltip>
-            )}
-          </Polyline>
-        ))}
+        riosOsm.map((d, i) => {
+          const ficha = fichaRioPorNombre(d.properties.nombre)
+          return (
+            <Polyline
+              key={`osm-agua-${i}`}
+              positions={aLeafletIgac(d.geometry.coordinates as unknown as number[][])}
+              pathOptions={{
+                color: '#5aa7d6',
+                weight: ficha ? 3 : 2,
+                opacity: 0.85,
+              }}
+              eventHandlers={
+                ficha
+                  ? { click: () => { window.location.href = `/territorio/${ficha}` } }
+                  : undefined
+              }
+            >
+              {d.properties.nombre !== 'stream' && d.properties.nombre !== 'river' && (
+                <Tooltip sticky>
+                  {d.properties.nombre}
+                  {ficha && (
+                    <span style={{ fontSize: '0.85em', color: '#366f77' }}>
+                      {' '}
+                      · clic para abrir su ficha
+                    </span>
+                  )}
+                </Tooltip>
+              )}
+            </Polyline>
+          )
+        })}
 
       {/* RESERVAS FORESTALES LEY 2ª (IGAC): UNA masa verde continua —
           136 fragmentos disueltos en 3 por tipo de zonificación (A/B/Previa

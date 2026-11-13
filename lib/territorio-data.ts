@@ -1,13 +1,20 @@
 /**
- * Fichas del territorio: reservas forestales, acueductos comunitarios y el
- * Acueducto de Popayán (AAPSA). Cada ficha tiene id, datos y texto ciudadano.
+ * Fichas del territorio: ríos vigilados, reservas forestales, acueductos
+ * comunitarios y el Acueducto de Popayán (AAPSA). Cada ficha tiene id,
+ * datos, texto ciudadano y los DOCUMENTOS que respaldan las afirmaciones.
  * La ubicación de acueductos y bocatomas se GENERALIZA (círculos amplios):
  * por seguridad, nunca puntos exactos.
  */
 
+export type DocumentoRespaldo = {
+  titulo: string
+  descripcion: string
+  url?: string
+}
+
 export type FichaTerritorio = {
   id: string
-  tipo: 'reserva' | 'acueducto'
+  tipo: 'reserva' | 'acueducto' | 'rio'
   titulo: string
   ubicacion: string
   datoClave: string
@@ -15,24 +22,112 @@ export type FichaTerritorio = {
   porQueImporta: string
   protege: string
   fuente: string
+  /** Documentos oficiales que respaldan las afirmaciones de la ficha. */
+  documentos?: DocumentoRespaldo[]
   /** Centro generalizado para la banderita en el mapa (círculo amplio). */
   center: [number, number]
 }
 
 export const fichasTerritorio: FichaTerritorio[] = [
+  // ── Ríos vigilados ──
+  {
+    id: 'rio-cauca',
+    tipo: 'rio',
+    titulo: 'Río Cauca',
+    ubicacion: 'Atraviesa el oriente del municipio; recibe al Molino, Las Piedras y el Pisojé',
+    datoClave:
+      'Sujeto de derechos desde 2019: la justicia ordenó protegerlo, conservarlo y restaurarlo',
+    cuenca: 'Cauca',
+    porQueImporta:
+      'El Cauca es el segundo río más grande de Colombia y la columna vertebral del agua del suroccidente del país. En 2019, el Tribunal Superior de Medellín lo declaró —junto con su cuenca y todos sus afluentes— entidad sujeto de derechos a la protección, la conservación, el mantenimiento y la restauración. La ley ya no lo trata como un recurso de uso libre: es un sujeto cuya salud debe defenderse por mandato judicial. Los tres ríos que vigilamos en Popayán —Las Piedras, Molino y Pisojé— desembocan en él: lo que les pase a ellos, le pasa al Cauca.',
+    protege:
+      'El agua del suroccidente colombiano y, en Popayán, la reserva hídrica que recibe de sus afluentes.',
+    fuente:
+      'Sentencia del Tribunal Superior de Medellín (2019) · geometría: OpenStreetMap',
+    documentos: [
+      {
+        titulo: 'Sentencia que declara al río Cauca sujeto de derechos (PDF, 46 págs.)',
+        descripcion:
+          'Tribunal Superior del Distrito Judicial de Medellín, Sala Civil — radicado 050013103004201900071, caso Hidroituango (2019). Declara al río Cauca, su cuenca y afluentes como entidad sujeto de derechos.',
+        url: 'https://tribunalmedellin.com/images/decisiones/civil/050013103004201900071.pdf',
+      },
+      {
+        titulo: 'Registro de la sentencia en la ANLA (Autoridad Nacional de Licencias Ambientales)',
+        descripcion:
+          'Ficha de jurisprudencia ambiental con el resumen oficial del fallo.',
+        url: 'https://www.anla.gov.co/wanla/eureka/jurisprudencia/sentencias/sentencia-t-038-de-2019-del-tribunal-superior-de-medellin-rio-cauca-su-cuenca-y-afluentes-como-entidad-sujeto-de-derechos-las-generaciones-futuras-son-sujetos-de-derecho-de-especial-proteccion-proyecto-hidroituango',
+      },
+      {
+        titulo: 'Plan de acción para proteger el río Cauca — MinAmbiente',
+        descripcion:
+          'Cómo avanzan el gobierno y las comunidades en la implementación del fallo.',
+        url: 'https://www.minambiente.gov.co/gobierno-y-comunidades-avanzan-en-plan-de-accion-para-proteger-el-rio-cauca-como-sujeto-de-derechos',
+      },
+    ],
+    center: [2.4445, -76.56],
+  },
+  {
+    id: 'rio-pisoje',
+    tipo: 'rio',
+    titulo: 'Río Pisojé',
+    ubicacion: 'Subcuenca del oriente, corregimientos de Santa Bárbara y El Sendero',
+    datoClave: '5 expedientes mineros sobre su subcuenca — la mayor presión del municipio',
+    cuenca: 'Pisojé (afluente del Cauca)',
+    porQueImporta:
+      'El Pisojé es la fuente alterna del sistema Tablazo —el que abastece a Popayán— cuando baja el caudal en época seca. Sobre su subcuenca hay 5 expedientes mineros, incluida la solicitud de 9.277 ha para bauxita (JIT-10451), la más grande del municipio. Si su agua se degrada, la ciudad pierde su plan B y las familias de Santa Bárbara y El Sendero pierden su fuente directa.',
+    protege:
+      'El agua de consumo de las veredas de su cuenca y la reserva alterna de la ciudad.',
+    fuente: 'ANM — shapefile de solicitudes (9-nov-2026) · geometría: OpenStreetMap',
+    center: [2.45, -76.53],
+  },
+  {
+    id: 'rio-las-piedras',
+    tipo: 'rio',
+    titulo: 'Río Las Piedras',
+    ubicacion: 'Subcuenca del oriente, corregimiento de Las Piedras',
+    datoClave: '2 expedientes mineros (LDL-08441 y PJV-12071) sobre su subcuenca',
+    cuenca: 'Las Piedras (afluente del Cauca)',
+    porQueImporta:
+      'Su subcuenca está catalogada como área de especial interés hídrico y zona de recarga del acueducto. Sobre ella caen las solicitudes LDL-08441 y PJV-12071. Es fuente directa del acueducto veredal de Las Piedras (~260 familias) y una de las fuentes del sistema de la ciudad.',
+    protege:
+      'El agua de consumo de las familias del corregimiento y las zonas de recarga hídrica.',
+    fuente: 'ANM — shapefile de solicitudes (9-nov-2026) · geometría: OpenStreetMap',
+    center: [2.442, -76.492],
+  },
+  {
+    id: 'rio-molino',
+    tipo: 'rio',
+    titulo: 'Río Molino (Molino-Pubús)',
+    ubicacion: 'Subcuenca que baja hacia la ciudad por el oriente',
+    datoClave: 'Aporta ~13% del agua del sistema Tablazo que abastece a Popayán',
+    cuenca: 'Molino-Pubús (afluente del Cauca)',
+    porQueImporta:
+      'La subcuenca Molino-Pubús abastece directamente a la ciudad: es una de las fuentes vivas del sistema Tablazo. Por eso las solicitudes mineras radicadas sobre esta cuenca se vigilan con especial cuidado: una afectación aquí no queda en el campo, llega a la llave de los payanenses.',
+    protege:
+      'Una porción directa del agua potable de la ciudad de Popayán.',
+    fuente: 'AAPSA — composición del sistema de abastecimiento · geometría: OpenStreetMap',
+    center: [2.455, -76.585],
+  },
   // ── Reserva forestal ──
   {
     id: 'reserva-forestal-central',
     tipo: 'reserva',
     titulo: 'Reserva Forestal Central (Ley 2ª de 1959)',
     ubicacion: 'Oriente y sur del municipio de Popayán',
-    datoClave: 'Zonificación «B» · Resolución 1922 de 2013',
+    datoClave: '34.210 ha en el municipio · Resolución 1922 de 2013',
     cuenca: 'Cauca, Pisojé y Las Piedras',
     porQueImporta:
-      'La Reserva Forestal Central Protectora (Ley 2ª de 1959) protege los bosques que regulan el agua en las partes altas y medias del municipio. Sus 134 polígonos dentro de Popayán son suelo de protección forestal: la minería no puede instalarse sin agotar antes una evaluación ambiental a fondo.',
+      'La Reserva Forestal Central Protectora (Ley 2ª de 1959) protege los bosques que regulan el agua en las partes altas y medias del municipio. Dentro de Popayán suma 34.210 hectáreas en tres masas continuas de zonificación A (preservación), B (restauración) y áreas con previa decisión de ordenamiento. Es suelo de protección forestal: la minería no puede instalarse sin agotar antes una evaluación ambiental a fondo.',
     protege:
       'Bosques altoandinos, zonas de recarga y el corredor biológico del oriente payanés.',
     fuente: 'IGAC — ambiente/reservasforestalesley2da (Resolución 1922 de 2013)',
+    documentos: [
+      {
+        titulo: 'Resolución 1922 de 2013 (MinAmbiente)',
+        descripcion:
+          'Acto administrativo que zonificó la Reserva Forestal Central Protectora. Solicitar copia a la CAR o consultarla en el SIGOT.',
+      },
+    ],
     center: [2.455, -76.51],
   },
   // ── Acueducto de Popayán (AAPSA) ──

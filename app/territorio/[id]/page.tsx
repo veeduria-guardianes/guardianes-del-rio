@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Droplets, Lock, MapPin, ShieldCheck, Waves } from 'lucide-react'
+import { ArrowLeft, Droplets, FileText, Lock, MapPin, ShieldCheck, Waves } from 'lucide-react'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
@@ -37,6 +37,12 @@ export default async function FichaTerritorioPage({
   if (!ficha) notFound()
 
   const esReserva = ficha.tipo === 'reserva'
+  const esRio = ficha.tipo === 'rio'
+  const etiqueta = esReserva
+    ? '🌲 Reserva forestal'
+    : esRio
+      ? '🌊 Río vigilado'
+      : '💧 Acueducto'
 
   return (
     <>
@@ -56,7 +62,7 @@ export default async function FichaTerritorioPage({
               esReserva ? 'bg-lime/40 text-forest' : 'bg-mist text-teal'
             }`}
           >
-            {esReserva ? '🌲 Reserva forestal' : '💧 Acueducto'}
+            {etiqueta}
           </span>
 
           <h1 className="mt-4 text-4xl md:text-5xl">{ficha.titulo}</h1>
@@ -80,6 +86,38 @@ export default async function FichaTerritorioPage({
             <h2 className="text-2xl">Por qué importa</h2>
             <p className="mt-3 leading-relaxed text-forest">{ficha.porQueImporta}</p>
           </section>
+
+          {ficha.documentos && ficha.documentos.length > 0 && (
+            <section aria-labelledby="documentos" className="mt-6 rounded-2xl border border-line bg-surface p-8">
+              <h2 id="documentos" className="flex items-center gap-2 text-2xl">
+                <FileText className="size-6 text-teal" strokeWidth={1.75} aria-hidden="true" />
+                Documentos que respaldan esta ficha
+              </h2>
+              <ul className="mt-4 flex flex-col gap-4">
+                {ficha.documentos.map((doc) => (
+                  <li key={doc.titulo} className="rounded-xl border border-line bg-paper p-4">
+                    {doc.url ? (
+                      <a
+                        href={doc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-teal underline-offset-4 hover:underline"
+                      >
+                        {doc.titulo} ↗
+                      </a>
+                    ) : (
+                      <p className="font-semibold text-forest">{doc.titulo}</p>
+                    )}
+                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">{doc.descripcion}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-xs leading-relaxed text-ink-soft">
+                Cada afirmación de esta ficha se apoya en documentos oficiales.
+                Si un enlace no funciona, repórtalo al canal de la veeduría.
+              </p>
+            </section>
+          )}
 
           <section className="mt-6 rounded-2xl border border-line bg-surface p-8">
             <h2 className="flex items-center gap-2 text-2xl">
