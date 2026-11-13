@@ -39,6 +39,23 @@ export function RelevanciaAgua() {
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
+
+      {/* Dato IGAC: vocación oficial del suelo */}
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-4 rounded-2xl bg-surface p-5">
+        <p className="text-sm leading-relaxed text-forest">
+          <strong className="font-display text-lg text-teal">0 hectáreas</strong> del
+          Cauca tienen vocación minera según la zonificación oficial de tierras del
+          IGAC. El <strong className="font-display text-lg text-teal">61%</strong> tiene
+          vocación de protección o recuperación.
+        </p>
+        <Link
+          href="/evidencia#vocacion"
+          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border-2 border-teal px-5 text-sm font-semibold text-teal transition-colors hover:bg-teal hover:text-surface"
+        >
+          La tierra ya tiene vocación
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      </div>
     </section>
   )
 }

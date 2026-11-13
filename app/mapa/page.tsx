@@ -24,6 +24,11 @@ export default function MapaPage() {
               primera vez, usa el <strong>recorrido guiado</strong>: el mapa te cuenta la
               historia paso a paso.
             </p>
+            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-mist px-4 py-2 text-sm font-medium text-teal">
+              🗺️ Nueva capa: activa <strong>«Zonificación de tierras (IGAC)»</strong> en el
+              panel para ver la vocación oficial del suelo — el 61% del Cauca es de
+              protección, 0 ha de minería.
+            </p>
           </div>
         </header>
         <MapExplorer />
