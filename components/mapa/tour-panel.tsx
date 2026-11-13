@@ -7,19 +7,19 @@ import { cifrasVeeduria } from '@/lib/mapa-data'
 export const tourSteps = [
   {
     title: '¿De dónde viene el agua de Popayán?',
-    text: `Los ríos gruesos del mapa son los cuatro amenazados por la minería: Cauca, Las Piedras, Molino y Pisojé, con su cauce real. El Pisojé (subcuenca de 1.885 hectáreas) es la fuente alterna del sistema Tablazo cuando baja el caudal en época seca.`,
+    text: `Los ríos gruesos del mapa son los cuatro que abastecen a Popayán y tienen minería radicada sobre su cuenca: Cauca, Las Piedras, Molino y Pisojé. El Pisojé (subcuenca de 1.885 hectáreas) es la fuente alterna del sistema Tablazo cuando baja el caudal en época seca. Toca un río para abrir su ficha.`,
     center: [2.44, -76.55] as [number, number],
     zoom: 12,
   },
   {
     title: 'La presión minera sobre la cuenca',
-    text: `Cada punto naranja es una solicitud minera viabilizada; el número sobre cada río dice cuántos expedientes caen sobre su cuenca. Hoy hay ${cifrasVeeduria.titulosVigentes} títulos vigentes y ${cifrasVeeduria.solicitudesTramite} solicitudes en trámite (ANM, consulta del 10 de octubre de 2026).`,
+    text: `Cada banderita es un expediente minero: naranja = viabilizada por la ANM, ámbar = en evaluación. Hoy hay ${cifrasVeeduria.titulosVigentes} títulos vigentes y ${cifrasVeeduria.solicitudesTramite} solicitudes en trámite (ANM, shapefile del 9 de noviembre de 2026).`,
     center: [2.46, -76.56] as [number, number],
     zoom: 11,
   },
   {
     title: 'El hallazgo: 53% de traslape',
-    text: `La solicitud LBJ-11441 (57,9 ha, veredas El Sendero y El Hogar) se traslapa en un ${cifrasVeeduria.traslapeLBJ}% con las áreas que la Alcaldía y el Acueducto de Popayán reconocen como de interés para el recurso hídrico. Toca el pin naranja para ver su ficha.`,
+    text: `La solicitud LBJ-11441 (57,9 ha, veredas El Sendero y El Hogar) se traslapa en un ${cifrasVeeduria.traslapeLBJ}% con las áreas que la Alcaldía y el Acueducto de Popayán reconocen como de interés para el recurso hídrico. Toca su banderita naranja para ver la ficha del expediente.`,
     center: [2.4495, -76.5505] as [number, number],
     zoom: 13,
   },
@@ -31,7 +31,7 @@ export const tourSteps = [
   },
   {
     title: 'Explora libremente',
-    text: 'Activa y desactiva capas, busca tu vereda o municipio, toca un río para saber qué aporta al acueducto y toca cualquier pin para conocer su expediente. Todas las fichas están en la sección Concesiones.',
+    text: 'Activa y desactiva capas, busca tu vereda o municipio. Toca un río para su ficha, una banderita para el expediente minero, un pin azul para el acueducto de tu vereda o el área azul para conocer por qué la protegen.',
     center: [2.45, -76.56] as [number, number],
     zoom: 12,
   },
