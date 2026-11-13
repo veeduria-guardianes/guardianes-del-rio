@@ -63,13 +63,25 @@ export type PoligonoProvisional = {
 function circulo(center: LatLng, radioMetros: number, pasos = 40): LatLng[] {
   const [lat, lon] = center
   const dLat = (radioMetros / 111320)
-  const dLon = radioMetros / (111320 * Math.cos((lat * Math.PI) / 180))
+  const dLon = (radioMetros / (111320 * Math.cos((lat * Math.PI) / 180)))
   const pts: LatLng[] = []
   for (let i = 0; i <= pasos; i++) {
     const t = (i / pasos) * 2 * Math.PI
     pts.push([lat + dLat * Math.sin(t), lon + dLon * Math.cos(t)])
   }
   return pts
+}
+
+/** Traduce el estado del shapefile ANM al vocabulario único de estados
+ *  (EstadoConcesion) para que color y etiqueta coincidan con el mapa. */
+function normalizarEstado(tituloEstado: string, id: string): string {
+  const registrado = concessions.find((c) => c.id === id)?.status
+  if (registrado) return registrado
+  const t = tituloEstado.toLowerCase()
+  if (t.includes('título') || t.includes('titulo')) return 'Título vigente'
+  if (t.includes('viabiliz')) return 'Viabilizada'
+  if (t.includes('espera') || t.includes('radicada')) return 'En espera'
+  return 'Solicitud vigente'
 }
 
 /** Dataset provisional desde las concesiones documentadas (Acta 001/2025). */
@@ -176,7 +188,7 @@ export function calcularCercania(
         return {
           id,
           nombre: f.properties.codigo,
-          estado: f.properties.titulo_estado,
+          estado: normalizarEstado(f.properties.titulo_estado, id),
           cuenca,
           hectareas: f.properties.area_ha,
           traslape: p?.traslape,

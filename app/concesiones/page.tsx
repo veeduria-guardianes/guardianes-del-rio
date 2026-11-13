@@ -4,18 +4,12 @@ import { ArrowRight, Pickaxe, TriangleAlert } from 'lucide-react'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
-import { cifrasVeeduria, concessions, titulosVigentes } from '@/lib/mapa-data'
+import { cifrasVeeduria, concessions, titulosVigentes, ESTADO_BADGE } from '@/lib/mapa-data'
 
 export const metadata: Metadata = {
   title: 'Concesiones bajo vigilancia · Guardianes y Guardianas del Río',
   description:
     'Fichas de los títulos y solicitudes mineras que la veeduría sigue en Popayán: expedientes viabilizados y en trámite sobre los ríos Cauca, Las Piedras, Molino y Pisojé.',
-}
-
-const toneByStatus: Record<string, string> = {
-  'Título vigente': 'bg-[#c94f13] text-surface',
-  Viabilizada: 'bg-ember text-surface',
-  'Solicitud vigente': 'bg-peach text-forest',
 }
 
 export default function ConcesionesPage() {
@@ -53,7 +47,7 @@ export default function ConcesionesPage() {
               >
                 <div className="flex items-center justify-between gap-3">
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${toneByStatus[item.status]}`}
+                    className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${ESTADO_BADGE[item.status]}`}
                   >
                     {item.status}
                   </span>

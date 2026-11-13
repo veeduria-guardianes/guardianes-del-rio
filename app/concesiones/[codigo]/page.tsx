@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Ruler, Trees, TriangleAler
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
-import { concessions } from '@/lib/mapa-data'
+import { concessions, ESTADO_BADGE } from '@/lib/mapa-data'
 
 type Params = { codigo: string }
 
@@ -25,12 +25,6 @@ export async function generateMetadata({
     title: `${c.name} · ${c.titular} | Guardianes y Guardianas del Río`,
     description: `Ficha del expediente minero ${c.name} en ${c.municipio}: ${c.hectares.toLocaleString('es-CO')} ha en ${c.veredas.join(', ')}. Estado: ${c.status}.`,
   }
-}
-
-const toneByStatus: Record<string, string> = {
-  'Título vigente': 'bg-[#c94f13] text-surface',
-  Viabilizada: 'bg-ember text-surface',
-  'Solicitud vigente': 'bg-peach text-forest',
 }
 
 export default async function FichaConcesionPage({ params }: { params: Promise<Params> }) {
@@ -54,7 +48,7 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
           <article className="mt-6 rounded-2xl border border-line bg-surface p-8 md:p-10">
             <div className="flex flex-wrap items-center gap-3">
               <span
-                className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${toneByStatus[c.status]}`}
+                className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${ESTADO_BADGE[c.status]}`}
               >
                 {c.status}
               </span>

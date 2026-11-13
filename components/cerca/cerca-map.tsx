@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import { useEffect, useMemo } from 'react'
 import { MapContainer, Circle, CircleMarker, Polygon, TileLayer, Tooltip, useMap } from 'react-leaflet'
-import type { LatLng } from '@/lib/mapa-data'
+import { ESTADO_COLOR, type EstadoConcesion, type LatLng } from '@/lib/mapa-data'
 import type { ResultadoCerca } from '@/lib/cerca'
 
 type CercaMapProps = {
@@ -64,9 +64,11 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
           key={r.id}
           positions={r.poligono}
           pathOptions={{
-            color: i === 0 ? '#df5e1d' : '#f9ba6b',
+            // Color por estado del trámite (misma escala del mapa);
+            // el más cercano (i===0) lleva borde más grueso.
+            color: ESTADO_COLOR[r.estado as EstadoConcesion] ?? '#f0b429',
             weight: i === 0 ? 3 : 2,
-            fillColor: i === 0 ? '#df5e1d' : '#f9ba6b',
+            fillColor: ESTADO_COLOR[r.estado as EstadoConcesion] ?? '#f0b429',
             fillOpacity: 0.25,
           }}
         >

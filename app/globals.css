@@ -18,6 +18,11 @@
      contraste AA (mínimo 4.5:1). El tono vivo se mantiene en piezas grandes:
      láminas, pines del mapa y cifras. */
   --color-ember: #c94f13;
+  /* Escala de estados mineros (fuente única: ESTADO_COLOR en lib/mapa-data.ts).
+     Mientras más oscuro, más avanzado el trámite. */
+  --color-rust: #7c2d12;  /* título vigente: derecho ya concedido */
+  --color-amber: #f0b429; /* solicitud en trámite / en evaluación */
+  --color-sand: #cbb894;  /* radicada, a la espera de evaluación */
   --color-lime: #9dc044;
   --color-water: #7fb9e6;
   --color-peach: #f9ba6b;

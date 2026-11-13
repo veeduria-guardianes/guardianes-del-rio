@@ -1,15 +1,9 @@
 import Link from 'next/link'
 import { ArrowRight, TriangleAlert } from 'lucide-react'
-import { concessions } from '@/lib/mapa-data'
+import { concessions, ESTADO_BADGE } from '@/lib/mapa-data'
 
 /** Expedientes destacados en la portada; el listado completo vive en /concesiones. */
 const destacadas = ['lbj-11441', 'kjs-15091', '513245']
-
-const toneByStatus: Record<string, string> = {
-  'Título vigente': 'bg-[#c94f13] text-surface',
-  Viabilizada: 'bg-ember text-surface',
-  'Solicitud vigente': 'bg-peach text-forest',
-}
 
 export function Concessions() {
   const cards = destacadas
@@ -42,7 +36,7 @@ export function Concessions() {
               className="flex flex-col rounded-2xl border border-line bg-surface p-7"
             >
               <span
-                className={`self-start rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${toneByStatus[item.status]}`}
+                className={`self-start rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${ESTADO_BADGE[item.status]}`}
               >
                 {item.status}
               </span>

@@ -10,9 +10,11 @@ import {
   aqueducts,
   concessions,
   expedientesPorRio,
+  ESTADO_COLOR,
   layerColors,
   protectedZones,
   rivers,
+  type EstadoConcesion,
   type LatLng,
   type LayerId,
 } from '@/lib/mapa-data'
@@ -91,13 +93,35 @@ function centroPoligono(geom: { type: string; coordinates: number[][][] | number
   return [sLat / n, sLon / n]
 }
 
-function banderaIcon(color: string, seleccionado: boolean) {
+type EstadoForma = 'titulo' | 'viabilizada' | 'tramite' | 'espera'
+
+/** Forma del banderín según el estado del trámite. */
+function formaDeEstado(status?: string): EstadoForma {
+  if (status === 'Título vigente') return 'titulo'
+  if (status === 'Viabilizada') return 'viabilizada'
+  if (status === 'En espera') return 'espera'
+  return 'tramite'
+}
+
+/** Banderita al centroide de cada polígono real: asta verde bosque con
+ *  banderín del COLOR y FORMA del estado — cada categoría minera se
+ *  distingue por tono Y por silueta (útil también para daltonismo). */
+function banderaIcon(color: string, seleccionado: boolean, forma: EstadoForma = 'viabilizada') {
   const h = seleccionado ? 52 : 42
+  // Siluetas: título = estandarte recto · viabilizada = triángulo ·
+  // trámite = golondrina (muesca) · espera = círculo (nada definido aún).
+  const trazos: Record<EstadoForma, string> = {
+    titulo: '<path d="M7 3 H24 V14 H7 Z"',
+    viabilizada: '<path d="M7 3 L24 8.5 L7 14 Z"',
+    tramite: '<path d="M7 3 L24 8.5 L7 14 L12.5 8.5 Z"',
+    espera: '<circle cx="14.5" cy="8.5" r="6"',
+  }
+  const cuerpo = `${trazos[forma]} fill="${color}" stroke="#FFFDF8" stroke-width="2"/>`
   return L.divIcon({
     className: '',
     iconSize: [h * 0.7, h],
     iconAnchor: [3, h - 2], // ancla en la base del asta
-    html: `<svg width="${Math.round(h * 0.7)}" height="${h}" viewBox="0 0 26 38" style="filter:drop-shadow(0 2px 4px rgba(31,58,42,.4))"><line x1="4" y1="2" x2="4" y2="36" stroke="#225130" stroke-width="3" stroke-linecap="round"/><path d="M7 3 L24 8.5 L7 14 Z" fill="${color}" stroke="#FFFDF8" stroke-width="2"/></svg>`,
+    html: `<svg width="${Math.round(h * 0.7)}" height="${h}" viewBox="0 0 26 38" style="filter:drop-shadow(0 2px 4px rgba(31,58,42,.4))"><line x1="4" y1="2" x2="4" y2="36" stroke="#225130" stroke-width="3" stroke-linecap="round"/>${cuerpo}</svg>`,
   })
 }
 
@@ -159,6 +183,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
   )
 
   function layerOf(status: string): LayerId {
+    if (status === 'En espera') return 'tramite'
     if (status === 'Título vigente') return 'otorgados'
     if (status === 'Viabilizada') return 'viabilizadas'
     return 'tramite'
@@ -257,8 +282,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           const capaVisible = status ? activeLayers[layerOf(status)] : true
           if (!capaVisible) return null
           const selected = p.id === selectedId
-          const isViabilizada = status === 'Viabilizada'
-          const colorBandera = isViabilizada ? '#df5e1d' : '#f9ba6b'
+          const colorEstado = ESTADO_COLOR[(status ?? 'Solicitud vigente') as EstadoConcesion]
           const centroide = centroidePoligono(f.geometry)
           return (
             <Polygon
@@ -266,10 +290,10 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
               positions={ring}
               eventHandlers={{ click: () => onSelect(p.id) }}
               pathOptions={{
-                color: selected ? '#225130' : activo ? '#df5e1d' : '#e6dccb',
+                color: selected ? '#225130' : colorEstado,
                 weight: selected ? 3.5 : activo ? 2.5 : 1.5,
-                fillColor: activo ? '#df5e1d' : '#f9ba6b',
-                fillOpacity: activo ? 0.3 : 0.15,
+                fillColor: colorEstado,
+                fillOpacity: activo ? 0.3 : 0.16,
                 dashArray: activo ? undefined : '4 4',
               }}
             >
@@ -302,14 +326,13 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           const capaVisible = status ? activeLayers[layerOf(status)] : true
           if (!capaVisible) return null
           const selected = p.id === selectedId
-          const isViabilizada = status === 'Viabilizada'
-          const colorBandera = isViabilizada ? '#df5e1d' : '#f9ba6b'
+          const colorBandera = ESTADO_COLOR[(status ?? 'Solicitud vigente') as EstadoConcesion]
           const centroide = centroidePoligono(f.geometry)
           return (
             <Marker
               key={`bandera-${p.id}`}
               position={centroide}
-              icon={banderaIcon(colorBandera, selected)}
+              icon={banderaIcon(colorBandera, selected, formaDeEstado(status))}
               title={`${p.codigo} (${concession?.status ?? p.titulo_estado})`}
               zIndexOffset={selected ? 1000 : 500}
               eventHandlers={{ click: () => onSelect(p.id) }}

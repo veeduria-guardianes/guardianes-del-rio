@@ -3,10 +3,10 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 const legend = [
-  { label: 'Solicitud viabilizada', swatch: 'bg-ember' },
-  { label: 'Solicitud en trámite', swatch: 'bg-peach' },
+  { label: 'Solicitud viabilizada', swatch: 'bg-[#df5e1d]' },
+  { label: 'Solicitud en evaluación', swatch: 'bg-[#f0b429]' },
   { label: 'Áreas de interés hídrico', swatch: 'bg-lime' },
-  { label: 'Ríos amenazados', swatch: 'bg-water' },
+  { label: 'Ríos con minería en su cuenca', swatch: 'bg-water' },
 ]
 
 export function MapSection() {
@@ -18,10 +18,10 @@ export function MapSection() {
             El mapa del agua
           </h2>
           <p className="mt-5 text-lg text-ink-soft">
-            Cruzamos las solicitudes mineras viabilizadas con los cuatro ríos
-            amenazados que abastecen a Popayán —Cauca, Las Piedras, Molino y
-            Pisojé, con su cauce real— para que cualquiera pueda ver dónde está
-            el riesgo.
+            Cruzamos las solicitudes mineras con los cuatro ríos que abastecen
+            a Popayán —Cauca, Las Piedras, Molino y Pisojé, con su cauce real—
+            para que cualquiera pueda ver dónde está el riesgo sobre el agua
+            que bebe la ciudad.
           </p>
           <Link
             href="/mapa"

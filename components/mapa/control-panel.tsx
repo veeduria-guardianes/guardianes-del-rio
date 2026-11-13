@@ -14,8 +14,26 @@ import {
   Waves,
   type LucideIcon,
 } from 'lucide-react'
-import { municipalities, type LayerId, type Municipality } from '@/lib/mapa-data'
+import { municipalities, ESTADO_COLOR, type LayerId, type Municipality } from '@/lib/mapa-data'
 import { HelpTip } from '@/components/site/help-tip'
+
+type FormaBanderin = 'titulo' | 'viabilizada' | 'tramite' | 'espera'
+
+/** Mini-banderín idéntico al del mapa (misma forma y color por estado):
+ *  la leyenda muestra exactamente lo que se ve sobre el terreno. Los tonos
+ *  claros (ámbar, arena) llevan borde bosque para leerse sobre el papel. */
+function Banderin({ color, forma }: { color: string; forma: FormaBanderin }) {
+  const borde = color === '#f0b429' || color === '#cbb894' ? '#225130' : '#FFFDF8'
+  return (
+    <svg width="17" height="24" viewBox="0 0 26 38" aria-hidden="true" className="shrink-0">
+      <line x1="4" y1="2" x2="4" y2="36" stroke="#225130" strokeWidth="3" strokeLinecap="round" />
+      {forma === 'titulo' && <path d="M7 3 H24 V14 H7 Z" fill={color} stroke={borde} strokeWidth="1.5" />}
+      {forma === 'viabilizada' && <path d="M7 3 L24 8.5 L7 14 Z" fill={color} stroke={borde} strokeWidth="1.5" />}
+      {forma === 'tramite' && <path d="M7 3 L24 8.5 L7 14 L12.5 8.5 Z" fill={color} stroke={borde} strokeWidth="1.5" />}
+      {forma === 'espera' && <circle cx="14.5" cy="8.5" r="6" fill={color} stroke={borde} strokeWidth="1.5" />}
+    </svg>
+  )
+}
 
 const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[] = [
   {
@@ -78,16 +96,20 @@ const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[]
 
 const legend = [
   {
-    label: '🚩 Solicitud viabilizada — la ANM la declaró viable, puede avanzar',
-    swatch: <span className="size-3.5 rounded-full bg-ember ring-2 ring-surface" />,
+    label: 'Título vigente — derecho ya concedido para explorar y explotar',
+    swatch: <Banderin color={ESTADO_COLOR['Título vigente']} forma="titulo" />,
   },
   {
-    label: '🚩 Solicitud en trámite — expediente abierto ante la ANM',
-    swatch: <span className="size-3.5 rounded-full bg-peach ring-2 ring-surface" />,
+    label: 'Solicitud viabilizada — la ANM la declaró viable, puede avanzar',
+    swatch: <Banderin color={ESTADO_COLOR.Viabilizada} forma="viabilizada" />,
   },
   {
-    label: '🚩 Título otorgado — derecho ya concedido para explorar/explotar',
-    swatch: <span className="size-3.5 rounded-full bg-[#c94f13] ring-2 ring-surface" />,
+    label: 'Solicitud en evaluación — expediente abierto ante la ANM',
+    swatch: <Banderin color={ESTADO_COLOR['Solicitud vigente']} forma="tramite" />,
+  },
+  {
+    label: 'En espera — radicada ante la ANM, aún sin evaluación (ninguna hoy)',
+    swatch: <Banderin color={ESTADO_COLOR['En espera']} forma="espera" />,
   },
   {
     label: '💧 Acueducto — sistema que abastece a las comunidades',

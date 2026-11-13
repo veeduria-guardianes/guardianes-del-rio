@@ -3,18 +3,12 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { ArrowRight, MapPin, Ruler, TriangleAlert, User, Waves, X } from 'lucide-react'
-import type { Concession } from '@/lib/mapa-data'
+import { ESTADO_BADGE, ESTADO_FRASE, type Concession } from '@/lib/mapa-data'
 import { HelpTip } from '@/components/site/help-tip'
 
 type DetailPanelProps = {
   concession: Concession
   onClose: () => void
-}
-
-const toneByStatus: Record<string, string> = {
-  'Título vigente': 'bg-[#c94f13] text-surface',
-  Viabilizada: 'bg-ember text-surface',
-  'Solicitud vigente': 'bg-peach text-forest',
 }
 
 export function DetailPanel({ concession, onClose }: DetailPanelProps) {
@@ -37,12 +31,14 @@ export function DetailPanel({ concession, onClose }: DetailPanelProps) {
       <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
         <div>
           <span
-            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${toneByStatus[concession.status]}`}
+            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${ESTADO_BADGE[concession.status]}`}
           >
             <HelpTip termino={concession.status}>
-              {concession.status === 'Viabilizada'
-                ? 'La ANM encontró viables sus componentes técnico, jurídico, económico y ambiental. No es una autorización para minar, pero sí un paso avanzado del trámite.'
-                : 'Expediente abierto ante la ANM que aún no ha sido resuelto.'}
+              {concession.status === 'Título vigente'
+                ? 'Derecho ya otorgado por el Estado para explorar y explotar minerales en el área.'
+                : concession.status === 'Viabilizada'
+                  ? 'La ANM encontró viables sus componentes técnico, jurídico, económico y ambiental. No es una autorización para minar, pero sí un paso avanzado del trámite.'
+                  : ESTADO_FRASE[concession.status]}
             </HelpTip>
           </span>
           <h2 id="detalle-title" className="mt-3 text-2xl">

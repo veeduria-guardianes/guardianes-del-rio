@@ -24,7 +24,36 @@ export type LayerId = 'otorgados' | 'viabilizadas' | 'tramite' | 'rios' | 'acued
 
 export type LatLng = [number, number]
 
-export type EstadoConcesion = 'Título vigente' | 'Viabilizada' | 'Solicitud vigente'
+export type EstadoConcesion = 'Título vigente' | 'Viabilizada' | 'Solicitud vigente' | 'En espera'
+
+/** Escala visual de estados mineros — fuente única para mapa, leyenda,
+ *  fichas y /cerca. Mientras más oscuro el tono, más avanzado el trámite;
+ *  la forma del banderín también cambia (ver banderaIcon) para que las
+ *  categorías se distingan incluso sin distinción de color.
+ *  «En espera» = radicada ante la ANM y aún sin evaluación (ninguna en
+ *  los datos actuales: aparece en cuanto el equipo la registre). */
+export const ESTADO_COLOR: Record<EstadoConcesion, string> = {
+  'Título vigente': '#7c2d12', // óxido — derecho ya concedido
+  Viabilizada: '#df5e1d', // naranja vivo — la ANM la declaró viable
+  'Solicitud vigente': '#f0b429', // ámbar — expediente en evaluación
+  'En espera': '#cbb894', // arena — radicada, sin evaluación aún
+}
+
+/** Clases de insignia por estado (fichas, tablas y portada). */
+export const ESTADO_BADGE: Record<EstadoConcesion, string> = {
+  'Título vigente': 'bg-[#7c2d12] text-surface',
+  Viabilizada: 'bg-[#df5e1d] text-surface',
+  'Solicitud vigente': 'bg-[#f0b429] text-forest',
+  'En espera': 'bg-[#cbb894] text-forest',
+}
+
+/** Frase corta de cada estado para leyendas y tarjetas. */
+export const ESTADO_FRASE: Record<EstadoConcesion, string> = {
+  'Título vigente': 'derecho ya concedido para explorar y explotar',
+  Viabilizada: 'la ANM la declaró viable, puede avanzar',
+  'Solicitud vigente': 'expediente abierto, en evaluación ante la ANM',
+  'En espera': 'radicada, todavía sin evaluación de la ANM',
+}
 
 export type Concession = {
   id: string
@@ -601,9 +630,9 @@ export const municipalities: Municipality[] = [
 ]
 
 export const layerColors: Record<LayerId, string> = {
-  otorgados: '#c94f13',
-  viabilizadas: '#df5e1d',
-  tramite: '#f9ba6b',
+  otorgados: ESTADO_COLOR['Título vigente'],
+  viabilizadas: ESTADO_COLOR.Viabilizada,
+  tramite: ESTADO_COLOR['Solicitud vigente'],
   rios: '#7fb9e6',
   acueductos: '#7fb9e6',
   protegidas: '#9dc044',
