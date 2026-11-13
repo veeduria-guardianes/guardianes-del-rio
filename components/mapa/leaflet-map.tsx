@@ -19,6 +19,13 @@ import {
 import { aLeaflet, cargarPoligonos, centroidePoligono, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
 import { fichasTerritorio } from '@/lib/territorio-data'
 import {
+  cargarZonificacion,
+  familiaPorClase,
+  aLeafletZonificacion,
+  simplificarAnillo,
+  type ZonificacionGeoJSON,
+} from '@/lib/zonificacion-data'
+import {
   aLeafletIgac,
   aLeafletReservas,
   cargarCascoUrbano,
@@ -119,6 +126,15 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
   const [reservasForestales, setReservasForestales] = useState<ReservaForestalProps[] | null>(null)
   const [cascoUrbano, setCascoUrbano] = useState<SectorUrbanoProps[] | null>(null)
   const [riosOsm, setRiosOsm] = useState<TramoAguaProps[] | null>(null)
+  const [zonificacion, setZonificacion] = useState<ZonificacionGeoJSON | null>(null)
+
+  // Carga diferida: el GeoJSON de 2,7 MB solo se descarga al activar la capa
+  useEffect(() => {
+    if (activeLayers.zonificacion && !zonificacion) {
+      cargarZonificacion().then(setZonificacion)
+    }
+  }, [activeLayers.zonificacion, zonificacion])
+
   useEffect(() => {
     cargarPoligonos().then(setDatosReales)
     cargarLimiteMunicipal().then(setLimiteMunicipal)
@@ -437,6 +453,43 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
               </Marker>
             )
           })}
+
+      {/* ZONIFICACIÓN DE TIERRAS (IGAC 2009): vocación oficial del suelo.
+          Carga diferida (2,7 MB solo al activar). Polígonos semitransparentes
+          agrupados en 4 familias; popup ciudadano citando al IGAC. */}
+      {zonificacion &&
+        activeLayers.zonificacion &&
+        zonificacion.features.map((f, i) => {
+          const p = f.properties
+          const fam = familiaPorClase(p.clase)
+          const ring = simplificarAnillo(f.geometry.coordinates[0], 200)
+          return (
+            <Polygon
+              key={`zon-${i}`}
+              positions={aLeafletZonificacion(ring)}
+              pathOptions={{
+                color: fam.color,
+                weight: 1.5,
+                fillColor: fam.color,
+                fillOpacity: fam.fillOpacity,
+              }}
+            >
+              <Tooltip sticky>
+                <b>{p.uso_princi}</b>
+                <br />
+                <span style={{ fontSize: '0.85em', color: '#366f77' }}>{fam.titulo}</span>
+                <br />
+                <span style={{ fontSize: '0.85em' }}>
+                  «{p.recomendac?.slice(0, 140) || p.caracteris?.slice(0, 140)}»
+                </span>
+                <br />
+                <span style={{ fontSize: '0.8em' }}>
+                  Vocación según IGAC, Zonificación 2009 · Área: {p.area_ha.toLocaleString('es-CO')} ha en el Cauca
+                </span>
+              </Tooltip>
+            </Polygon>
+          )
+        })}
     </MapContainer>
   )
 }

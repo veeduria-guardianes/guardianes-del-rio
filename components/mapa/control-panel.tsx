@@ -25,6 +25,7 @@ const layers: { id: LayerId; label: string; icon: LucideIcon }[] = [
   { id: 'acueductos', label: 'Acueductos y captaciones', icon: Droplets },
   { id: 'protegidas', label: 'Áreas de interés hídrico', icon: Trees },
   { id: 'reservas', label: 'Reservas forestales (Ley 2ª)', icon: Trees },
+  { id: 'zonificacion', label: 'Zonificación de tierras (IGAC)', icon: Trees },
 ]
 
 const legend = [
@@ -37,6 +38,10 @@ const legend = [
     label: 'Área de interés hídrico',
     swatch: <span className="h-3 w-5 rounded-sm border-2 border-dashed border-[#6f9a1f] bg-lime/40" />,
   },
+  { label: 'Agua y ecosistemas (IGAC)', swatch: <span className="size-3.5 rounded-full bg-teal ring-2 ring-surface" /> },
+  { label: 'Protección (IGAC)', swatch: <span className="size-3.5 rounded-full bg-forest ring-2 ring-surface" /> },
+  { label: 'Territorios colectivos', swatch: <span className="size-3.5 rounded-full bg-ember ring-2 ring-surface" /> },
+  { label: 'Agropecuaria (IGAC)', swatch: <span className="size-3.5 rounded-full bg-lime ring-2 ring-surface" /> },
 ]
 
 type ControlPanelProps = {
@@ -117,8 +122,10 @@ export function ControlPanel({ activeLayers, onToggle, onGoTo }: ControlPanelPro
         <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-xs leading-relaxed text-ink-soft">
           La geometría de las 17 solicitudes es el shapefile oficial de la
           ANM (9-nov-2026). Los 19 títulos vigentes se agregan cuando el
-          catastro publique sus polígonos. Las reservas forestales y el
-          límite municipal son capas oficiales del IGAC.
+          catastro publique sus polígonos. Las reservas forestales, el
+          límite municipal y la zonificación son capas oficiales del IGAC.
+          La zonificación de tierras es un estudio de vocación a escala
+          departamental (2009): no sustituye el POT.
         </p>
       </fieldset>
 

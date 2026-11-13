@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Ruler, TriangleAlert, User, Waves } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Ruler, Trees, TriangleAlert, User, Waves } from 'lucide-react'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
@@ -107,6 +107,15 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
                   <div>
                     <dt className="text-xs uppercase tracking-[0.12em] text-ink-soft">Radicada ante la ANM</dt>
                     <dd className="font-semibold text-forest">{c.radicacion}</dd>
+                  </div>
+                </div>
+              )}
+              {c.vocacion_suelo && (
+                <div className="flex items-start gap-3">
+                  <Trees className="mt-1 size-5 shrink-0 text-teal" strokeWidth={1.75} aria-hidden="true" />
+                  <div>
+                    <dt className="text-xs uppercase tracking-[0.12em] text-ink-soft">Suelo de vocación</dt>
+                    <dd className="font-semibold text-forest">{c.vocacion_suelo} (IGAC 2009)</dd>
                   </div>
                 </div>
               )}

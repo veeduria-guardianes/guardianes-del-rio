@@ -20,7 +20,7 @@
  * oficiales (Celda Minera).
  */
 
-export type LayerId = 'otorgados' | 'viabilizadas' | 'tramite' | 'rios' | 'acueductos' | 'protegidas' | 'reservas'
+export type LayerId = 'otorgados' | 'viabilizadas' | 'tramite' | 'rios' | 'acueductos' | 'protegidas' | 'reservas' | 'zonificacion'
 
 export type LatLng = [number, number]
 
@@ -42,6 +42,7 @@ export type Concession = {
   position: LatLng
   summary: string
   traslapePct?: number
+  vocacion_suelo?: string
   fuente: string
 }
 
@@ -607,6 +608,7 @@ export const layerColors: Record<LayerId, string> = {
   acueductos: '#7fb9e6',
   protegidas: '#9dc044',
   reservas: '#6f9a1f',
+  zonificacion: '#366f77',
 }
 
 export const layerColorsReservas = '#9dc044'

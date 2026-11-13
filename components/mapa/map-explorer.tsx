@@ -23,6 +23,7 @@ const initialLayers: Record<LayerId, boolean> = {
   acueductos: true,
   protegidas: true,
   reservas: true,
+  zonificacion: false,
 }
 
 export function MapExplorer() {
