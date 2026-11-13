@@ -41,7 +41,7 @@ const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[]
     label: 'Ríos con minería en su cuenca',
     icon: Waves,
     porQue:
-      'Los 4 ríos que abastecen a Popayán tienen títulos o solicitudes mineras radicadas sobre sus subcuencas. El Pisojé lleva 5 expedientes y Las Piedras 2 (ANM, shapefile nov-2026).',
+      'Los 4 ríos que abastecen a Popayán tienen títulos o solicitudes mineras radicadas sobre sus subcuencas. El Pisojé lleva 5 expedientes y Las Piedras 2 (ANM, shapefile nov-2026). Las quebradas menores aparecen al acercar el mapa.',
   },
   {
     id: 'viabilizadas',

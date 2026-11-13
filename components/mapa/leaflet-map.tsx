@@ -126,6 +126,21 @@ function banderaIcon(color: string, seleccionado: boolean, forma: EstadoForma = 
   })
 }
 
+/** Reporta el nivel de zoom para la generalización por escala
+ *  (metodología cartográfica: más detalle solo al acercarse). */
+function EscalaActual({ onZoom }: { onZoom: (z: number) => void }) {
+  const map = useMap()
+  useEffect(() => {
+    const fn = () => onZoom(map.getZoom())
+    fn()
+    map.on('zoomend', fn)
+    return () => {
+      map.off('zoomend', fn)
+    }
+  }, [map, onZoom])
+  return null
+}
+
 function ResizeWatcher() {
   const map = useMap()
   useEffect(() => {
@@ -166,6 +181,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
   const [riosOsm, setRiosOsm] = useState<TramoAguaProps[] | null>(null)
   const [zonificacion, setZonificacion] = useState<ZonificacionGeoJSON | null>(null)
   const [zonificacionPty, setZonificacionPty] = useState<ZonificacionGeoJSON | null>(null)
+  const [zoomActual, setZoomActual] = useState(MAP_ZOOM)
 
   // Carga diferida: el GeoJSON de 2,7 MB solo se descarga al activar la capa
   useEffect(() => {
@@ -221,6 +237,234 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
       />
       <ResizeWatcher />
       <FocusController focus={focus} />
+      <EscalaActual onZoom={setZoomActual} />
+
+      {/* CAPAS OFICIALES IGAC: casco urbano + límite municipal.
+          Fuentes: mapas.igac.gov.co (servicios ArcGIS REST). La capa IGAC de
+          drenajes 500k se retiró: sus líneas rectas no coinciden con el mapa
+          base — la capa OSM de arriba es fiel. */}
+
+      {/* CASCO URBANO de Popayán: UN perímetro continuo (sectores censales
+          DANE disueltos, sin bordes internos). La división oficial en 9
+          comunas de Planeación la reemplazará cuando se publique. */}
+      {cascoUrbano &&
+        cascoUrbano.flatMap((s, i) => {
+          const g = s.geometry
+          const pols: number[][][][] =
+            g.type === 'Polygon'
+              ? [g.coordinates as unknown as number[][][]]
+              : (g.coordinates as unknown as number[][][][])
+          return pols.map((pol, j) => (
+            <Polygon
+              key={`igac-casco-${i}-${j}`}
+              positions={pol.map((anillo) => aLeafletIgac(anillo))}
+              pathOptions={{
+                color: '#366f77',
+                weight: 3.5,
+                fillColor: '#366f77',
+                fillOpacity: 0.11,
+              }}
+            >
+              <Tooltip sticky>
+                <b>Casco urbano de Popayán</b>
+                <br />
+                {s.properties.area_km2.toLocaleString('es-CO')} km² de ciudad
+                <br />
+                <span style={{ fontSize: '0.85em' }}>
+                  Fuente: IGAC — sectores censales urbanos disueltos. La
+                  división oficial en 9 comunas se integrará cuando
+                  Planeación la publique.
+                </span>
+              </Tooltip>
+            </Polygon>
+          ))
+        })}
+
+      {limiteMunicipal && (
+        <Polygon
+          key="igac-limite"
+          positions={aLeafletIgac(limiteMunicipal.geometry.coordinates[0])}
+          pathOptions={{
+            color: '#225130',
+            weight: 3,
+            dashArray: '10 6',
+            fill: false,
+          }}
+        >
+          <Tooltip sticky>
+            <b>Limite municipal de {limiteMunicipal.properties.nombre}</b>
+            <br />
+            POT {limiteMunicipal.properties.pot_aprobacion} · vigencia{' '}
+            {limiteMunicipal.properties.pot_vigencia}
+            <br />
+            <span style={{ fontSize: '0.85em' }}>Fuente: IGAC — datosnacionalespot</span>
+          </Tooltip>
+        </Polygon>
+      )}
+
+      {/* RED HÍDRICA JERÁRQUICA del municipio (OSM, 157 vías): el grosor
+          cuenta la jerarquía — el Cauca, que recoge a todos, va grueso y
+          con halo crema hasta salir del municipio; los ríos afluentes en
+          medio; las quebradas nombradas finas; y las menores, muy finas,
+          proporcionales a su tamaño real. Los 4 ríos vigilados abren su
+          ficha al hacer clic. */}
+      {riosOsm &&
+        activeLayers.rios &&
+        riosOsm.flatMap((d, i) => {
+          const ficha = fichaRioPorNombre(d.properties.nombre)
+          const nivel = d.properties.nivel ?? 'quebrada'
+          const estilo =
+            nivel === 'cauca'
+              ? { color: '#2f7fb8', weight: 6, opacity: 0.95 }
+              : nivel === 'rio'
+                ? { color: '#4f9fd4', weight: 3, opacity: 0.85 }
+                : nivel === 'quebrada'
+                  ? { color: '#6ab3e0', weight: 1.6, opacity: 0.75 }
+                  : { color: '#8cc3e8', weight: 0.9, opacity: 0.5 }
+          // generalización por escala: quebradas desde z13, menores desde z14
+          const visible =
+            nivel === 'cauca' ||
+            nivel === 'rio' ||
+            (nivel === 'quebrada' && zoomActual >= 13) ||
+            (nivel === 'menor' && zoomActual >= 14)
+          if (!visible) return []
+          const posiciones = aLeafletIgac(d.geometry.coordinates as unknown as number[][])
+          const principal = (
+            <Polyline
+              key={`osm-agua-${i}`}
+              positions={posiciones}
+              pathOptions={estilo}
+              eventHandlers={
+                ficha
+                  ? { click: () => { window.location.href = `/territorio/${ficha}` } }
+                  : undefined
+              }
+            >
+              {d.properties.nombre && (
+                <Tooltip sticky>
+                  {d.properties.nombre}
+                  {ficha && (
+                    <span style={{ fontSize: '0.85em', color: '#366f77' }}>
+                      {' '}
+                      · clic para abrir su ficha
+                    </span>
+                  )}
+                </Tooltip>
+              )}
+            </Polyline>
+          )
+          // El Cauca lleva un halo crema que lo hace protagonista
+          if (nivel === 'cauca') {
+            return [
+              <Polyline
+                key={`osm-agua-casing-${i}`}
+                positions={posiciones}
+                pathOptions={{ color: '#fffdf8', weight: 9, opacity: 0.75 }}
+                interactive={false}
+              />,
+              principal,
+            ]
+          }
+          return [principal]
+        })}
+
+      {/* ZONIFICACIÓN MUNICIPAL (IGAC 2009, recorte de 54 KB): la vocación
+          oficial del suelo se ve SIEMPRE — sin activar nada — con tonos
+          suaves que no compiten con las banderitas mineras. Al activar el
+          toggle se reemplaza por la capa completa del departamento. */}
+      {zonificacionPty &&
+        !activeLayers.zonificacion &&
+        zonificacionPty.features.flatMap((f, i) => {
+          const p = f.properties
+          const fam = familiaPorClase(p.clase)
+          return f.geometry.coordinates.map((parte, j) => (
+            <Polygon
+              key={`zonp-${i}-${j}`}
+              positions={parte.map((r) => aLeafletZonificacion(simplificarAnillo(r, 120)))}
+              pathOptions={{
+                color: fam.color,
+                weight: 1,
+                fillColor: fam.color,
+                fillOpacity: 0.11,
+              }}
+            >
+              <Tooltip sticky>
+                <b>{p.uso_princi}</b>
+                <br />
+                <span style={{ fontSize: '0.85em', color: '#366f77' }}>{fam.titulo}</span>
+                <br />
+                <span style={{ fontSize: '0.8em' }}>
+                  Vocación según IGAC, Zonificación 2009 · activa «Cauca completo» para el departamento
+                </span>
+              </Tooltip>
+            </Polygon>
+          ))
+        })}
+
+      {/* ZONIFICACIÓN DE TIERRAS (IGAC 2009): vocación oficial del suelo.
+          Carga diferida (2,7 MB solo al activar). Polígonos semitransparentes
+          agrupados en 4 familias; popup ciudadano citando al IGAC. */}
+      {zonificacion &&
+        activeLayers.zonificacion &&
+        zonificacion.features.flatMap((f, i) => {
+          const p = f.properties
+          const fam = familiaPorClase(p.clase)
+          // MultiPolygon: cada clase tiene varios parches; cada parte es
+          // [anillo exterior, huecos…]. Leaflet acepta varios anillos por polígono.
+          return f.geometry.coordinates.map((parte, j) => (
+            <Polygon
+              key={`zon-${i}-${j}`}
+              positions={parte.map((r) => aLeafletZonificacion(simplificarAnillo(r, 160)))}
+              pathOptions={{
+                color: fam.color,
+                weight: 1.5,
+                fillColor: fam.color,
+                fillOpacity: fam.fillOpacity,
+              }}
+            >
+              <Tooltip sticky>
+                <b>{p.uso_princi}</b>
+                <br />
+                <span style={{ fontSize: '0.85em', color: '#366f77' }}>{fam.titulo}</span>
+                <br />
+                <span style={{ fontSize: '0.85em' }}>
+                  «{p.recomendac?.slice(0, 140) || p.caracteris?.slice(0, 140)}»
+                </span>
+                <br />
+                <span style={{ fontSize: '0.8em' }}>
+                  Vocación según IGAC, Zonificación 2009 · Área: {p.area_ha.toLocaleString('es-CO')} ha en el Cauca
+                </span>
+              </Tooltip>
+            </Polygon>
+          ))
+        })}
+      {/* RESERVAS FORESTALES LEY 2ª (IGAC): UNA masa verde continua —
+          136 fragmentos disueltos en 3 por tipo de zonificación (A/B/Previa
+          Decisión), sin costuras internas. Resolución 1922 de 2013. */}
+      {reservasForestales &&
+        activeLayers.reservas &&
+        reservasForestales.map((r, i) => (
+          <Polygon
+            key={`igac-reserva-${i}`}
+            positions={aLeafletReservas(r.geometry)}
+            pathOptions={{
+              color: '#6f9a1f',
+              weight: 0.75,
+              fillColor: '#9dc044',
+              fillOpacity: 0.18,
+            }}
+          >
+            <Tooltip sticky>
+              <b>Reserva Forestal Central (Ley 2ª de 1959)</b>
+              <br />
+              Zona {r.properties.tipo_zonificacion}
+              {r.properties.explicacion ? ` — ${r.properties.explicacion}` : ''}
+              <br />
+              {r.properties.area_ha.toLocaleString('es-CO')} ha ·{' '}
+              {r.properties.soporte}
+            </Tooltip>
+          </Polygon>
+        ))}
 
       {/* ÁREAS DE INTERÉS HÍDRICO: azul agua translúcido (verde era confundible
           con reservas y vocación). Acta 001/2025: reconocidas por Alcaldía y
@@ -230,7 +474,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           <Polygon
             key={zone.id}
             positions={zone.area}
-            pathOptions={{ color: '#366f77', weight: 2, fillColor: '#7fb9e6', fillOpacity: 0.22, dashArray: '6 4' }}
+            pathOptions={{ color: '#366f77', weight: 1.5, fillColor: '#7fb9e6', fillOpacity: 0.15, dashArray: '6 4' }}
             eventHandlers={{ click: () => { window.location.href = `/territorio/${zone.id}` } }}
           >
             <Tooltip sticky>
@@ -239,6 +483,54 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             </Tooltip>
           </Polygon>
         ))}
+
+      {/* POLÍGONOS REALES + BANDERITAS: geometría oficial de la ANM
+          (shapefile 9-nov-2026). El polígono ES el identificador visual;
+          la banderita en su centroide abre la ficha. Los círculos
+          provisionales se eliminaron. */}
+      {datosReales &&
+        datosReales.features.map((f) => {
+          const p = f.properties
+          const ring = aLeaflet(f.geometry.coordinates[0])
+          const activo = p.activo
+          const concession = concessions.find((c) => c.id === p.id)
+          const status = concession?.status
+          const capaVisible = status ? activeLayers[layerOf(status)] : true
+          if (!capaVisible) return null
+          const selected = p.id === selectedId
+          const colorEstado = ESTADO_COLOR[(status ?? 'Solicitud vigente') as EstadoConcesion]
+          const centroide = centroidePoligono(f.geometry)
+          return (
+            <Polygon
+              key={`real-${p.id}`}
+              positions={ring}
+              eventHandlers={{ click: () => onSelect(p.id) }}
+              pathOptions={{
+                color: selected ? '#225130' : colorEstado,
+                weight: selected ? 3.5 : activo ? 2.5 : 1.5,
+                fillColor: colorEstado,
+                fillOpacity: activo ? 0.3 : 0.16,
+                dashArray: activo ? undefined : '4 4',
+              }}
+            >
+              <Tooltip sticky>
+                <b>{p.codigo}</b> — {p.titulo_estado}
+                <br />
+                {p.area_ha.toLocaleString('es-CO')} ha · {p.clasificacion}
+                <br />
+                {p.minerales_grupo || p.minerales}
+                <br />
+                <span style={{ fontSize: '0.85em' }}>Titular: {p.titular}</span>
+                {p.fecha_radicacion && (
+                  <>
+                    <br />
+                    <span style={{ fontSize: '0.85em' }}>Radicada: {p.fecha_radicacion}</span>
+                  </>
+                )}
+              </Tooltip>
+            </Polygon>
+          )
+        })}
 
       {/* El nombre de cada río aparece solo cuando el cursor pasa encima
           del cauce (tooltip sticky del polígono/fila inferior). */}
@@ -302,54 +594,6 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           </Marker>
         ))}
 
-      {/* POLÍGONOS REALES + BANDERITAS: geometría oficial de la ANM
-          (shapefile 9-nov-2026). El polígono ES el identificador visual;
-          la banderita en su centroide abre la ficha. Los círculos
-          provisionales se eliminaron. */}
-      {datosReales &&
-        datosReales.features.map((f) => {
-          const p = f.properties
-          const ring = aLeaflet(f.geometry.coordinates[0])
-          const activo = p.activo
-          const concession = concessions.find((c) => c.id === p.id)
-          const status = concession?.status
-          const capaVisible = status ? activeLayers[layerOf(status)] : true
-          if (!capaVisible) return null
-          const selected = p.id === selectedId
-          const colorEstado = ESTADO_COLOR[(status ?? 'Solicitud vigente') as EstadoConcesion]
-          const centroide = centroidePoligono(f.geometry)
-          return (
-            <Polygon
-              key={`real-${p.id}`}
-              positions={ring}
-              eventHandlers={{ click: () => onSelect(p.id) }}
-              pathOptions={{
-                color: selected ? '#225130' : colorEstado,
-                weight: selected ? 3.5 : activo ? 2.5 : 1.5,
-                fillColor: colorEstado,
-                fillOpacity: activo ? 0.3 : 0.16,
-                dashArray: activo ? undefined : '4 4',
-              }}
-            >
-              <Tooltip sticky>
-                <b>{p.codigo}</b> — {p.titulo_estado}
-                <br />
-                {p.area_ha.toLocaleString('es-CO')} ha · {p.clasificacion}
-                <br />
-                {p.minerales_grupo || p.minerales}
-                <br />
-                <span style={{ fontSize: '0.85em' }}>Titular: {p.titular}</span>
-                {p.fecha_radicacion && (
-                  <>
-                    <br />
-                    <span style={{ fontSize: '0.85em' }}>Radicada: {p.fecha_radicacion}</span>
-                  </>
-                )}
-              </Tooltip>
-            </Polygon>
-          )
-        })}
-
       {/* BANDERITAS: una por polígono real, en su centroide. Clic abre la
           ficha del expediente. */}
       {datosReales &&
@@ -378,156 +622,6 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           )
         })}
 
-      {/* CAPAS OFICIALES IGAC: casco urbano + límite municipal.
-          Fuentes: mapas.igac.gov.co (servicios ArcGIS REST). La capa IGAC de
-          drenajes 500k se retiró: sus líneas rectas no coinciden con el mapa
-          base — la capa OSM de arriba es fiel. */}
-
-      {/* CASCO URBANO de Popayán: UN perímetro continuo (sectores censales
-          DANE disueltos, sin bordes internos). La división oficial en 9
-          comunas de Planeación la reemplazará cuando se publique. */}
-      {cascoUrbano &&
-        cascoUrbano.flatMap((s, i) => {
-          const g = s.geometry
-          const pols: number[][][][] =
-            g.type === 'Polygon'
-              ? [g.coordinates as unknown as number[][][]]
-              : (g.coordinates as unknown as number[][][][])
-          return pols.map((pol, j) => (
-            <Polygon
-              key={`igac-casco-${i}-${j}`}
-              positions={pol.map((anillo) => aLeafletIgac(anillo))}
-              pathOptions={{
-                color: '#366f77',
-                weight: 4.5,
-                fillColor: '#366f77',
-                fillOpacity: 0.16,
-              }}
-            >
-              <Tooltip sticky>
-                <b>Casco urbano de Popayán</b>
-                <br />
-                {s.properties.area_km2.toLocaleString('es-CO')} km² de ciudad
-                <br />
-                <span style={{ fontSize: '0.85em' }}>
-                  Fuente: IGAC — sectores censales urbanos disueltos. La
-                  división oficial en 9 comunas se integrará cuando
-                  Planeación la publique.
-                </span>
-              </Tooltip>
-            </Polygon>
-          ))
-        })}
-
-      {limiteMunicipal && (
-        <Polygon
-          key="igac-limite"
-          positions={aLeafletIgac(limiteMunicipal.geometry.coordinates[0])}
-          pathOptions={{
-            color: '#225130',
-            weight: 3,
-            dashArray: '10 6',
-            fill: false,
-          }}
-        >
-          <Tooltip sticky>
-            <b>Limite municipal de {limiteMunicipal.properties.nombre}</b>
-            <br />
-            POT {limiteMunicipal.properties.pot_aprobacion} · vigencia{' '}
-            {limiteMunicipal.properties.pot_vigencia}
-            <br />
-            <span style={{ fontSize: '0.85em' }}>Fuente: IGAC — datosnacionalespot</span>
-          </Tooltip>
-        </Polygon>
-      )}
-
-      {/* RED HÍDRICA JERÁRQUICA del municipio (OSM, 157 vías): el grosor
-          cuenta la jerarquía — el Cauca, que recoge a todos, va grueso y
-          con halo crema hasta salir del municipio; los ríos afluentes en
-          medio; las quebradas nombradas finas; y las menores, muy finas,
-          proporcionales a su tamaño real. Los 4 ríos vigilados abren su
-          ficha al hacer clic. */}
-      {riosOsm &&
-        activeLayers.rios &&
-        riosOsm.flatMap((d, i) => {
-          const ficha = fichaRioPorNombre(d.properties.nombre)
-          const nivel = d.properties.nivel ?? 'quebrada'
-          const estilo =
-            nivel === 'cauca'
-              ? { color: '#2f7fb8', weight: 6, opacity: 0.95 }
-              : nivel === 'rio'
-                ? { color: '#4f9fd4', weight: 3, opacity: 0.85 }
-                : nivel === 'quebrada'
-                  ? { color: '#6ab3e0', weight: 1.6, opacity: 0.75 }
-                  : { color: '#8cc3e8', weight: 0.9, opacity: 0.5 }
-          const posiciones = aLeafletIgac(d.geometry.coordinates as unknown as number[][])
-          const principal = (
-            <Polyline
-              key={`osm-agua-${i}`}
-              positions={posiciones}
-              pathOptions={estilo}
-              eventHandlers={
-                ficha
-                  ? { click: () => { window.location.href = `/territorio/${ficha}` } }
-                  : undefined
-              }
-            >
-              {d.properties.nombre && (
-                <Tooltip sticky>
-                  {d.properties.nombre}
-                  {ficha && (
-                    <span style={{ fontSize: '0.85em', color: '#366f77' }}>
-                      {' '}
-                      · clic para abrir su ficha
-                    </span>
-                  )}
-                </Tooltip>
-              )}
-            </Polyline>
-          )
-          // El Cauca lleva un halo crema que lo hace protagonista
-          if (nivel === 'cauca') {
-            return [
-              <Polyline
-                key={`osm-agua-casing-${i}`}
-                positions={posiciones}
-                pathOptions={{ color: '#fffdf8', weight: 9, opacity: 0.75 }}
-                interactive={false}
-              />,
-              principal,
-            ]
-          }
-          return [principal]
-        })}
-
-      {/* RESERVAS FORESTALES LEY 2ª (IGAC): UNA masa verde continua —
-          136 fragmentos disueltos en 3 por tipo de zonificación (A/B/Previa
-          Decisión), sin costuras internas. Resolución 1922 de 2013. */}
-      {reservasForestales &&
-        activeLayers.reservas &&
-        reservasForestales.map((r, i) => (
-          <Polygon
-            key={`igac-reserva-${i}`}
-            positions={aLeafletReservas(r.geometry)}
-            pathOptions={{
-              color: '#6f9a1f',
-              weight: 1,
-              fillColor: '#9dc044',
-              fillOpacity: 0.28,
-            }}
-          >
-            <Tooltip sticky>
-              <b>Reserva Forestal Central (Ley 2ª de 1959)</b>
-              <br />
-              Zona {r.properties.tipo_zonificacion}
-              {r.properties.explicacion ? ` — ${r.properties.explicacion}` : ''}
-              <br />
-              {r.properties.area_ha.toLocaleString('es-CO')} ha ·{' '}
-              {r.properties.soporte}
-            </Tooltip>
-          </Polygon>
-        ))}
-
       {/* BANDERITA DE LA RESERVA: una sola, en la masa principal; clic abre ficha */}
       {reservasForestales &&
         activeLayers.reservas &&
@@ -555,76 +649,6 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           )
         })()}
 
-      {/* ZONIFICACIÓN MUNICIPAL (IGAC 2009, recorte de 54 KB): la vocación
-          oficial del suelo se ve SIEMPRE — sin activar nada — con tonos
-          suaves que no compiten con las banderitas mineras. Al activar el
-          toggle se reemplaza por la capa completa del departamento. */}
-      {zonificacionPty &&
-        !activeLayers.zonificacion &&
-        zonificacionPty.features.flatMap((f, i) => {
-          const p = f.properties
-          const fam = familiaPorClase(p.clase)
-          return f.geometry.coordinates.map((parte, j) => (
-            <Polygon
-              key={`zonp-${i}-${j}`}
-              positions={parte.map((r) => aLeafletZonificacion(simplificarAnillo(r, 120)))}
-              pathOptions={{
-                color: fam.color,
-                weight: 1,
-                fillColor: fam.color,
-                fillOpacity: 0.16,
-              }}
-            >
-              <Tooltip sticky>
-                <b>{p.uso_princi}</b>
-                <br />
-                <span style={{ fontSize: '0.85em', color: '#366f77' }}>{fam.titulo}</span>
-                <br />
-                <span style={{ fontSize: '0.8em' }}>
-                  Vocación según IGAC, Zonificación 2009 · activa «Cauca completo» para el departamento
-                </span>
-              </Tooltip>
-            </Polygon>
-          ))
-        })}
-
-      {/* ZONIFICACIÓN DE TIERRAS (IGAC 2009): vocación oficial del suelo.
-          Carga diferida (2,7 MB solo al activar). Polígonos semitransparentes
-          agrupados en 4 familias; popup ciudadano citando al IGAC. */}
-      {zonificacion &&
-        activeLayers.zonificacion &&
-        zonificacion.features.flatMap((f, i) => {
-          const p = f.properties
-          const fam = familiaPorClase(p.clase)
-          // MultiPolygon: cada clase tiene varios parches; cada parte es
-          // [anillo exterior, huecos…]. Leaflet acepta varios anillos por polígono.
-          return f.geometry.coordinates.map((parte, j) => (
-            <Polygon
-              key={`zon-${i}-${j}`}
-              positions={parte.map((r) => aLeafletZonificacion(simplificarAnillo(r, 160)))}
-              pathOptions={{
-                color: fam.color,
-                weight: 1.5,
-                fillColor: fam.color,
-                fillOpacity: fam.fillOpacity,
-              }}
-            >
-              <Tooltip sticky>
-                <b>{p.uso_princi}</b>
-                <br />
-                <span style={{ fontSize: '0.85em', color: '#366f77' }}>{fam.titulo}</span>
-                <br />
-                <span style={{ fontSize: '0.85em' }}>
-                  «{p.recomendac?.slice(0, 140) || p.caracteris?.slice(0, 140)}»
-                </span>
-                <br />
-                <span style={{ fontSize: '0.8em' }}>
-                  Vocación según IGAC, Zonificación 2009 · Área: {p.area_ha.toLocaleString('es-CO')} ha en el Cauca
-                </span>
-              </Tooltip>
-            </Polygon>
-          ))
-        })}
     </MapContainer>
   )
 }
