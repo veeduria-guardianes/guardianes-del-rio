@@ -17,31 +17,106 @@ import {
 import { municipalities, type LayerId, type Municipality } from '@/lib/mapa-data'
 import { HelpTip } from '@/components/site/help-tip'
 
-const layers: { id: LayerId; label: string; icon: LucideIcon }[] = [
-  { id: 'rios', label: 'Ríos amenazados', icon: Waves },
-  { id: 'viabilizadas', label: 'Solicitudes viabilizadas', icon: FileCheck2 },
-  { id: 'tramite', label: 'Solicitudes en trámite', icon: FileClock },
-  { id: 'otorgados', label: 'Títulos otorgados', icon: Pickaxe },
-  { id: 'acueductos', label: 'Acueductos y captaciones', icon: Droplets },
-  { id: 'protegidas', label: 'Áreas de interés hídrico', icon: Trees },
-  { id: 'reservas', label: 'Reservas forestales (Ley 2ª)', icon: Trees },
-  { id: 'zonificacion', label: 'Zonificación de tierras (IGAC)', icon: Trees },
+const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[] = [
+  {
+    id: 'rios',
+    label: 'Ríos con minería en su cuenca',
+    icon: Waves,
+    porQue:
+      'Los 4 ríos que abastecen a Popayán tienen títulos o solicitudes mineras radicadas sobre sus subcuencas. El Pisojé lleva 5 expedientes y Las Piedras 2 (ANM, shapefile nov-2026).',
+  },
+  {
+    id: 'viabilizadas',
+    label: 'Solicitudes viabilizadas por la ANM',
+    icon: FileCheck2,
+    porQue:
+      'La ANM encontró viables sus componentes técnico, jurídico, económico y ambiental. No es autorización para minar, pero sí un paso avanzado del trámite (Acta 001/2025).',
+  },
+  {
+    id: 'tramite',
+    label: 'Solicitudes en trámite',
+    icon: FileClock,
+    porQue:
+      'Expedientes abiertos ante la ANM que aún no han sido resueltos. Incluye la de 9.277 ha para bauxita (JIT-10451), la más grande del municipio.',
+  },
+  {
+    id: 'otorgados',
+    label: 'Títulos mineros vigentes',
+    icon: Pickaxe,
+    porQue:
+      'Derechos ya otorgados por el Estado para explorar y explotar minerales. Tres de ellos están a nombre de la propia Alcaldía de Popayán (Acta 001/2025).',
+  },
+  {
+    id: 'acueductos',
+    label: 'Acueductos y captaciones',
+    icon: Droplets,
+    porQue:
+      'Sistemas que abastecen de agua a las comunidades. Ubicación generalizada por seguridad: nunca publicamos puntos exactos de bocatomas.',
+  },
+  {
+    id: 'protegidas',
+    label: 'Áreas de interés hídrico',
+    icon: Trees,
+    porQue:
+      'Zonas que la Alcaldía y el Acueducto de Popayán reconocen como de interés para el recurso hídrico (Acta 001/2025). La solicitud LBJ-11441 se traslapa al 53% con estas áreas.',
+  },
+  {
+    id: 'reservas',
+    label: 'Reservas forestales (Ley 2ª)',
+    icon: Trees,
+    porQue:
+      'Áreas de protección forestal creadas por la Ley 2ª de 1959. La actividad minera está restringida en ellas: cualquier solicitud exige evaluación a fondo.',
+  },
+  {
+    id: 'zonificacion',
+    label: 'Zonificación de tierras (IGAC 2009)',
+    icon: Trees,
+    porQue:
+      'Vocación oficial del suelo según el Estado colombiano. El 61% del Cauca tiene vocación de protección; 0 ha de vocación minera. Estudio a escala departamental, no sustituye el POT.',
+  },
 ]
 
 const legend = [
-  { label: 'Río amenazado por minería (⋅ expedientes)', swatch: <span className="h-1.5 w-6 rounded-full bg-[#3f8fcf] ring-2 ring-white" /> },
-  { label: 'Solicitud viabilizada', swatch: <span className="size-3.5 rounded-full bg-ember ring-2 ring-surface" /> },
-  { label: 'Solicitud en trámite', swatch: <span className="size-3.5 rounded-full bg-peach ring-2 ring-surface" /> },
-  { label: 'Título otorgado', swatch: <span className="size-3.5 rounded-full bg-[#c94f13] ring-2 ring-surface" /> },
-  { label: 'Acueducto / captación', swatch: <span className="size-3 rounded-full bg-water ring-2 ring-surface" /> },
   {
-    label: 'Área de interés hídrico',
+    label: '🚩 Solicitud viabilizada — la ANM la declaró viable, puede avanzar',
+    swatch: <span className="size-3.5 rounded-full bg-ember ring-2 ring-surface" />,
+  },
+  {
+    label: '🚩 Solicitud en trámite — expediente abierto ante la ANM',
+    swatch: <span className="size-3.5 rounded-full bg-peach ring-2 ring-surface" />,
+  },
+  {
+    label: '🚩 Título otorgado — derecho ya concedido para explorar/explotar',
+    swatch: <span className="size-3.5 rounded-full bg-[#c94f13] ring-2 ring-surface" />,
+  },
+  {
+    label: '💧 Acueducto — sistema que abastece a las comunidades',
+    swatch: <span className="size-3 rounded-full bg-water ring-2 ring-surface" />,
+  },
+  {
+    label: '🌿 Área de interés hídrico — reconocida por Alcaldía y Acueducto',
     swatch: <span className="h-3 w-5 rounded-sm border-2 border-dashed border-[#6f9a1f] bg-lime/40" />,
   },
-  { label: 'Agua y ecosistemas (IGAC)', swatch: <span className="size-3.5 rounded-full bg-teal ring-2 ring-surface" /> },
-  { label: 'Protección (IGAC)', swatch: <span className="size-3.5 rounded-full bg-forest ring-2 ring-surface" /> },
-  { label: 'Territorios colectivos', swatch: <span className="size-3.5 rounded-full bg-ember ring-2 ring-surface" /> },
-  { label: 'Agropecuaria (IGAC)', swatch: <span className="size-3.5 rounded-full bg-lime ring-2 ring-surface" /> },
+  {
+    label: '🌲 Reserva forestal Ley 2ª — minería restringida por ley',
+    swatch: <span className="size-3.5 rounded-full bg-[#6f9a1f] ring-2 ring-surface" />,
+  },
+  {
+    label: '🗺️ Vocación IGAC: agua y ecosistemas',
+    swatch: <span className="size-3.5 rounded-full bg-teal ring-2 ring-surface" />,
+  },
+  {
+    label: '🗺️ Vocación IGAC: protección',
+    swatch: <span className="size-3.5 rounded-full bg-forest ring-2 ring-surface" />,
+  },
+  {
+    label: '🗺️ Vocación IGAC: territorios colectivos',
+    swatch: <span className="size-3.5 rounded-full bg-ember ring-2 ring-surface" />,
+  },
+  {
+    label: '🗺️ Vocación IGAC: agropecuaria',
+    swatch: <span className="size-3.5 rounded-full bg-lime ring-2 ring-surface" />,
+  },
 ]
 
 type ControlPanelProps = {
@@ -103,8 +178,8 @@ export function ControlPanel({ activeLayers, onToggle, onGoTo }: ControlPanelPro
             de dato: minero, hídrico o de protección.
           </HelpTip>
         </legend>
-        <ul className="flex flex-col gap-1">
-          {layers.map(({ id, label, icon: Icon }) => (
+        <ul className="flex flex-col gap-2">
+          {layers.map(({ id, label, icon: Icon, porQue }) => (
             <li key={id}>
               <label className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-paper has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-teal">
                 <input
@@ -116,6 +191,11 @@ export function ControlPanel({ activeLayers, onToggle, onGoTo }: ControlPanelPro
                 <Icon className="size-[18px] shrink-0 text-teal" strokeWidth={1.75} aria-hidden="true" />
                 <span className="text-[15px] font-medium text-forest">{label}</span>
               </label>
+              {activeLayers[id] && (
+                <p className="ml-9 mr-2 mt-0.5 text-xs leading-relaxed text-ink-soft">
+                  {porQue}
+                </p>
+              )}
             </li>
           ))}
         </ul>
