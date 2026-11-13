@@ -207,12 +207,15 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
       <ResizeWatcher />
       <FocusController focus={focus} />
 
+      {/* ÁREAS DE INTERÉS HÍDRICO: azul agua translúcido (verde era confundible
+          con reservas y vocación). Acta 001/2025: reconocidas por Alcaldía y
+          Acueducto de Popayán. */}
       {activeLayers.protegidas &&
         protectedZones.map((zone) => (
           <Polygon
             key={zone.id}
             positions={zone.area}
-            pathOptions={{ color: '#6f9a1f', weight: 2, fillColor: layerColors.protegidas, fillOpacity: 0.3, dashArray: '6 4' }}
+            pathOptions={{ color: '#366f77', weight: 2, fillColor: '#7fb9e6', fillOpacity: 0.22, dashArray: '6 4' }}
           >
             <Tooltip sticky>{zone.name}</Tooltip>
           </Polygon>
@@ -349,8 +352,9 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           drenajes 500k se retiró: sus líneas rectas no coinciden con el mapa
           base — la capa OSM de arriba es fiel. */}
 
-      {/* CASCO URBANO de Popayán (IGAC): dónde está la ciudad, bien notorio.
-          Maneja Polygon y MultiPolygon. */}
+      {/* CASCO URBANO de Popayán: 7 sectores censales urbanos (IGAC/DANE).
+          La división oficial en 9 comunas (Planeación/POT) reemplazará esta
+          capa cuando se publique — anotado en el tooltip con transparencia. */}
       {cascoUrbano &&
         cascoUrbano.map((s, i) => {
           const g = s.geometry
@@ -372,11 +376,13 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
               <Tooltip sticky>
                 <b>Casco urbano de Popayán</b>
                 <br />
-                Sector: {s.properties.codigo}
-                <br />
+                Sector censal urbano {s.properties.codigo.slice(-2)} ·{' '}
                 {(s.properties.area_m2 / 1000000).toLocaleString('es-CO', { maximumFractionDigits: 1 })} km²
                 <br />
-                <span style={{ fontSize: '0.85em' }}>Fuente: IGAC — Sectores Urbanos</span>
+                <span style={{ fontSize: '0.85em' }}>
+                  Fuente: IGAC — sectores urbanos. La división oficial en 9
+                  comunas se integrará cuando Planeación la publique.
+                </span>
               </Tooltip>
             </Polygon>
           ))
@@ -421,8 +427,9 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           </Polyline>
         ))}
 
-      {/* RESERVAS FORESTALES LEY 2ª (IGAC): polígono verde lima translúcido
-          + banderitas en las 8 mayores que enlazan a su ficha. */}
+      {/* RESERVAS FORESTALES LEY 2ª (IGAC): UNA masa verde continua —
+          136 fragmentos disueltos en 3 por tipo de zonificación (A/B/Previa
+          Decisión), sin costuras internas. Resolución 1922 de 2013. */}
       {reservasForestales &&
         activeLayers.reservas &&
         reservasForestales.map((r, i) => (
@@ -431,51 +438,49 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             positions={aLeafletReservas(r.geometry)}
             pathOptions={{
               color: '#6f9a1f',
-              weight: 1.5,
+              weight: 1,
               fillColor: '#9dc044',
-              fillOpacity: 0.25,
+              fillOpacity: 0.28,
             }}
           >
             <Tooltip sticky>
-              <b>Reserva forestal Ley 2ª — {r.properties.zona}</b>
+              <b>Reserva Forestal Central (Ley 2ª de 1959)</b>
               <br />
-              Zonificación: {r.properties.tipo_zonificacion} ·{' '}
-              {r.properties.area_ha.toLocaleString('es-CO')} ha
+              Zona {r.properties.tipo_zonificacion}
+              {r.properties.explicacion ? ` — ${r.properties.explicacion}` : ''}
               <br />
+              {r.properties.area_ha.toLocaleString('es-CO')} ha ·{' '}
               {r.properties.soporte}
             </Tooltip>
           </Polygon>
         ))}
 
-      {/* BANDERITAS DE RESERVAS: en las 8 áreas más grandes; clic abre ficha */}
+      {/* BANDERITA DE LA RESERVA: una sola, en la masa principal; clic abre ficha */}
       {reservasForestales &&
         activeLayers.reservas &&
-        [...reservasForestales]
-          .sort(
-            (a, b) =>
-              Math.sqrt(b.properties.area_ha) - Math.sqrt(a.properties.area_ha),
+        (() => {
+          const mayor = [...reservasForestales].sort(
+            (a, b) => b.properties.area_ha - a.properties.area_ha,
+          )[0]
+          if (!mayor) return null
+          return (
+            <Marker
+              key="reserva-bandera"
+              position={centroPoligono(mayor.geometry)}
+              icon={banderaIcon('#6f9a1f', false)}
+              title="Reserva Forestal Central — ficha"
+              eventHandlers={{
+                click: () => {
+                  window.location.href = '/territorio/reserva-forestal-central'
+                },
+              }}
+            >
+              <Tooltip direction="top" offset={[0, -34]}>
+                Reserva Forestal Central · clic para saber más
+              </Tooltip>
+            </Marker>
           )
-          .slice(0, 8)
-          .map((r, i) => {
-            const centro = centroPoligono(r.geometry)
-            return (
-              <Marker
-                key={`reserva-bandera-${i}`}
-                position={centro}
-                icon={banderaIcon('#6f9a1f', false)}
-                title="Reserva forestal Ley 2ª — ficha"
-                eventHandlers={{
-                  click: () => {
-                    window.location.href = '/territorio/reserva-forestal-central'
-                  },
-                }}
-              >
-                <Tooltip direction="top" offset={[0, -34]}>
-                  Reserva forestal Ley 2ª · clic para saber más
-                </Tooltip>
-              </Marker>
-            )
-          })}
+        })()}
 
       {/* ZONIFICACIÓN DE TIERRAS (IGAC 2009): vocación oficial del suelo.
           Carga diferida (2,7 MB solo al activar). Polígonos semitransparentes

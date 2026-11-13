@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react'
 const legend = [
   { label: 'Solicitud viabilizada', swatch: 'bg-[#df5e1d]' },
   { label: 'Solicitud en evaluación', swatch: 'bg-[#f0b429]' },
-  { label: 'Áreas de interés hídrico', swatch: 'bg-lime' },
+  { label: 'Áreas de interés hídrico', swatch: 'bg-water' },
   { label: 'Ríos con minería en su cuenca', swatch: 'bg-water' },
 ]
 

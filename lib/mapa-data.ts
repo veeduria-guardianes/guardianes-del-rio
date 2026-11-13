@@ -635,7 +635,7 @@ export const layerColors: Record<LayerId, string> = {
   tramite: ESTADO_COLOR['Solicitud vigente'],
   rios: '#7fb9e6',
   acueductos: '#7fb9e6',
-  protegidas: '#9dc044',
+  protegidas: '#7fb9e6', // azul agua: interés hídrico (antes verde, confundible)
   reservas: '#6f9a1f',
   zonificacion: '#366f77',
 }

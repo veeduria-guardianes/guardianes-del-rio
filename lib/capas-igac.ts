@@ -62,6 +62,7 @@ export type ReservaForestal = {
   properties: {
     zona: string
     tipo_zonificacion: string
+    explicacion?: string
     soporte: string
     area_ha: number
   }

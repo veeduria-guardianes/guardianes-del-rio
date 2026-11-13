@@ -116,8 +116,8 @@ const legend = [
     swatch: <span className="size-3 rounded-full bg-water ring-2 ring-surface" />,
   },
   {
-    label: '🌿 Área de interés hídrico — reconocida por Alcaldía y Acueducto',
-    swatch: <span className="h-3 w-5 rounded-sm border-2 border-dashed border-[#6f9a1f] bg-lime/40" />,
+    label: '💧 Área de interés hídrico — reconocida por Alcaldía y Acueducto',
+    swatch: <span className="h-3 w-5 rounded-sm border-2 border-dashed border-[#366f77] bg-water/30" />,
   },
   {
     label: '🌲 Reserva forestal Ley 2ª — minería restringida por ley',
