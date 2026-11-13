@@ -14,7 +14,7 @@ export type DocumentoRespaldo = {
 
 export type FichaTerritorio = {
   id: string
-  tipo: 'reserva' | 'acueducto' | 'rio'
+  tipo: 'reserva' | 'acueducto' | 'rio' | 'area-hidrica'
   titulo: string
   ubicacion: string
   datoClave: string
@@ -107,6 +107,61 @@ export const fichasTerritorio: FichaTerritorio[] = [
       'Una porción directa del agua potable de la ciudad de Popayán.',
     fuente: 'AAPSA — composición del sistema de abastecimiento · geometría: OpenStreetMap',
     center: [2.455, -76.585],
+  },
+  // ── Áreas de interés hídrico ──
+  {
+    id: 'subcuenca-pisoje',
+    tipo: 'area-hidrica',
+    titulo: 'Subcuenca del río Pisojé — área de interés hídrico',
+    ubicacion: 'Oriente de Popayán, entre Santa Bárbara y El Sendero',
+    datoClave: '1.885 ha reconocidas como interés hídrico · fuente alterna del acueducto',
+    cuenca: 'Pisojé',
+    porQueImporta:
+      'La Alcaldía de Popayán y el Acueducto (AAPSA) reconocen esta subcuenca como área de interés para el recurso hídrico: es la fuente alterna del sistema Tablazo cuando baja el caudal en época seca. La solicitud viabilizada LBJ-11441 se traslapa al 53% con esta área: si el proyecto avanza, toca la reserva de agua de la ciudad.',
+    protege:
+      'La zona de recarga que garantiza el agua de la ciudad en temporada seca.',
+    fuente: 'Acta 001/2025 — reconocimiento de Alcaldía y AAPSA',
+    documentos: [
+      {
+        titulo: 'Acta 001/2025 de la veeduría',
+        descripcion:
+          'Documento que soporta el reconocimiento de estas áreas por la Alcaldía de Popayán y el Acueducto, y el cálculo del 53% de traslape de LBJ-11441. Disponible para consulta con la veeduría.',
+      },
+      {
+        titulo: 'Concepto jurídico de la veeduría (PDF)',
+        descripcion:
+          'Por qué una solicitud minera que se traslapa con un área de interés hídrico viola el principio de precaución y la función ecológica de la propiedad.',
+        url: '/documentos/concepto-juridico.pdf',
+      },
+    ],
+    center: [2.456, -76.557],
+  },
+  {
+    id: 'recarga-las-piedras',
+    tipo: 'area-hidrica',
+    titulo: 'Zona de recarga hídrica — subcuenca de Las Piedras',
+    ubicacion: 'Corregimiento de Las Piedras, oriente de Popayán',
+    datoClave: 'Zona de recarga del acueducto · catálogo de especial interés hídrico',
+    cuenca: 'Las Piedras',
+    porQueImporta:
+      'Esta zona recarga las fuentes que alimentan tanto el acueducto veredal de Las Piedras (~260 familias) como parte del sistema de la ciudad. Está catalogada como área de especial interés hídrico; las solicitudes LDL-08441 y PJV-12071 caen sobre la misma subcuenca.',
+    protege:
+      'La capacidad del suelo de captar y guardar el agua que beben las comunidades.',
+    fuente: 'Acta 001/2025 — catálogo de áreas de especial interés hídrico',
+    documentos: [
+      {
+        titulo: 'Acta 001/2025 de la veeduría',
+        descripcion:
+          'Catálogo de la subcuenca como área de especial interés hídrico y zona de recarga del acueducto. Disponible para consulta con la veeduría.',
+      },
+      {
+        titulo: 'Manifiesto por el agua de Popayán (PDF)',
+        descripcion:
+          'El pronunciamiento comunitario que exige protección efectiva de las zonas de recarga.',
+        url: '/documentos/manifiesto-por-el-agua.pdf',
+      },
+    ],
+    center: [2.442, -76.482],
   },
   // ── Reserva forestal ──
   {

@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 
 export default function TerritorioPage() {
   const rios = fichasTerritorio.filter((f) => f.tipo === 'rio')
+  const hidricas = fichasTerritorio.filter((f) => f.tipo === 'area-hidrica')
   const reservas = fichasTerritorio.filter((f) => f.tipo === 'reserva')
   const acueductos = fichasTerritorio.filter((f) => f.tipo === 'acueducto')
 
@@ -25,7 +26,7 @@ export default function TerritorioPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
             El territorio que defendemos
           </p>
-          <h1 className="mt-2 text-4xl md:text-5xl">Fichas de ríos, reservas y acueductos</h1>
+          <h1 className="mt-2 text-4xl md:text-5xl">Fichas de ríos, áreas hídricas, reservas y acueductos</h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
             Cada ficha explica qué es, por qué importa y qué lo amenaza. La
             ubicación de los acueductos está generalizada por seguridad: nunca
@@ -42,6 +43,21 @@ export default function TerritorioPage() {
             </h2>
             <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {rios.map((ficha) => (
+                <li key={ficha.id}>
+                  <FichaCard ficha={ficha} />
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Áreas de interés hídrico */}
+          <section aria-labelledby="hidricas" className="mt-12">
+            <h2 id="hidricas" className="flex items-center gap-2 text-2xl">
+              <Droplets className="size-6 text-teal" aria-hidden="true" />
+              Áreas de interés hídrico
+            </h2>
+            <ul className="mt-4 grid gap-5 sm:grid-cols-2">
+              {hidricas.map((ficha) => (
                 <li key={ficha.id}>
                   <FichaCard ficha={ficha} />
                 </li>
@@ -93,7 +109,7 @@ function FichaCard({ ficha }: { ficha: (typeof fichasTerritorio)[number] }) {
       className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-shadow hover:shadow-md"
     >
       <span className="text-xs font-bold uppercase tracking-wider text-teal">
-        {ficha.tipo === 'rio' ? '🌊 Río' : ficha.tipo === 'reserva' ? '🌲 Reserva' : '💧 Acueducto'}
+        {ficha.tipo === 'rio' ? '🌊 Río' : ficha.tipo === 'reserva' ? '🌲 Reserva' : ficha.tipo === 'area-hidrica' ? '💧 Área hídrica' : '💧 Acueducto'}
       </span>
       <h3 className="mt-1.5 font-display text-xl text-forest">{ficha.titulo}</h3>
       <p className="mt-1.5 text-sm text-ink-soft">{ficha.datoClave}</p>

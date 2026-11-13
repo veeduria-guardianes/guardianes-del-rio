@@ -38,11 +38,14 @@ export default async function FichaTerritorioPage({
 
   const esReserva = ficha.tipo === 'reserva'
   const esRio = ficha.tipo === 'rio'
+  const esHidrica = ficha.tipo === 'area-hidrica'
   const etiqueta = esReserva
     ? '🌲 Reserva forestal'
     : esRio
       ? '🌊 Río vigilado'
-      : '💧 Acueducto'
+      : esHidrica
+        ? '💧 Área de interés hídrico'
+        : '💧 Acueducto'
 
   return (
     <>

@@ -230,8 +230,12 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             key={zone.id}
             positions={zone.area}
             pathOptions={{ color: '#366f77', weight: 2, fillColor: '#7fb9e6', fillOpacity: 0.22, dashArray: '6 4' }}
+            eventHandlers={{ click: () => { window.location.href = `/territorio/${zone.id}` } }}
           >
-            <Tooltip sticky>{zone.name}</Tooltip>
+            <Tooltip sticky>
+              {zone.name}
+              <span style={{ fontSize: '0.85em', color: '#366f77' }}> · clic para su ficha</span>
+            </Tooltip>
           </Polygon>
         ))}
 
