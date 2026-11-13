@@ -47,6 +47,22 @@ export function haversineKm(a: LatLng, b: LatLng): number {
   return 2 * R * Math.asin(Math.sqrt(s))
 }
 
+const RUMBOS = ['norte', 'noreste', 'oriente', 'sureste', 'sur', 'suroeste', 'occidente', 'noroeste'] as const
+
+/** Acimut (0–360° desde el norte) y rumbo cardinal de `usuario` hacia
+ *  `destino`. Base de la brújula de /cerca: «la concesión queda al
+ *  oriente de ti». */
+export function rumboHacia(usuario: LatLng, destino: LatLng): { azimut: number; cardinal: string } {
+  const rad = (d: number) => (d * Math.PI) / 180
+  const f1 = rad(usuario[0])
+  const f2 = rad(destino[0])
+  const dl = rad(destino[1] - usuario[1])
+  const y = Math.sin(dl) * Math.cos(f2)
+  const x = Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl)
+  const azimut = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360
+  return { azimut, cardinal: RUMBOS[Math.round(azimut / 45) % 8] }
+}
+
 /** Polígono provisional: círculo con el área del expediente. */
 export type PoligonoProvisional = {
   id: string
@@ -106,6 +122,9 @@ export type ResultadoCerca = PoligonoProvisional & {
   /** Distancia en km al BORDE del polígono (0 si estás dentro). */
   distanciaKm: number
   dentro: boolean
+  /** Brújula: hacia qué lado del usuario queda el expediente. */
+  azimut: number
+  cardinal: string
   /** true si la distancia se calculó con el polígono real del shapefile ANM */
   geometriaReal: boolean
   minCarro: number
@@ -185,14 +204,18 @@ export function calcularCercania(
         const p = provisionales.find((x) => x.id === id)
         const cuenca = concessions.find((c) => c.id === id)?.rivers[0] ?? 'Cauca'
         const { distanciaKm, dentro } = distanciaAPoligono(usuario, f.geometry.coordinates[0])
+        const center = p?.center ?? concessions.find((c) => c.id === id)?.position ?? usuario
+        const { azimut, cardinal } = rumboHacia(usuario, center)
         return {
+          azimut,
+          cardinal,
           id,
           nombre: f.properties.codigo,
           estado: normalizarEstado(f.properties.titulo_estado, id),
           cuenca,
           hectareas: f.properties.area_ha,
           traslape: p?.traslape,
-          center: p?.center ?? concessions.find((c) => c.id === id)?.position ?? usuario,
+          center,
           radioMetros: 0,
           poligono: [],
           distanciaKm,
@@ -209,8 +232,11 @@ export function calcularCercania(
     .map((p) => {
       const alCentro = haversineKm(usuario, p.center)
       const distanciaKm = Math.max(0, alCentro - p.radioMetros / 1000)
+      const { azimut, cardinal } = rumboHacia(usuario, p.center)
       return {
         ...p,
+        azimut,
+        cardinal,
         distanciaKm,
         dentro: distanciaKm === 0,
         geometriaReal: false,
@@ -230,7 +256,7 @@ export function textoCompartir(r: ResultadoCerca): string {
   if (r.dentro) {
     return `¡Estás DENTRO del área de la solicitud minera ${r.nombre} (${r.hectareas.toLocaleString('es-CO')} ha, cuenca del ${r.cuenca})! Mira qué tan cerca está de ti 👇 guardianesdelrio.org/cerca`
   }
-  return `A ${km(r.distanciaKm)} km de mi casa hay una solicitud minera sobre la cuenca que abastece a Popayán. Mira la tuya 👇 guardianesdelrio.org/cerca`
+  return `A ${km(r.distanciaKm)} km hacia el ${r.cardinal} de mi casa hay una solicitud minera sobre la cuenca que abastece a Popayán. Mira la tuya 👇 guardianesdelrio.org/cerca`
 }
 
 export const NOTA_METODOLOGICA =

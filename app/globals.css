@@ -163,3 +163,10 @@
 .leaflet-container {
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Brújula de norte del mapa de cercanía */
+.brujula-norte {
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(31, 58, 42, 0.35);
+  cursor: default;
+}

@@ -383,11 +383,11 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           drenajes 500k se retiró: sus líneas rectas no coinciden con el mapa
           base — la capa OSM de arriba es fiel. */}
 
-      {/* CASCO URBANO de Popayán: 7 sectores censales urbanos (IGAC/DANE).
-          La división oficial en 9 comunas (Planeación/POT) reemplazará esta
-          capa cuando se publique — anotado en el tooltip con transparencia. */}
+      {/* CASCO URBANO de Popayán: UN perímetro continuo (sectores censales
+          DANE disueltos, sin bordes internos). La división oficial en 9
+          comunas de Planeación la reemplazará cuando se publique. */}
       {cascoUrbano &&
-        cascoUrbano.map((s, i) => {
+        cascoUrbano.flatMap((s, i) => {
           const g = s.geometry
           const pols: number[][][][] =
             g.type === 'Polygon'
@@ -396,7 +396,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           return pols.map((pol, j) => (
             <Polygon
               key={`igac-casco-${i}-${j}`}
-              positions={aLeafletIgac(pol[0])}
+              positions={pol.map((anillo) => aLeafletIgac(anillo))}
               pathOptions={{
                 color: '#366f77',
                 weight: 4.5,
@@ -407,12 +407,12 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
               <Tooltip sticky>
                 <b>Casco urbano de Popayán</b>
                 <br />
-                Sector censal urbano {s.properties.codigo.slice(-2)} ·{' '}
-                {(s.properties.area_m2 / 1000000).toLocaleString('es-CO', { maximumFractionDigits: 1 })} km²
+                {s.properties.area_km2.toLocaleString('es-CO')} km² de ciudad
                 <br />
                 <span style={{ fontSize: '0.85em' }}>
-                  Fuente: IGAC — sectores urbanos. La división oficial en 9
-                  comunas se integrará cuando Planeación la publique.
+                  Fuente: IGAC — sectores censales urbanos disueltos. La
+                  división oficial en 9 comunas se integrará cuando
+                  Planeación la publique.
                 </span>
               </Tooltip>
             </Polygon>

@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
-import {
+import { Navigation,
   ArrowRight,
   Bus,
   Car,
@@ -84,6 +84,11 @@ async function generarPng(r: ResultadoCerca, nombreUbicacion: string) {
   ctx.font = 'bold 52px sans-serif'
   ctx.fillStyle = INK
   ctx.fillText(r.dentro ? 'del área de la solicitud' : 'a la solicitud minera más cercana', W / 2, 600)
+  if (!r.dentro) {
+    ctx.font = 'bold 40px sans-serif'
+    ctx.fillStyle = TEAL
+    ctx.fillText(`hacia el ${r.cardinal} ↑`, W / 2, 652)
+  }
 
   // tarjeta del expediente
   ctx.fillStyle = '#FFFDF8'
@@ -352,13 +357,20 @@ export function CercaApp() {
                 <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                   <span className="inline-flex items-center gap-3">
                     <span className="font-display text-2xl text-teal">{i + 1}</span>
+                    <Navigation
+                      className="size-4 shrink-0 text-ember"
+                      style={{ transform: `rotate(${r.azimut}deg)` }}
+                      aria-hidden="true"
+                    />
                     <span>
                       <span className="font-semibold text-forest">{r.nombre}</span>
                       <span className="ml-2 text-sm text-ink-soft">cuenca del {r.cuenca}</span>
                     </span>
                   </span>
                   <span className="font-semibold text-forest">
-                    {r.dentro ? '⚠ dentro' : `${km(r.distanciaKm)} km`}
+                    {r.dentro
+                      ? '⚠ dentro'
+                      : `${km(r.distanciaKm)} km al ${r.cardinal}`}
                   </span>
                 </li>
               ))}

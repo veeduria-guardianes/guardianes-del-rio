@@ -91,9 +91,10 @@ export function aLeafletReservas(geom: ReservaForestal['geometry']): [number, nu
 
 export type SectorUrbano = {
   properties: {
-    codigo: string
-    area_m2: number
-    principal: boolean
+    nombre: string
+    partes: number
+    area_km2: number
+    fuente: string
   }
   geometry: { type: 'Polygon' | 'MultiPolygon'; coordinates: number[][][] | number[][][][] }
 }
@@ -103,7 +104,7 @@ let cacheCasco: SectorUrbano[] | null = null
 export async function cargarCascoUrbano(): Promise<SectorUrbano[] | null> {
   if (cacheCasco) return cacheCasco
   try {
-    const resp = await fetch('/data/igac/casco-urbano.geo.json?v=2')
+    const resp = await fetch('/data/igac/casco-urbano.geo.json?v=3')
     if (!resp.ok) return null
     const d = (await resp.json()) as { features: SectorUrbano[] }
     cacheCasco = d.features

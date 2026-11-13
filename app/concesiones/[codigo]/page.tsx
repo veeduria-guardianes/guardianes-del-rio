@@ -6,6 +6,7 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { concessions, ESTADO_BADGE } from '@/lib/mapa-data'
+import { MiniMapaCliente } from '@/components/concesiones/mini-mapa-cliente'
 
 type Params = { codigo: string }
 
@@ -124,6 +125,26 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
               </div>
             </dl>
 
+            <section aria-labelledby="donde-queda" className="mt-10">
+              <h2 id="donde-queda" className="text-2xl">
+                ¿Dónde queda esta solicitud?
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                El expediente en su color de estado, la red hídrica que puede
+                afectar y la ciudad como referencia de distancia. Toca el
+                polígono para el detalle; el mapa no atrapa el scroll.
+              </p>
+              <div className="mt-4">
+                <MiniMapaCliente
+                  codigo={c.id}
+                  nombre={c.name}
+                  hectareas={c.hectares}
+                  estado={c.status}
+                  center={c.position}
+                />
+              </div>
+            </section>
+
             <div className="mt-8 rounded-xl bg-paper p-5">
               <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft">
                 En pocas palabras
@@ -151,8 +172,7 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
           </article>
 
           <p className="mt-6 text-sm leading-relaxed text-ink-soft">
-            La ubicación en el mapa es aproximada mientras se cargan los polígonos
-            oficiales de la ANM. Si encuentras un error en estos datos, escríbenos:{' '}
+            Si encuentras un error en estos datos, escríbenos:{' '}
             <a
               href="mailto:veeduriaguardianesdelriocauca@gmail.com"
               className="font-semibold text-teal underline-offset-4 hover:underline"
