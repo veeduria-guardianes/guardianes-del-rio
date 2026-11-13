@@ -278,9 +278,21 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
 
       {activeLayers.acueductos &&
         aqueducts.map((aq) => (
-          <Marker key={aq.id} position={aq.position} icon={icons.agua} keyboard={false}>
+          <Marker
+            key={aq.id}
+            position={aq.position}
+            icon={icons.agua}
+            keyboard={false}
+            eventHandlers={
+              aq.fichaId
+                ? { click: () => { window.location.href = `/territorio/${aq.fichaId}` } }
+                : undefined
+            }
+          >
             <Tooltip direction="top" offset={[0, -8]}>
-              {aq.name} · {aq.families} familias
+              {aq.name}
+              {aq.families > 0 ? ` · ${aq.families} familias` : ''}
+              <span style={{ fontSize: '0.85em', color: '#366f77' }}> · clic para su ficha</span>
             </Tooltip>
           </Marker>
         ))}

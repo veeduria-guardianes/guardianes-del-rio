@@ -85,7 +85,7 @@ export type TituloMinero = {
 }
 
 export type River = { id: string; name: string; rol: string; path: LatLng[] }
-export type Aqueduct = { id: string; name: string; families: number; position: LatLng }
+export type Aqueduct = { id: string; name: string; families: number; position: LatLng; fichaId?: string }
 export type ProtectedZone = { id: string; name: string; area: LatLng[]; center: LatLng }
 export type Municipality = { name: string; center: LatLng }
 
@@ -560,10 +560,11 @@ export function expedientesPorRio(nombreRio: string): number {
  * veredales dependen de las mismas fuentes.
  */
 export const aqueducts: Aqueduct[] = [
-  { id: 'tablazo', name: 'Sistema Tablazo (AAPSA) — capta el río Pisojé', families: 0, position: [2.4505, -76.554] },
-  { id: 'santa-barbara', name: 'Acueducto veredal Santa Bárbara', families: 310, position: [2.455, -76.549] },
-  { id: 'el-sendero', name: 'Acueducto veredal El Sendero', families: 180, position: [2.449, -76.546] },
-  { id: 'las-piedras', name: 'Acueducto veredal Las Piedras', families: 260, position: [2.442, -76.492] },
+  { id: 'tablazo', name: 'Sistema Tablazo (AAPSA) — capta el río Pisojé', families: 0, position: [2.4505, -76.554], fichaId: 'acueducto-popayan' },
+  { id: 'santa-barbara', name: 'Acueducto veredal Santa Bárbara', families: 310, position: [2.455, -76.549], fichaId: 'acueducto-santa-barbara' },
+  { id: 'el-sendero', name: 'Acueducto veredal El Sendero', families: 180, position: [2.449, -76.546], fichaId: 'acueducto-el-sendero' },
+  { id: 'las-piedras', name: 'Acueducto veredal Las Piedras', families: 260, position: [2.442, -76.492], fichaId: 'acueducto-las-piedras' },
+  { id: 'la-rejoya', name: 'Acueducto veredal La Rejoya', families: 420, position: [2.5, -76.57], fichaId: 'acueducto-la-rejoya' },
 ]
 
 /**

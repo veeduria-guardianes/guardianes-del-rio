@@ -143,6 +143,14 @@ export const fichasTerritorio: FichaTerritorio[] = [
     protege:
       'El agua potable de Popayán y la salud pública de su área urbana y rural.',
     fuente: 'AAPSA — Acueducto y Alcantarillado de Popayán S.A. E.S.P.',
+    documentos: [
+      {
+        titulo: 'Concepto jurídico de la veeduría (PDF)',
+        descripcion:
+          'Los tres ejes jurídicos de la veeduría: ordenamiento territorial, sujeto de derechos y principio de precaución — por qué las solicitudes mineras son incompatibles con las fuentes del sistema.',
+        url: '/documentos/concepto-juridico.pdf',
+      },
+    ],
     center: [2.446, -76.6],
   },
   // ── Acueductos comunitarios ──
@@ -158,6 +166,19 @@ export const fichasTerritorio: FichaTerritorio[] = [
     protege:
       'El agua de consumo directo de las familias del corregimiento.',
     fuente: 'Datos de referencia de la veeduría · ubicación generalizada',
+    documentos: [
+      {
+        titulo: 'Acta 001/2025 de la veeduría',
+        descripcion:
+          'Inventario de títulos y solicitudes mineras del municipio con su ubicación por corregimiento. Documento de trabajo de la veeduría, disponible para consulta.',
+      },
+      {
+        titulo: 'Manifiesto por el agua de Popayán (PDF)',
+        descripcion:
+          'El pronunciamiento de las comunidades: «El agua que bebemos nace en las subcuencas… sobre esas mismas cuencas hay hoy solicitudes mineras ya viabilizadas».',
+        url: '/documentos/manifiesto-por-el-agua.pdf',
+      },
+    ],
     center: [2.455, -76.551],
   },
   {
@@ -172,6 +193,19 @@ export const fichasTerritorio: FichaTerritorio[] = [
     protege:
       'El agua de consumo y los cultivos de las familias del corregimiento.',
     fuente: 'Datos de referencia de la veeduría · ubicación generalizada',
+    documentos: [
+      {
+        titulo: 'Acta 001/2025 de la veeduría',
+        descripcion:
+          'Catálogo de la subcuenca de Las Piedras como área de especial interés hídrico y zona de recarga. Disponible para consulta con la veeduría.',
+      },
+      {
+        titulo: 'Concepto jurídico de la veeduría (PDF)',
+        descripcion:
+          'Por qué una solicitud minera sobre un área de interés hídrico es incompatible con la función ecológica de la propiedad y el principio de precaución.',
+        url: '/documentos/concepto-juridico.pdf',
+      },
+    ],
     center: [2.442, -76.492],
   },
   {
@@ -186,6 +220,13 @@ export const fichasTerritorio: FichaTerritorio[] = [
     protege:
       'El agua de consumo directo de las familias de la vereda.',
     fuente: 'Datos de referencia de la veeduría · ubicación generalizada',
+    documentos: [
+      {
+        titulo: 'Acta 001/2025 de la veeduría',
+        descripcion:
+          'Fuente del dato de traslape: la solicitud LBJ-11441 se superpone al 53% con áreas de interés hídrico reconocidas por la Alcaldía y el Acueducto. Disponible para consulta.',
+      },
+    ],
     center: [2.449, -76.546],
   },
   {
@@ -200,6 +241,14 @@ export const fichasTerritorio: FichaTerritorio[] = [
     protege:
       'El agua de consumo directo de 420 familias de la vereda.',
     fuente: 'Datos de referencia de la veeduría · ubicación generalizada',
+    documentos: [
+      {
+        titulo: 'Manifiesto por el agua de Popayán (PDF)',
+        descripcion:
+          'El pronunciamiento comunitario que nombra las cuencas y exige protección efectiva del agua de las veredas.',
+        url: '/documentos/manifiesto-por-el-agua.pdf',
+      },
+    ],
     center: [2.5, -76.57],
   },
 ]
