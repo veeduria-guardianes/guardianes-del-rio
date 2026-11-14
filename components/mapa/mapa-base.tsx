@@ -11,6 +11,7 @@
  * protagonista como hijos (children) y recibe una configuración.
  */
 import { useEffect, useState, type ReactNode } from 'react'
+import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import { MapContainer, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import { cargarCascoUrbano, cargarRiosOsm, type SectorUrbano, type TramoAgua } from '@/lib/capas-igac'
