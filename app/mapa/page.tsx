@@ -27,7 +27,7 @@ export default function MapaPage() {
             <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-mist px-4 py-2 text-sm font-medium text-teal">
               🗺️ Nueva capa: activa <strong>«Zonificación de tierras (IGAC)»</strong> en el
               panel para ver la vocación oficial del suelo — el 61% del Cauca es de
-              protección, 0 ha de minería.
+              protección, 0 hectáreas de minería.
             </p>
           </div>
         </header>

@@ -236,8 +236,8 @@ export function VocacionApp() {
                 <span className="text-sm font-semibold text-teal">{activo ? 'en el mapa ✓' : 'pintar'}</span>
               </button>
               <div className="mt-3 space-y-2 text-sm leading-relaxed text-forest">
-                <p><strong>Qué es:</strong> {g.queEs}</p>
-                <p><strong>Contexto:</strong> {g.contexto}</p>
+                <p>{g.queEs}</p>
+                <p className="text-ink-soft">{g.contexto}</p>
                 <p className="rounded-lg bg-mist px-3 py-2 text-teal">
                   <strong>El IGAC recomienda:</strong> {g.recomienda}
                 </p>

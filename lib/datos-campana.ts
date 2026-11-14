@@ -13,7 +13,7 @@ export const peticionesActualizadas = 'noviembre de 2026'
 /** Indicador para el tablero «El agua en cifras» de /datos (cuando exista).
  *  Verificado contra el GeoJSON de zonificación. */
 export const indicadorVocacion = {
-  cifra: '0 ha',
+  cifra: '0 hectáreas',
   etiqueta:
     'de vocación minera en todo el Cauca según la zonificación oficial de tierras — frente al 61 % con vocación de protección',
   fuente: 'IGAC, Zonificación de Tierras, 2009',

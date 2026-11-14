@@ -6,7 +6,7 @@ const stats = [
   { value: '4', label: 'ríos vigilados: Cauca, Las Piedras, Molino y Pisojé' },
   { value: String(cifrasVeeduria.titulosVigentes), label: 'títulos mineros vigentes' },
   { value: String(cifrasVeeduria.solicitudesTramite), label: 'solicitudes en trámite' },
-  { value: '0 ha', label: 'de vocación minera en el Cauca según la zonificación oficial del IGAC — el 61% es de protección' },
+  { value: '0 hectáreas', label: 'de vocación minera en el Cauca según la zonificación oficial del IGAC — el 61% es de protección' },
 ]
 
 export function Hero() {
