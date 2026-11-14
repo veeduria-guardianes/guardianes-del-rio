@@ -8,8 +8,8 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import L from 'leaflet'
-import { MapContainer, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
-import { BrujulaNorte } from '@/components/mapa/brujula'
+import { Polygon, Tooltip } from 'react-leaflet'
+import { MapaBase, aLL } from '@/components/mapa/mapa-base'
 
 type GrupoVocacion = {
   id: string
@@ -89,25 +89,6 @@ type ZonFeature = {
   geometry: { type: 'MultiPolygon'; coordinates: number[][][][] }
 }
 
-type TramoLite = {
-  properties: { nombre: string; nivel: string }
-  geometry: { type: 'LineString'; coordinates: number[][] }
-}
-
-function AjustarAMunicipio() {
-  const map = useMap()
-  useEffect(() => {
-    map.fitBounds(
-      L.latLngBounds([2.31, -76.77], [2.57, -76.39]),
-      { padding: [24, 24] },
-    )
-  }, [map])
-  return null
-}
-
-function aLL(coords: number[][]): [number, number][] {
-  return coords.map(([lon, lat]) => [lat, lon] as [number, number])
-}
 
 /** Área aproximada en ha (grados² → ha con corrección de latitud). */
 function areaHa(rings: number[][][]): number {
@@ -123,7 +104,6 @@ function areaHa(rings: number[][][]): number {
 
 export function VocacionApp() {
   const [zon, setZon] = useState<ZonFeature[] | null>(null)
-  const [rios, setRios] = useState<TramoLite[] | null>(null)
   const [activos, setActivos] = useState<string[]>(GRUPOS.map((g) => g.id))
 
   // los datos se cargan ANTES de pintar el mapa: nunca aparece a medias
@@ -133,10 +113,6 @@ export function VocacionApp() {
       fetch('/data/zonificacion-popayan.geojson?v=1')
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => { if (d) setZon(d.features) })
-        .catch(() => {}),
-      fetch('/data/osm/red-hidrica-osm.geo.json?v=1')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => { if (d) setRios(d.features.filter((t: TramoLite) => t.properties.nivel === 'cauca' || t.properties.nivel === 'rio')) })
         .catch(() => {}),
     ]).finally(() => setCargando(false))
   }, [])
@@ -204,30 +180,11 @@ export function VocacionApp() {
         </p>
       ) : (
       <div className="overflow-hidden rounded-2xl border border-line">
-        <MapContainer center={[2.45, -76.56]} zoom={11} scrollWheelZoom className="z-0 h-[420px] w-full bg-mist md:h-[560px]">
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-            maxZoom={19}
-            className="map-tiles-soft"
-          />
-          <AjustarAMunicipio />
-          <BrujulaNorte />
-
-          {(rios ?? []).map((t, i) => (
-            <Polyline
-              key={`rio-${i}`}
-              positions={aLL(t.geometry.coordinates)}
-              pathOptions={{
-                color: t.properties.nivel === 'cauca' ? '#2f7fb8' : '#4f9fd4',
-                weight: t.properties.nivel === 'cauca' ? 4 : 1.5,
-                opacity: 0.7,
-              }}
-            >
-              {t.properties.nombre && <Tooltip sticky>{t.properties.nombre}</Tooltip>}
-            </Polyline>
-          ))}
-
+        <MapaBase
+          encuadre={L.latLngBounds([2.31, -76.77], [2.57, -76.39])}
+          rueda
+          className="h-[420px] w-full md:h-[560px]"
+        >
           {GRUPOS.filter((g) => activos.includes(g.id)).flatMap((g) =>
             (featuresPorGrupo[g.id] ?? []).flatMap((f, fi) =>
               f.geometry.coordinates.map((parte, pi) => (
@@ -243,7 +200,7 @@ export function VocacionApp() {
               )),
             ),
           )}
-        </MapContainer>
+        </MapaBase>
         <p className="border-t border-line bg-paper px-4 py-2.5 text-xs text-ink-soft">
           Toca una capa arriba para pintarla o quitarla; pasa el cursor por las zonas para ver su clase.
           Azul: red hídrica. Fuente: IGAC, Zonificación de Tierras 2009 (recorte municipal).

@@ -1,36 +1,17 @@
 'use client'
 
 import 'leaflet/dist/leaflet.css'
-import L from 'leaflet'
-import { useEffect, useMemo, useState } from 'react'
-import { MapContainer, Circle, CircleMarker, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { useMemo } from 'react'
+import { Circle, CircleMarker, Marker, Polygon, Polyline, Tooltip } from 'react-leaflet'
+import { MapaBase } from '@/components/mapa/mapa-base'
 import { ESTADO_COLOR, type EstadoConcesion, type LatLng } from '@/lib/mapa-data'
 import { banderaIcon, formaDeEstado } from '@/lib/bandera'
-import { BrujulaNorte } from '@/components/mapa/brujula'
 import { km, type ResultadoCerca } from '@/lib/cerca'
 
-type TramoLite = { properties: { nombre: string; nivel: string }; geometry: { type: 'LineString'; coordinates: number[][] } }
-type CascoLite = { geometry: { type: string; coordinates: unknown } }
 
 type CercaMapProps = {
   usuario: LatLng
   resultados: ResultadoCerca[]
-}
-
-function AjustarVista({ usuario, resultados }: CercaMapProps) {
-  const map = useMap()
-  useEffect(() => {
-    const lats = [usuario[0], ...resultados.slice(0, 3).map((r) => r.center[0])]
-    const lons = [usuario[1], ...resultados.slice(0, 3).map((r) => r.center[1])]
-    map.fitBounds(
-      [
-        [Math.min(...lats), Math.min(...lons)],
-        [Math.max(...lats), Math.max(...lons)],
-      ],
-      { padding: [40, 40], maxZoom: 14 },
-    )
-  }, [usuario, resultados, map])
-  return null
 }
 
 /** Anillos de 1/3/5 km alrededor de la persona. */
@@ -42,63 +23,21 @@ const ANILLOS = [
 
 export default function CercaMap({ usuario, resultados }: CercaMapProps) {
   const cercanos = useMemo(() => resultados.slice(0, 6), [resultados])
-  const [rios, setRios] = useState<TramoLite[] | null>(null)
-  const [casco, setCasco] = useState<CascoLite[] | null>(null)
-
-  // Contexto para ubicarse: el Cauca y sus ríos + el casco urbano
-  useEffect(() => {
-    fetch('/data/osm/red-hidrica-osm.geo.json?v=1')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setRios(d.features.filter((t: TramoLite) => t.properties.nivel === 'cauca' || t.properties.nivel === 'rio')))
-      .catch(() => {})
-    fetch('/data/igac/casco-urbano.geo.json?v=3')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setCasco(d.features))
-      .catch(() => {})
-  }, [])
-
   const masCercana = cercanos[0]
 
+  // encuadre equivalente al AjustarVista original (usuario + 3 más cercanas)
+  const lats = [usuario[0], ...cercanos.slice(0, 3).map((r) => r.center[0])]
+  const lons = [usuario[1], ...cercanos.slice(0, 3).map((r) => r.center[1])]
+
   return (
-    <MapContainer center={usuario} zoom={13} scrollWheelZoom className="z-0 size-full bg-mist">
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        maxZoom={19}
-        className="map-tiles-soft"
-      />
-      <AjustarVista usuario={usuario} resultados={resultados} />
-      <BrujulaNorte />
-
-      {casco?.map((s, i) => {
-        const pols: number[][][][] =
-          s.geometry.type === 'Polygon'
-            ? [s.geometry.coordinates as number[][][]]
-            : (s.geometry.coordinates as number[][][][])
-        return pols.map((pol, j) => (
-          <Polygon
-            key={`casco-${i}-${j}`}
-            positions={pol.map((anillo) => anillo.map(([lon, lat]) => [lat, lon] as [number, number]))}
-            pathOptions={{ color: '#366f77', weight: 2, fillColor: '#366f77', fillOpacity: 0.08 }}
-            interactive={false}
-          />
-        ))
-      })}
-
-      {rios?.map((t, i) => (
-        <Polyline
-          key={`rio-${i}`}
-          positions={t.geometry.coordinates.map(([lon, lat]) => [lat, lon] as [number, number])}
-          pathOptions={{
-            color: t.properties.nivel === 'cauca' ? '#2f7fb8' : '#4f9fd4',
-            weight: t.properties.nivel === 'cauca' ? 4 : 1.6,
-            opacity: 0.75,
-          }}
-        >
-          {t.properties.nombre && <Tooltip sticky>{t.properties.nombre}</Tooltip>}
-        </Polyline>
-      ))}
-
+    <MapaBase
+      encuadre={[
+        [Math.min(...lats), Math.min(...lons)],
+        [Math.max(...lats), Math.max(...lons)],
+      ]}
+      rueda
+      className="h-full w-full"
+    >
       {masCercana && !masCercana.dentro && (
         <Polyline
           positions={[usuario, masCercana.center]}
@@ -185,6 +124,6 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
       >
         <Tooltip direction="top" offset={[0, -10]}>Tú estás aquí</Tooltip>
       </CircleMarker>
-    </MapContainer>
+    </MapaBase>
   )
 }
