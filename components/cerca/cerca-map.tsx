@@ -3,9 +3,11 @@
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import { useEffect, useMemo, useState } from 'react'
-import { MapContainer, Circle, CircleMarker, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { MapContainer, Circle, CircleMarker, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import { ESTADO_COLOR, type EstadoConcesion, type LatLng } from '@/lib/mapa-data'
-import type { ResultadoCerca } from '@/lib/cerca'
+import { banderaIcon, formaDeEstado } from '@/lib/bandera'
+import { BrujulaNorte } from '@/components/mapa/brujula'
+import { km, type ResultadoCerca } from '@/lib/cerca'
 
 type TramoLite = { properties: { nombre: string; nivel: string }; geometry: { type: 'LineString'; coordinates: number[][] } }
 type CascoLite = { geometry: { type: string; coordinates: unknown } }
@@ -28,29 +30,6 @@ function AjustarVista({ usuario, resultados }: CercaMapProps) {
       { padding: [40, 40], maxZoom: 14 },
     )
   }, [usuario, resultados, map])
-  return null
-}
-
-/** Brújula de norte fija en la esquina del mapa. */
-function BrujulaNorte() {
-  const map = useMap()
-  useEffect(() => {
-    const control = new L.Control({ position: 'topright' })
-    control.onAdd = () => {
-      const div = L.DomUtil.create('div', 'brujula-norte')
-      div.innerHTML = `<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="#FFFDF8" stroke="#366f77" stroke-width="2"/>
-        <path d="M20 5 L25 24 L20 20.5 L15 24 Z" fill="#df5e1d"/>
-        <path d="M20 35 L25 24 L20 27.5 L15 24 Z" fill="#366f77" opacity="0.45"/>
-        <text x="20" y="16.5" text-anchor="middle" font-size="9" font-weight="700" fill="#225130" font-family="system-ui">N</text>
-      </svg>`
-      return div
-    }
-    control.addTo(map)
-    return () => {
-      control.remove()
-    }
-  }, [map])
   return null
 }
 
@@ -115,8 +94,9 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
             weight: t.properties.nivel === 'cauca' ? 4 : 1.6,
             opacity: 0.75,
           }}
-          interactive={false}
-        />
+        >
+          {t.properties.nombre && <Tooltip sticky>{t.properties.nombre}</Tooltip>}
+        </Polyline>
       ))}
 
       {masCercana && !masCercana.dentro && (
@@ -177,6 +157,25 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
             )}
           </Tooltip>
         </Polygon>
+      ))}
+
+      {cercanos.map((r) => (
+        <Marker
+          key={`bandera-${r.id}`}
+          position={r.center}
+          icon={banderaIcon(
+            ESTADO_COLOR[r.estado as EstadoConcesion] ?? '#f0b429',
+            false,
+            formaDeEstado(r.estado),
+          )}
+          zIndexOffset={600}
+        >
+          <Tooltip direction="top" offset={[0, -34]}>
+            <b>{r.nombre}</b> — {r.estado}
+            <br />
+            {r.dentro ? '⚠ Estás dentro' : `${km(r.distanciaKm)} km hacia el ${r.cardinal}`}
+          </Tooltip>
+        </Marker>
       ))}
 
       <CircleMarker

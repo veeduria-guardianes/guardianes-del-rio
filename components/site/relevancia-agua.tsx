@@ -40,21 +40,34 @@ export function RelevanciaAgua() {
         </Link>
       </div>
 
-      {/* Dato IGAC: vocación oficial del suelo */}
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-4 rounded-2xl bg-surface p-5">
-        <p className="text-sm leading-relaxed text-forest">
-          <strong className="font-display text-lg text-teal">0 hectáreas</strong> del
-          Cauca tienen vocación minera según la zonificación oficial de tierras del
-          IGAC. El <strong className="font-display text-lg text-teal">61%</strong> tiene
-          vocación de protección o recuperación.
+      {/* El mapa de la vocación — entrada protagonista (antes escondido en evidencia) */}
+      <div className="mt-8 rounded-2xl bg-surface p-6 md:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+          El mapa de la vocación del suelo
         </p>
-        <Link
-          href="/evidencia#vocacion"
-          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border-2 border-teal px-5 text-sm font-semibold text-teal transition-colors hover:bg-teal hover:text-surface"
-        >
-          La tierra ya tiene vocación
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        <p className="mt-2 max-w-2xl text-base leading-relaxed text-forest">
+          Antes de que alguien pida minar aquí, el Estado ya estudió estos suelos. El
+          IGAC le puso vocación a cada metro del Cauca:{' '}
+          <strong className="text-teal">0 hectáreas</strong> de vocación minera y un{' '}
+          <strong className="text-teal">61%</strong> de protección. Explora la
+          zonificación capa por capa — agua y humedales, bosques, resguardos
+          indígenas, agropecuaria — y qué significa cada una.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-4">
+          <Link
+            href="/vocacion"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-forest px-6 text-base font-semibold text-surface transition-colors hover:bg-teal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+          >
+            Abrir el mapa de la vocación
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/evidencia#vocacion"
+            className="inline-flex h-12 items-center rounded-full border-2 border-teal px-6 text-base font-semibold text-teal transition-colors hover:bg-teal hover:text-surface"
+          >
+            Ver la evidencia
+          </Link>
+        </div>
       </div>
     </section>
   )

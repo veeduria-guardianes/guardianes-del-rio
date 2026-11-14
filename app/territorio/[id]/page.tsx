@@ -6,6 +6,7 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { fichasTerritorio } from '@/lib/territorio-data'
+import { MapaFichaCliente } from '@/components/territorio/mapa-ficha-cliente'
 
 type Params = { id: string }
 
@@ -88,6 +89,19 @@ export default async function FichaTerritorioPage({
           <section className="mt-8 rounded-2xl border border-line bg-surface p-8">
             <h2 className="text-2xl">Por qué importa</h2>
             <p className="mt-3 leading-relaxed text-forest">{ficha.porQueImporta}</p>
+          </section>
+
+          <section aria-labelledby="donde-queda-ficha" className="mt-6">
+            <h2 id="donde-queda-ficha" className="text-2xl">
+              ¿Dónde queda?
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+              Con la red hídrica y el casco urbano de Popayán como referencia:
+              así ves si queda lejos o cerca de la ciudad. La brújula orienta.
+            </p>
+            <div className="mt-4">
+              <MapaFichaCliente ficha={ficha} />
+            </div>
           </section>
 
           {ficha.documentos && ficha.documentos.length > 0 && (

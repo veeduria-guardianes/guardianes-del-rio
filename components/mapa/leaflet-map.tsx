@@ -19,6 +19,7 @@ import {
   type LayerId,
 } from '@/lib/mapa-data'
 import { aLeaflet, cargarPoligonos, centroidePoligono, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
+import { banderaIcon, formaDeEstado } from '@/lib/bandera'
 import { fichasTerritorio } from '@/lib/territorio-data'
 import {
   cargarZonificacion,
@@ -94,37 +95,6 @@ function centroPoligono(geom: { type: string; coordinates: number[][][] | number
   return [sLat / n, sLon / n]
 }
 
-type EstadoForma = 'titulo' | 'viabilizada' | 'tramite' | 'espera'
-
-/** Forma del banderín según el estado del trámite. */
-function formaDeEstado(status?: string): EstadoForma {
-  if (status === 'Título vigente') return 'titulo'
-  if (status === 'Viabilizada') return 'viabilizada'
-  if (status === 'En espera') return 'espera'
-  return 'tramite'
-}
-
-/** Banderita al centroide de cada polígono real: asta verde bosque con
- *  banderín del COLOR y FORMA del estado — cada categoría minera se
- *  distingue por tono Y por silueta (útil también para daltonismo). */
-function banderaIcon(color: string, seleccionado: boolean, forma: EstadoForma = 'viabilizada') {
-  const h = seleccionado ? 52 : 42
-  // Siluetas: título = estandarte recto · viabilizada = triángulo ·
-  // trámite = golondrina (muesca) · espera = círculo (nada definido aún).
-  const trazos: Record<EstadoForma, string> = {
-    titulo: '<path d="M7 3 H24 V14 H7 Z"',
-    viabilizada: '<path d="M7 3 L24 8.5 L7 14 Z"',
-    tramite: '<path d="M7 3 L24 8.5 L7 14 L16.5 8.5 Z"',
-    espera: '<circle cx="14.5" cy="8.5" r="6"',
-  }
-  const cuerpo = `${trazos[forma]} fill="${color}" stroke="#FFFDF8" stroke-width="2"/>`
-  return L.divIcon({
-    className: '',
-    iconSize: [h * 0.7, h],
-    iconAnchor: [3, h - 2], // ancla en la base del asta
-    html: `<svg width="${Math.round(h * 0.7)}" height="${h}" viewBox="0 0 26 38" style="filter:drop-shadow(0 2px 4px rgba(31,58,42,.4))"><line x1="4" y1="2" x2="4" y2="36" stroke="#225130" stroke-width="3" stroke-linecap="round"/>${cuerpo}</svg>`,
-  })
-}
 
 /** Reporta el nivel de zoom para la generalización por escala
  *  (metodología cartográfica: más detalle solo al acercarse). */

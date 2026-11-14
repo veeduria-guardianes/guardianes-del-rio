@@ -9,8 +9,10 @@
  */
 import { useEffect, useState } from 'react'
 import L from 'leaflet'
-import { MapContainer, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import { ESTADO_COLOR, type EstadoConcesion } from '@/lib/mapa-data'
+import { banderaIcon, formaDeEstado } from '@/lib/bandera'
+import { BrujulaNorte } from '@/components/mapa/brujula'
 
 type MiniMapaProps = {
   codigo: string
@@ -33,7 +35,7 @@ type TramoLite = {
 function AjustarAVista({ bounds }: { bounds: L.LatLngBoundsExpression }) {
   const map = useMap()
   useEffect(() => {
-    map.fitBounds(bounds, { padding: [28, 28], maxZoom: 14 })
+    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 13 })
   }, [map, bounds])
   return null
 }
@@ -41,6 +43,7 @@ function AjustarAVista({ bounds }: { bounds: L.LatLngBoundsExpression }) {
 export default function MiniMapaConcesion({ codigo, nombre, hectareas, estado, center }: MiniMapaProps) {
   const [poligono, setPoligono] = useState<number[][][] | null>(null)
   const [rios, setRios] = useState<TramoLite[] | null>(null)
+  const [casco, setCasco] = useState<number[][] | null>(null) // anillo exterior del casco urbano
 
   useEffect(() => {
     let vivo = true
@@ -50,6 +53,16 @@ export default function MiniMapaConcesion({ codigo, nombre, hectareas, estado, c
         if (!vivo || !d) return
         const f = d.features.find((x) => x.properties.id === codigo)
         if (f) setPoligono(f.geometry.coordinates)
+      })
+      .catch(() => {})
+    fetch('/data/igac/casco-urbano.geo.json?v=3')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!vivo || !d) return
+        const g = d.features[0].geometry
+        const mayor = (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
+          .reduce((m: number[][][], p: number[][][]) => (p[0].length > m[0].length ? p : m))
+        setCasco(mayor[0])
       })
       .catch(() => {})
     fetch('/data/osm/red-hidrica-osm.geo.json?v=1')
@@ -91,9 +104,14 @@ export default function MiniMapaConcesion({ codigo, nombre, hectareas, estado, c
         return [sLat / anillo.length, sLon / anillo.length]
       })()
     : center
-  const bounds: L.LatLngBoundsExpression = poligono
+  // encuadre: el polígono Y la ciudad juntos — la gente ve si queda lejos
+  const puntosEncuadre: [number, number][] = poligono
     ? poligono[0].map(([lon, lat]) => [lat, lon] as [number, number])
     : circulo
+  const bounds: L.LatLngBoundsExpression = L.latLngBounds([
+    ...puntosEncuadre,
+    ...(casco ?? []).map(([lon, lat]) => [lat, lon] as [number, number]),
+  ])
 
   return (
     <div className="overflow-hidden rounded-2xl border border-line">
@@ -110,6 +128,15 @@ export default function MiniMapaConcesion({ codigo, nombre, hectareas, estado, c
           className="map-tiles-soft"
         />
         <AjustarAVista bounds={bounds} />
+        <BrujulaNorte />
+
+        {casco && (
+          <Polygon
+            positions={casco.map(([lon, lat]) => [lat, lon] as [number, number])}
+            pathOptions={{ color: '#366f77', weight: 2, fillColor: '#366f77', fillOpacity: 0.08 }}
+            interactive={false}
+          />
+        )}
 
         {rios?.map((t, i) => (
           <Polyline
@@ -152,10 +179,19 @@ export default function MiniMapaConcesion({ codigo, nombre, hectareas, estado, c
             </Tooltip>
           </Polygon>
         )}
+        <Marker
+          position={centroReal}
+          icon={banderaIcon(color, false, formaDeEstado(estado))}
+          zIndexOffset={800}
+        >
+          <Tooltip direction="top" offset={[0, -34]}>
+            <b>{nombre}</b> — {estado}
+          </Tooltip>
+        </Marker>
       </MapContainer>
       <p className="border-t border-line bg-paper px-4 py-2.5 text-xs leading-relaxed text-ink-soft">
         {poligono
-          ? `Polígono oficial de la ANM (shapefile 9-nov-2026). Azul: red hídrica — el Cauca y sus ríos.`
+          ? `Polígono oficial de la ANM (shapefile 9-nov-2026). Azul: red hídrica; línea verde-agua: casco urbano de Popayán como referencia de distancia.`
           : 'Este expediente aún no tiene polígono publicado: se muestra el área equivalente en su ubicación aproximada.'}
       </p>
     </div>

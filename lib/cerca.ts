@@ -217,7 +217,8 @@ export function calcularCercania(
           traslape: p?.traslape,
           center,
           radioMetros: 0,
-          poligono: [],
+          // anillo real del shapefile ANM, convertido a [lat, lon]
+          poligono: f.geometry.coordinates[0].map(([lon, lat]) => [lat, lon] as [number, number]),
           distanciaKm,
           dentro,
           geometriaReal: true,
