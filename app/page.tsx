@@ -1,7 +1,7 @@
 import { AlertBar } from '@/components/site/alert-bar'
 import { SiteHeader } from '@/components/site/site-header'
 import { Hero } from '@/components/site/hero'
-import { MapaAguaSection, MapaVocacionSection } from '@/components/site/mapa-agua-section'
+import { AguaTenueSection, AguaFuerteSection, MapaVocacionSection } from '@/components/site/mapa-agua-section'
 import { Concessions } from '@/components/site/concessions'
 import { News } from '@/components/site/news'
 import { CtaBand } from '@/components/site/cta-band'
@@ -15,7 +15,8 @@ export default function Page() {
       <SiteHeader />
       <main id="contenido">
         <Hero />
-        <MapaAguaSection />
+        <AguaTenueSection />
+        <AguaFuerteSection />
         <MapaVocacionSection />
         <Concessions />
         <News />

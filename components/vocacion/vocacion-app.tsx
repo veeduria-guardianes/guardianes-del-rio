@@ -124,17 +124,21 @@ function areaHa(rings: number[][][]): number {
 export function VocacionApp() {
   const [zon, setZon] = useState<ZonFeature[] | null>(null)
   const [rios, setRios] = useState<TramoLite[] | null>(null)
-  const [activos, setActivos] = useState<string[]>(['agua'])
+  const [activos, setActivos] = useState<string[]>(GRUPOS.map((g) => g.id))
 
+  // los datos se cargan ANTES de pintar el mapa: nunca aparece a medias
+  const [cargando, setCargando] = useState(true)
   useEffect(() => {
-    fetch('/data/zonificacion-popayan.geojson?v=1')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setZon(d.features))
-      .catch(() => {})
-    fetch('/data/osm/red-hidrica-osm.geo.json?v=1')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setRios(d.features.filter((t: TramoLite) => t.properties.nivel === 'cauca' || t.properties.nivel === 'rio')))
-      .catch(() => {})
+    Promise.all([
+      fetch('/data/zonificacion-popayan.geojson?v=1')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d) setZon(d.features) })
+        .catch(() => {}),
+      fetch('/data/osm/red-hidrica-osm.geo.json?v=1')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d) setRios(d.features.filter((t: TramoLite) => t.properties.nivel === 'cauca' || t.properties.nivel === 'rio')) })
+        .catch(() => {}),
+    ]).finally(() => setCargando(false))
   }, [])
 
   const featuresPorGrupo = useMemo(() => {
@@ -192,7 +196,13 @@ export function VocacionApp() {
         })}
       </div>
 
-      {/* El mapa — protagonista, parte superior */}
+      {/* El mapa — protagonista, parte superior. Los datos cargan primero:
+          el mapa aparece COMPLETO (capas y ríos) desde el primer fotograma. */}
+      {cargando ? (
+        <p className="grid h-[420px] place-items-center rounded-2xl border border-line bg-surface text-sm font-medium text-ink-soft md:h-[560px]">
+          Cargando la vocación del suelo…
+        </p>
+      ) : (
       <div className="overflow-hidden rounded-2xl border border-line">
         <MapContainer center={[2.45, -76.56]} zoom={11} scrollWheelZoom className="z-0 h-[420px] w-full bg-mist md:h-[560px]">
           <TileLayer
@@ -239,6 +249,7 @@ export function VocacionApp() {
           Azul: red hídrica. Fuente: IGAC, Zonificación de Tierras 2009 (recorte municipal).
         </p>
       </div>
+      )}
 
       {/* La información — abajo, por capa */}
       <div className="grid gap-5 md:grid-cols-2">
