@@ -163,56 +163,38 @@ export function VocacionApp() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-      {/* Selector + explicación */}
-      <div className="order-2 flex flex-col gap-4 lg:order-1">
+    <div className="flex flex-col gap-8">
+      {/* Selector de capas — arriba, antes del mapa */}
+      <div className="flex flex-wrap gap-2.5" role="group" aria-label="Capas de la vocación">
         {GRUPOS.map((g) => {
           const activo = activos.includes(g.id)
           return (
-            <article
+            <button
               key={g.id}
+              type="button"
+              onClick={() => toggle(g.id)}
               aria-pressed={activo}
-              className={`rounded-2xl border p-5 transition-shadow ${activo ? 'border-teal bg-surface shadow-md' : 'border-line bg-paper'}`}
+              className={`inline-flex h-11 items-center gap-2 rounded-full border-2 px-4 text-sm font-semibold transition-colors ${
+                activo
+                  ? 'border-forest bg-forest text-surface'
+                  : 'border-line bg-surface text-forest hover:border-teal'
+              }`}
             >
-              <button
-                type="button"
-                onClick={() => toggle(g.id)}
-                className="flex w-full items-center justify-between gap-3 text-left"
-              >
-                <span className="flex items-center gap-3">
-                  <span className="size-5 shrink-0 rounded-sm border-2" style={{ background: g.color, borderColor: activo ? '#225130' : 'transparent' }} aria-hidden="true" />
-                  <span className="text-lg font-semibold text-forest">{g.nombre}</span>
-                </span>
-                <span className="text-sm font-semibold text-teal">{activo ? 'visible ✓' : 'mostrar'}</span>
-              </button>
-              {activo && (
-                <div className="mt-3 space-y-2 text-sm leading-relaxed text-forest">
-                  <p><strong>Qué es:</strong> {g.queEs}</p>
-                  <p><strong>Contexto:</strong> {g.contexto}</p>
-                  <p className="rounded-lg bg-mist px-3 py-2 text-teal">
-                    <strong>El IGAC recomienda:</strong> {g.recomienda}
-                  </p>
-                  {areasPorGrupo[g.id] > 0 && (
-                    <p className="text-xs text-ink-soft">
-                      ≈ {Math.round(areasPorGrupo[g.id]).toLocaleString('es-CO')} ha en el municipio de Popayán
-                      (estimado sobre el recorte municipal).
-                    </p>
-                  )}
-                </div>
-              )}
-            </article>
+              <span
+                className="size-3.5 rounded-full border border-surface/60"
+                style={{ background: g.color }}
+                aria-hidden="true"
+              />
+              {g.nombre}
+              <span aria-hidden="true">{activo ? ' ✓' : ' +'}</span>
+            </button>
           )
         })}
-        <p className="rounded-xl bg-peach/40 px-4 py-3 text-sm font-medium text-forest">
-          Y la categoría que NO existe: <strong>0 hectáreas de vocación minera</strong> en todo el
-          Cauca. Ningún suelo payanense tiene vocación para minería según la zonificación oficial
-          del IGAC.
-        </p>
       </div>
 
-      {/* Mapa */}
-      <div className="order-1 overflow-hidden rounded-2xl border border-line lg:order-2 lg:sticky lg:top-24 lg:h-[560px]">
-        <MapContainer center={[2.45, -76.56]} zoom={11} scrollWheelZoom className="z-0 size-full bg-mist">
+      {/* El mapa — protagonista, parte superior */}
+      <div className="overflow-hidden rounded-2xl border border-line">
+        <MapContainer center={[2.45, -76.56]} zoom={11} scrollWheelZoom className="z-0 h-[420px] w-full bg-mist md:h-[560px]">
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -252,7 +234,62 @@ export function VocacionApp() {
             ),
           )}
         </MapContainer>
+        <p className="border-t border-line bg-paper px-4 py-2.5 text-xs text-ink-soft">
+          Toca una capa arriba para pintarla o quitarla; pasa el cursor por las zonas para ver su clase.
+          Azul: red hídrica. Fuente: IGAC, Zonificación de Tierras 2009 (recorte municipal).
+        </p>
       </div>
+
+      {/* La información — abajo, por capa */}
+      <div className="grid gap-5 md:grid-cols-2">
+        {GRUPOS.map((g) => {
+          const activo = activos.includes(g.id)
+          return (
+            <article
+              key={g.id}
+              className={`flex flex-col rounded-2xl border p-6 transition-colors ${
+                activo ? 'border-teal bg-surface shadow-md' : 'border-line bg-paper'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => toggle(g.id)}
+                aria-pressed={activo}
+                className="flex w-full items-center justify-between gap-3 text-left"
+              >
+                <span className="flex items-center gap-3">
+                  <span
+                    className="size-5 shrink-0 rounded-sm"
+                    style={{ background: g.color }}
+                    aria-hidden="true"
+                  />
+                  <span className="text-lg font-semibold text-forest">{g.nombre}</span>
+                </span>
+                <span className="text-sm font-semibold text-teal">{activo ? 'en el mapa ✓' : 'pintar'}</span>
+              </button>
+              <div className="mt-3 space-y-2 text-sm leading-relaxed text-forest">
+                <p><strong>Qué es:</strong> {g.queEs}</p>
+                <p><strong>Contexto:</strong> {g.contexto}</p>
+                <p className="rounded-lg bg-mist px-3 py-2 text-teal">
+                  <strong>El IGAC recomienda:</strong> {g.recomienda}
+                </p>
+                {areasPorGrupo[g.id] > 0 && (
+                  <p className="text-xs text-ink-soft">
+                    ≈ {Math.round(areasPorGrupo[g.id]).toLocaleString('es-CO')} ha en el municipio
+                    de Popayán (estimado sobre el recorte municipal).
+                  </p>
+                )}
+              </div>
+            </article>
+          )
+        })}
+      </div>
+
+      <p className="rounded-xl bg-peach/40 px-4 py-3 text-sm font-medium text-forest">
+        Y la categoría que NO existe: <strong>0 hectáreas de vocación minera</strong> en todo el
+        Cauca. Ningún suelo payanense tiene vocación para minería según la zonificación oficial
+        del IGAC.
+      </p>
     </div>
   )
 }

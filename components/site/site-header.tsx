@@ -8,6 +8,7 @@ import { Logo } from '@/components/site/logo'
 
 const navItems = [
   { href: '/mapa', label: 'Mapa del Agua' },
+  { href: '/vocacion', label: 'Vocación del suelo' },
   { href: '/concesiones', label: 'Concesiones' },
   { href: '/evidencia', label: 'La evidencia' },
   { href: '/exigimos', label: 'Lo que exigimos' },
