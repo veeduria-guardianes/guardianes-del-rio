@@ -20,7 +20,17 @@
  * oficiales (Celda Minera).
  */
 
-export type LayerId = 'otorgados' | 'viabilizadas' | 'tramite' | 'rios' | 'acueductos' | 'protegidas' | 'reservas' | 'zonificacion'
+export type LayerId =
+  | 'otorgados'
+  | 'viabilizadas'
+  | 'tramite'
+  | 'rios'
+  | 'acueductos'
+  | 'protegidas'
+  | 'reservas'
+  | 'zonificacion'
+  | 'pot'
+  | 'potMinas'
 
 export type LatLng = [number, number]
 
@@ -73,6 +83,8 @@ export type Concession = {
   traslapePct?: number
   vocacion_suelo?: string
   fuente: string
+  /** Aviso discreto sobre el titular, cuando las fuentes de la ANM no coinciden. */
+  notaTitular?: string
 }
 
 /** Título minero vigente según el catastro minero (Acta 001/2025, pág. anexo). */
@@ -102,6 +114,18 @@ export const cifrasVeeduria = {
   fuente: 'ANM · Acta de Reunión N.° 001 del 25 de marzo de 2025, Alcaldía de Popayán',
 }
 
+/**
+ * Las dos solicitudes KJS (15061 y 15091, código de titular 42211) aparecen con
+ * nombres distintos en dos documentos de la propia ANM: la presentación de
+ * octubre de 2026 dice AngloGold Ashanti Colombia S.A.S. y el shapefile de
+ * noviembre dice Mineros Tolima S.A.S. La web muestra el del shapefile vigente
+ * y declara la diferencia. Es la misma razón por la que el guion pide leer los
+ * titulares «únicamente los del ANM 2026-11-09».
+ */
+const NOTA_TITULAR_KJS =
+  'Titular según el shapefile de solicitudes de la ANM del 9 de noviembre de 2026 (código 42211). ' +
+  'La presentación de octubre de 2026 lo registra con otro nombre: verificación en curso.'
+
 export const concessions: Concession[] = [
   {
     id: 'lbj-11441',
@@ -124,7 +148,9 @@ export const concessions: Concession[] = [
   {
     id: 'kjs-15091',
     name: 'KJS-15091',
-    titular: 'AngloGold Ashanti S.A.S.',
+    // titular del shapefile de solicitudes de la ANM (corte 9-nov-2026)
+    titular: 'Mineros Tolima S.A.S.',
+    notaTitular: NOTA_TITULAR_KJS,
     tipoPersona: 'juridica',
     hectares: 2087,
     veredas: ['Santa Rosa', 'San Rafael', 'Las Mercedes', 'La Meseta'],
@@ -310,6 +336,7 @@ export const concessions: Concession[] = [
     id: 'kjs-15061',
     name: 'KJS-15061',
     titular: 'Mineros Tolima S.A.S.',
+    notaTitular: NOTA_TITULAR_KJS,
     tipoPersona: 'juridica',
     hectares: 2098.23,
     veredas: ['Popayán', 'Cajibío'],
@@ -423,7 +450,7 @@ export const titulosVigentes: TituloMinero[] = [
   { codigo: 'HAI-091', rucom: true, hectareas: 12.23, titular: 'Rodrigo Castrillón Muñoz', grupo: 'Materiales de construcción' },
   { codigo: 'LH2-11461', rucom: false, hectareas: 230.55, titular: 'Jesús Arles Martínez Santamaría', grupo: 'Metales preciosos' },
   { codigo: 'EGU-111', rucom: true, hectareas: 3.99, titular: 'Juan Antonio Manzano Garzón; María Eucaris León de Manzano', grupo: 'Materiales de construcción' },
-  { codigo: 'JBF-08001X', rucom: true, hectareas: 52.32, titular: 'Construcciones y Explotaciones de Materiales Pétreos S.S. — CONEXPE S.A.', grupo: 'Materiales de construcción' },
+  { codigo: 'JBF-08001X', rucom: true, hectareas: 52.32, titular: 'CONEXPE S.A.', grupo: 'Materiales de construcción' },
   { codigo: 'AJD-121', rucom: true, hectareas: 10.03, titular: 'Olga Victoria Fajardo Andrade', grupo: 'Materiales de construcción' },
   { codigo: '20173', rucom: true, hectareas: 10.02, titular: 'Canteras Ltda.', grupo: 'Materiales de construcción' },
   { codigo: 'NF5-09411', rucom: false, hectareas: 168.92, titular: 'Miguel Benavides Inampués', grupo: 'Materiales industriales' },

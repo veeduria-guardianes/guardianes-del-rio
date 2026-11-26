@@ -58,6 +58,16 @@ function patronDe(capa: Capa, prefijo: string, plano?: string): SVGPatternElemen
       pat.setAttribute('height', '7')
       pat.appendChild(elemento('path', { d: 'M0 1 H10', stroke: o, 'stroke-width': '1.4', opacity: '0.45' }))
       break
+    case 'cruces':
+      pat.setAttribute('width', '11')
+      pat.setAttribute('height', '11')
+      pat.appendChild(elemento('path', { d: 'M0 11 L11 0 M0 0 L11 11', stroke: o, 'stroke-width': '1.3', opacity: '0.4' }))
+      break
+    case 'puntos':
+      pat.setAttribute('width', '8')
+      pat.setAttribute('height', '8')
+      pat.appendChild(elemento('path', { d: 'M2.4 4 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0', fill: o, opacity: '0.5' }))
+      break
     default:
       if (capa.id === 'area-interes') {
         pat.setAttribute('width', '10')

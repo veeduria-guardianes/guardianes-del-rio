@@ -7,7 +7,7 @@ import { MapaBase } from '@/components/mapa/mapa-base'
 import { ESTADO_COLOR, type EstadoConcesion, type LatLng } from '@/lib/mapa-data'
 import { banderaIcon, formaDeEstado } from '@/lib/bandera'
 import { CAPA_DE, trazoDe } from '@/lib/capas'
-import { km, type ResultadoCerca } from '@/lib/cerca'
+import { cuencaDel, ha, km, type ResultadoCerca } from '@/lib/cerca'
 
 
 type CercaMapProps = {
@@ -78,7 +78,7 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
           <Tooltip sticky>
             <b>{r.nombre}</b> — {r.estado}
             <br />
-            {r.hectareas.toLocaleString('es-CO')} ha en la cuenca del {r.cuenca}
+            {ha(r.hectareas)} ha en la {cuencaDel(r.cuenca).toLowerCase()}
             {r.traslape ? (
               <>
                 <br />

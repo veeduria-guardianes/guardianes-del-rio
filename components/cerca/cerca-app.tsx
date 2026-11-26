@@ -1,5 +1,8 @@
 'use client'
 
+import { SITIO_DOMINIO } from '@/lib/sitio'
+import { BadgesDeCruce } from '@/components/concesiones/cruces'
+
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
@@ -16,15 +19,7 @@ import { Navigation,
 } from 'lucide-react'
 import type { LatLng } from '@/lib/mapa-data'
 import { cargarPoligonos, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
-import {
-  FUENTE,
-  NOTA_METODOLOGICA,
-  PUNTOS_CONOCIDOS,
-  calcularCercania,
-  km,
-  textoCompartir,
-  type ResultadoCerca,
-} from '@/lib/cerca'
+import { cuencaDel, ha, FUENTE, NOTA_METODOLOGICA, PUNTOS_CONOCIDOS, calcularCercania, km, textoCompartir, type ResultadoCerca } from '@/lib/cerca'
 
 const CercaMap = dynamic(() => import('@/components/cerca/cerca-map'), {
   ssr: false,
@@ -107,7 +102,7 @@ async function generarPng(r: ResultadoCerca, nombreUbicacion: string) {
   ctx.fillText(r.nombre, 130, 800)
   ctx.font = '34px sans-serif'
   ctx.fillStyle = INK
-  ctx.fillText(`Cuenca del ${r.cuenca} · ${r.hectareas.toLocaleString('es-CO')} ha`, 130, 858)
+  ctx.fillText(`${cuencaDel(r.cuenca)} · ${ha(r.hectareas)} ha`, 130, 858)
   ctx.font = '34px sans-serif'
   ctx.fillText(`🚗 ~${r.minCarro} min en carro   🚌 ~${r.minBus} min en bus`, 130, 930)
 
@@ -121,7 +116,7 @@ async function generarPng(r: ResultadoCerca, nombreUbicacion: string) {
   // CTA + fuentes
   ctx.fillStyle = FOREST
   ctx.font = 'bold 36px sans-serif'
-  ctx.fillText('Mira la tuya 👇 guardianesdelrio.org/cerca', W / 2, 1235)
+  ctx.fillText(`Mira la tuya 👇 ${SITIO_DOMINIO}/cerca`, W / 2, 1235)
   ctx.font = '22px sans-serif'
   ctx.fillStyle = INK
   ctx.fillText('Polígonos aproximados · Fuente: ANM y Acta 001 de 2025 · Mapa © OpenStreetMap', W / 2, 1295)
@@ -280,7 +275,11 @@ export function CercaApp() {
                 <>A {km(masCercana.distanciaKm)} km: solicitud {masCercana.nombre}</>
               )}
             </h2>
-            <p className="mt-2 text-lg text-ink-soft">Cuenca del {masCercana.cuenca} · {masCercana.hectareas.toLocaleString('es-CO')} ha</p>
+            <p className="mt-2 text-lg text-ink-soft">{cuencaDel(masCercana.cuenca)} · {ha(masCercana.hectareas)} ha</p>
+            {/* qué hay debajo de esa solicitud, según los cruces de la veeduría */}
+            <div className="mt-4">
+              <BadgesDeCruce codigo={masCercana.id} />
+            </div>
             <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-lg text-forest">
               <li className="inline-flex items-center gap-2">
                 <Car className="size-5 text-teal" aria-hidden="true" /> ~{masCercana.minCarro} min en carro

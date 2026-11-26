@@ -10,6 +10,7 @@
  * veeduría. Se reemplazarán por la Celda Minera de la ANM.
  */
 
+import { SITIO_DOMINIO } from './sitio'
 import { concessions, type LatLng } from '@/lib/mapa-data'
 
 export type PuntoConocido = { nombre: string; grupo: 'Urbano' | 'Vereda / corregimiento'; center: LatLng }
@@ -252,12 +253,23 @@ export function km(v: number): string {
   return v >= 10 ? v.toFixed(0) : v.toFixed(1).replace('.', ',')
 }
 
+/** Hectáreas con un solo decimal: las áreas del catastro traen tres, y
+ *  «76.418» se lee como setenta y seis mil. */
+export function ha(v: number): string {
+  return v.toLocaleString('es-CO', { maximumFractionDigits: 1 })
+}
+
+/** «Cuenca del río Las Piedras»: el nombre corto del cauce lleva su palabra. */
+export function cuencaDel(cuenca: string): string {
+  return `Cuenca del río ${cuenca}`
+}
+
 /** Texto compartible (el formato ES el mensaje). */
 export function textoCompartir(r: ResultadoCerca): string {
   if (r.dentro) {
-    return `¡Estás DENTRO del área de la solicitud minera ${r.nombre} (${r.hectareas.toLocaleString('es-CO')} ha, cuenca del ${r.cuenca})! Mira qué tan cerca está de ti 👇 guardianesdelrio.org/cerca`
+    return `¡Estás DENTRO del área de la solicitud minera ${r.nombre} (${ha(r.hectareas)} ha, ${cuencaDel(r.cuenca).toLowerCase()})! Mira qué tan cerca está de ti 👇 ${SITIO_DOMINIO}/cerca`
   }
-  return `A ${km(r.distanciaKm)} km hacia el ${r.cardinal} de mi casa hay una solicitud minera sobre la cuenca que abastece a Popayán. Mira la tuya 👇 guardianesdelrio.org/cerca`
+  return `A ${km(r.distanciaKm)} km hacia el ${r.cardinal} de mi casa hay una solicitud minera sobre la cuenca que abastece a Popayán. Mira la tuya 👇 ${SITIO_DOMINIO}/cerca`
 }
 
 export const NOTA_METODOLOGICA =

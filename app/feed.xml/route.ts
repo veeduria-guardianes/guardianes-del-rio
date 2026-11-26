@@ -1,9 +1,10 @@
+import { SITIO_URL } from '@/lib/sitio'
 import { noticiasFeed } from '@/lib/noticias-data'
 
 export const dynamic = 'force-static'
 
 export async function GET(): Promise<Response> {
-  const base = 'https://guardianesdelrio.org'
+  const base = SITIO_URL
   const items = [
     ...noticiasFeed.map((n) => ({
       title: n.titulo,

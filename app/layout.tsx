@@ -1,3 +1,4 @@
+import { SITIO_URL } from '@/lib/sitio'
 import type { Metadata, Viewport } from 'next'
 import { Alkatra } from 'next/font/google'
 import localFont from 'next/font/local'
@@ -26,7 +27,7 @@ const body = localFont({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://guardianesdelrio.org'),
+  metadataBase: new URL(SITIO_URL),
   title: {
     default: 'Veeduría Ambiental Guardianes y Guardianas de los Ríos Cauca, Las Piedras, Molino y Pisojé',
     template: '%s',

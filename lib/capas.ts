@@ -24,7 +24,7 @@ import type * as Leaflet from 'leaflet'
 export type TemaCapa = 'solicitud' | 'agua' | 'suelo' | 'proteccion' | 'territorio'
 
 /** Tramas de las áreas. */
-export type Trama = 'liso' | 'rayas' | 'ondas' | 'cuadricula' | 'surcos' | 'liso-gris' | 'punteado'
+export type Trama = 'liso' | 'rayas' | 'ondas' | 'cuadricula' | 'surcos' | 'liso-gris' | 'punteado' | 'cruces' | 'puntos'
 /** Estilos de línea. */
 export type Trazo =
   | 'solida'
@@ -148,6 +148,33 @@ export const CAPAS = {
     color: '#6B7280', relleno: '#D3D5D3', oscuro: '#3F4650', estilo: 'liso-gris',
     dibujo: 'relleno gris claro con borde',
   },
+  // POT de Popayán: la clasificación normativa del suelo (Acuerdo 006 de 2002).
+  // Solo en /mapa, con carga diferida. Se agrupan por lo que deciden sobre el suelo.
+  'pot-proteccion': {
+    id: 'pot-proteccion', nombre: 'POT — Protección', tema: 'territorio', tipo: 'area',
+    color: '#1E6B3A', relleno: '#C9EBD0', oscuro: '#14532D', estilo: 'cruces',
+    dibujo: 'relleno verde claro con rejilla cruzada: conservación activa, recuperación, páramo, protección de los ríos y cuenca de Las Piedras',
+  },
+  'pot-productivo': {
+    id: 'pot-productivo', nombre: 'POT — Suelo productivo', tema: 'territorio', tipo: 'area',
+    color: '#8A6420', relleno: '#F1DDB5', oscuro: '#6B4A10', estilo: 'puntos',
+    dibujo: 'relleno tierra claro con puntos: sistemas pecuario y agrícola, y sin uso',
+  },
+  'pot-mineros': {
+    id: 'pot-mineros', nombre: 'POT — Áreas mineras', tema: 'territorio', tipo: 'area',
+    color: '#C2551C', relleno: '#F9C9A3', oscuro: '#8F3A0C', estilo: 'ondas',
+    dibujo: 'relleno naranja claro con ondas',
+  },
+  'pot-urbano': {
+    id: 'pot-urbano', nombre: 'POT — Zona urbana y poblados', tema: 'territorio', tipo: 'area',
+    color: '#55606B', relleno: '#E3E5E7', oscuro: '#3A444E', estilo: 'punteado',
+    dibujo: 'relleno gris muy claro con borde punteado',
+  },
+  'pot-sitios': {
+    id: 'pot-sitios', nombre: 'POT — Sitios de extracción declarados', tema: 'territorio', tipo: 'area',
+    color: '#3949AB', relleno: '#B9C4F7', oscuro: '#25308F', estilo: 'rayas',
+    dibujo: 'relleno azul pervinca con rayas diagonales',
+  },
 } satisfies Record<string, Capa>
 
 export type IdCapa = keyof typeof CAPAS
@@ -193,7 +220,7 @@ export function trazoDe(capa: Capa, extra = 0): Pick<Leaflet.PathOptions, 'dashA
 }
 
 /** Tramas de área: las define tramas.tsx dentro del mapa y simbolo-capa.tsx en las leyendas. */
-export const TRAMAS_DE_AREA: readonly Trama[] = ['rayas', 'ondas', 'cuadricula', 'surcos']
+export const TRAMAS_DE_AREA: readonly Trama[] = ['rayas', 'ondas', 'cuadricula', 'surcos', 'cruces', 'puntos']
 
 export function tieneTrama(capa: Capa): boolean {
   return TRAMAS_DE_AREA.includes(capa.estilo as Trama)

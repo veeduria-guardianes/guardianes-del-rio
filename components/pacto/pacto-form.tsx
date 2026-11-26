@@ -1,5 +1,6 @@
 'use client'
 
+import { SITIO_DOMINIO } from '@/lib/sitio'
 import { useActionState, useState } from 'react'
 import Link from 'next/link'
 import { Check, Copy, Download, Lock } from 'lucide-react'
@@ -9,7 +10,7 @@ const estadoInicial: EstadoPacto = { status: 'idle' }
 
 const MENSAJE_WHATSAPP = `El agua de Popayán está en la mira: hay solicitudes mineras sobre las cuencas que nos abastecen.
 Yo ya sumé mi nombre al Pacto Ciudadano por el Agua.
-Súmate tú también, toma un minuto 👉 guardianesdelrio.org/pacto`
+Súmate tú también, toma un minuto 👉 ${SITIO_DOMINIO}/pacto`
 
 export function PactoForm() {
   const [estado, accion, pendiente] = useActionState(adherirPacto, estadoInicial)

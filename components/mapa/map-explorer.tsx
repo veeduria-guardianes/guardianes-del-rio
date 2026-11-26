@@ -24,6 +24,8 @@ const initialLayers: Record<LayerId, boolean> = {
   protegidas: true,
   reservas: true,
   zonificacion: false,
+  pot: false,
+  potMinas: false,
 }
 
 export function MapExplorer() {

@@ -1,3 +1,4 @@
+import { SITIO_DOMINIO } from '@/lib/sitio'
 import type { Metadata } from 'next'
 import { BadgeCheck, ShieldAlert, Users } from 'lucide-react'
 import { SiteHeader } from '@/components/site/site-header'
@@ -85,7 +86,7 @@ export default function RedesPage() {
               repórtalo al canal oficial.
             </p>
             <p className="mt-3 text-sm font-medium text-teal">
-              Verifica siempre en esta página: guardianesdelrio.org/redes
+              Verifica siempre en esta página: {SITIO_DOMINIO}/redes
             </p>
           </section>
         </div>

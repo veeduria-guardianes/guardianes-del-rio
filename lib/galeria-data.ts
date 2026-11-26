@@ -1,3 +1,4 @@
+import { SITIO_DOMINIO } from './sitio'
 /**
  * Catálogo de la Galería — fuente única de las piezas descargables.
  * Cada pieza cita su autor y su licencia CC BY-NC-ND.
@@ -143,13 +144,13 @@ export const piezas: Pieza[] = [
   // QR para imprimir
   {
     id: 'qr-sticker', categoria: 'sticker-imprimir', titulo: 'QR para stickers impresos',
-    descripcion: 'QR estable (guardianesdelrio.org?ref=sticker) listo para incluir en cualquier impresión. Alto contraste, zona de silencio garantizada.',
+    descripcion: `QR estable (${SITIO_DOMINIO}?ref=sticker) listo para incluir en cualquier impresión. Alto contraste, zona de silencio garantizada.`,
     formato: 'PNG', archivo: '/galeria/qr-sticker.png', tamanoKB: 3,
     autor: 'Veeduría Guardianes del Agua', licencia: 'CC BY-NC-ND',
   },
   {
     id: 'qr-home', categoria: 'sticker-imprimir', titulo: 'QR general (portada)',
-    descripcion: 'QR de guardianesdelrio.org para pegar en cualquier pieza.',
+    descripcion: `QR de ${SITIO_DOMINIO} para pegar en cualquier pieza.`,
     formato: 'PNG', archivo: '/galeria/qr-home.png', tamanoKB: 2,
     autor: 'Veeduría Guardianes del Agua', licencia: 'CC BY-NC-ND',
   },

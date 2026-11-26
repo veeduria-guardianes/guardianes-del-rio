@@ -24,7 +24,7 @@ const redes = [
 
 export function SiteFooter() {
   return (
-    <footer id="quienes-somos" className="relative scroll-mt-4 overflow-hidden bg-forest text-surface">
+    <footer id="quienes-somos" className="relative scroll-mt-4 overflow-hidden bg-forest text-surface print:hidden">
       <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 pb-36 pt-16 md:grid-cols-[3fr_2fr_2fr] md:px-10">
         <div>
           <Logo size={88} />

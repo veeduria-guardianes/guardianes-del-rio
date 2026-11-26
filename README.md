@@ -88,7 +88,7 @@ Repositorio oficial: **https://github.com/veeduria-guardianes/guardianes-del-rio
 (organización de la veeduría; pedir acceso a su equipo técnico).
 
 Despliegue: importar el repo en Vercel/Netlify/Cloudflare (deploy automático
-con cada push) y apuntar los DNS del dominio `guardianesdelrio.org`
+con cada push) y apuntar los DNS del dominio `somoselrio.org`
 (registrado en Hostinger) según el hospedaje elegido.
 
 ---

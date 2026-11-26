@@ -9,6 +9,7 @@ import { Logo } from '@/components/site/logo'
 const navItems = [
   { href: '/mapa', label: 'Mapa del Agua' },
   { href: '/vocacion', label: 'Vocación del suelo' },
+  { href: '/datos', label: 'El agua en cifras' },
   { href: '/concesiones', label: 'Concesiones' },
   { href: '/evidencia', label: 'La evidencia' },
   { href: '/exigimos', label: 'Lo que exigimos' },
@@ -22,34 +23,37 @@ export function SiteHeader() {
   const ruta = usePathname()
 
   return (
-    <header className="bg-teal text-surface">
+    <header className="bg-teal text-surface print:hidden">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-forest"
       >
         Saltar al contenido
       </a>
-      <div className="mx-auto flex h-20 w-full max-w-[1200px] items-center justify-between gap-6 px-6 md:px-10">
+      <div className="mx-auto flex h-20 w-full max-w-[1200px] items-center justify-between gap-6 px-6 md:px-10 lg:h-auto lg:flex-wrap lg:py-3">
         <Link
           href="/"
-          className="flex items-center gap-3"
+          className="flex items-center gap-3 lg:order-1"
           aria-label="Guardianes y Guardianas del Río, inicio"
           onClick={() => setAbierto(false)}
         >
           <Logo size={56} />
-          <span className="hidden flex-col leading-tight sm:flex">
+          <span className="hidden flex-col leading-tight sm:flex lg:whitespace-nowrap">
             <span className="font-display text-lg">Guardianes y Guardianas del Río</span>
             <span className="text-xs text-surface/75">Veeduría ciudadana · Popayán</span>
           </span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex items-center gap-6">
+        {/* En escritorio el menú ocupa su propio renglón: a un lado del logo no caben las
+            nueve opciones en una línea y se partían. Ninguna opción cambia de nombre. */}
+        <nav aria-label="Principal" className="hidden lg:order-3 lg:mt-2 lg:block lg:w-full">
+          {/* de 1024 a 1279 px no caben en una línea: se reparten en dos, centradas */}
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 xl:flex-nowrap">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-[15px] font-medium text-surface/90 transition-colors hover:text-surface hover:underline hover:underline-offset-8"
+                  className="whitespace-nowrap text-[15px] font-medium text-surface/90 transition-colors hover:text-surface hover:underline hover:underline-offset-8"
                 >
                   {item.label}
                 </Link>
@@ -58,7 +62,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 lg:order-2">
           <Link
             href="/sumate"
             className="inline-flex h-11 items-center rounded-full bg-ember px-6 text-[15px] font-semibold text-surface transition-colors hover:bg-[#a83d0e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"

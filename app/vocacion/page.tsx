@@ -4,6 +4,7 @@ import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { VocacionCliente } from '@/components/vocacion/vocacion-cliente'
 import { DATO_ZONIFICACION } from '@/lib/zonificacion-data'
+import { PotYaLoDijo } from '@/components/vocacion/pot-ya-lo-dijo'
 
 export const metadata: Metadata = {
   title: 'El mapa de la vocación del suelo · Guardianes y Guardianas del Río',
@@ -45,6 +46,9 @@ export default function VocacionPage() {
         <section aria-label="Mapa interactivo de vocación" className="mx-auto mt-8 w-full max-w-[1200px] px-6 md:px-10">
           <VocacionCliente />
         </section>
+
+        {/* después de la vocación (IGAC), lo que decide el municipio */}
+        <PotYaLoDijo />
 
         <section aria-labelledby="como-leerlo" className="mx-auto mt-12 w-full max-w-[1200px] px-6 md:px-10">
           <div className="rounded-2xl border border-line bg-surface p-8">

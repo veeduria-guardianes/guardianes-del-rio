@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Ruler, Trees, TriangleAlert, User, Waves } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, Info, MapPin, Ruler, Trees, TriangleAlert, User, Waves } from 'lucide-react'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
@@ -10,6 +10,7 @@ import { superposicionDe } from '@/lib/sobre-que-esta'
 import { MapaFichaCliente } from '@/components/concesiones/mapa-ficha-cliente'
 import { SinPoligonoParaEvaluar, SobreQueEsta } from '@/components/concesiones/sobre-que-esta'
 import { territorioDe } from '@/lib/territorio-fichas'
+import { LoQueDicenLosCruces } from '@/components/concesiones/cruces'
 
 type Params = { codigo: string }
 
@@ -69,6 +70,14 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
               {c.tipoPersona === 'natural' ? 'Persona natural' : 'Persona jurídica'} ·{' '}
               {c.municipio}, Cauca
             </p>
+            {/* la ANM trae dos registros distintos para este titular: se muestra el del shapefile
+                vigente y se dice, sin escándalo, que la diferencia está en verificación */}
+            {c.notaTitular && (
+              <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-ink-soft">
+                <Info className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span>{c.notaTitular}</span>
+              </p>
+            )}
 
             {c.traslapePct && (
               <p className="mt-6 flex items-start gap-3 rounded-xl bg-peach/40 px-4 py-3 font-medium text-forest">
@@ -160,6 +169,8 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
             ) : (
               <SinPoligonoParaEvaluar />
             )}
+
+            {analisis && <LoQueDicenLosCruces codigo={c.id} />}
 
             <div className="mt-8 rounded-xl bg-paper p-5">
               <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft">

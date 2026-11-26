@@ -22,7 +22,7 @@ export function WhatsAppButton() {
       {...(externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       aria-label={etiqueta}
       title={etiqueta}
-      className="group fixed bottom-6 right-6 z-50 flex items-center gap-0 rounded-full bg-[#25D366] text-white shadow-lg transition-all hover:gap-2 hover:pr-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+      className="group fixed bottom-6 right-6 z-50 flex items-center print:hidden gap-0 rounded-full bg-[#25D366] text-white shadow-lg transition-all hover:gap-2 hover:pr-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
     >
       <span className="grid size-14 place-items-center">
         <svg viewBox="0 0 24 24" className="size-7" fill="currentColor" aria-hidden="true">

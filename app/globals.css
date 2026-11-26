@@ -279,3 +279,322 @@
   box-shadow: 0 2px 8px rgba(31, 58, 42, 0.35);
   cursor: default;
 }
+
+/* ── El agua en cifras (/datos) ── */
+
+/* Línea de tiempo de la participación: vertical en celular, horizontal en
+   pantallas anchas. */
+.datos-linea::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--color-line);
+}
+@media (min-width: 768px) {
+  .datos-linea::before {
+    left: 0;
+    right: 0;
+    top: 7px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+}
+
+/* Tabla de indicadores: en celular cada fila se apila y cada celda dice qué es */
+@media (max-width: 639px) {
+  .tabla-indicadores thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tabla-indicadores tbody {
+    display: block;
+  }
+  .tabla-indicadores tr {
+    display: block;
+    padding: 12px 0;
+  }
+  .tabla-indicadores td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+    text-align: right;
+  }
+  .tabla-indicadores td::before {
+    content: attr(data-etiqueta);
+    flex-shrink: 0;
+    padding-top: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    text-align: left;
+  }
+  .tabla-indicadores td:first-child {
+    display: block;
+    text-align: left;
+  }
+  .tabla-indicadores td:first-child::before {
+    display: none;
+  }
+}
+
+/* Modo impresión de /datos: UNA hoja A4 apaisada con todo, sin menús ni
+   botones. Reparto: cifras · salto y miradas · concentración · participación
+   junto a la tabla (la tabla va a todo el ancho para no doblar renglones).
+   Tamaños de documento: cuerpo de 6,5 pt. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 7mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .datos-print {
+    padding-bottom: 0 !important;
+    zoom: 0.91;
+  }
+  .datos-print > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: 5pt;
+    row-gap: 4pt;
+    max-width: none;
+    padding: 0 !important;
+  }
+  .datos-print header,
+  .datos-print [data-seccion='cifras'],
+  .datos-print [data-seccion='indicadores'] {
+    grid-column: 1 / -1;
+  }
+  /* filas fijas: 1 cabecera y cifras · 2 salto y miradas · 3 participación y
+     concentración · 4 tabla */
+  .datos-print header {
+    grid-row: 1;
+  }
+  .datos-print [data-seccion='cifras'] {
+    grid-row: 2;
+  }
+  .datos-print [data-seccion='salto'] {
+    grid-row: 3;
+    grid-column: 1;
+  }
+  .datos-print [data-seccion='debajo'] {
+    grid-row: 3;
+    grid-column: 2 / -1;
+  }
+  .datos-print [data-seccion='participacion'] {
+    grid-row: 4;
+    grid-column: 1;
+  }
+  .datos-print [data-seccion='concentracion'] {
+    grid-row: 4;
+    grid-column: 2 / -1;
+  }
+  .datos-print [data-seccion='indicadores'] {
+    grid-row: 5;
+  }
+  .datos-print [data-seccion='debajo'] {
+    grid-column: 2 / -1;
+  }
+  .datos-print header {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .datos-print section {
+    margin: 0 !important;
+    padding: 3.5pt 6pt !important;
+    border: 0.5pt solid #cfc8ba;
+    break-inside: avoid;
+  }
+  .datos-cierre,
+  .datos-print .datos-intro {
+    display: none !important;
+  }
+  .datos-print h1 {
+    font-size: 13.5pt;
+    margin-top: 0 !important;
+    margin-bottom: 1pt !important;
+  }
+  .datos-print h2 {
+    font-size: 9.5pt;
+    margin-top: 0 !important;
+    margin-bottom: 1pt !important;
+  }
+  .datos-print h3 {
+    font-size: 7.6pt;
+  }
+  .datos-print p {
+    font-size: 6.5pt;
+    line-height: 1.26;
+    margin-top: 1.5pt !important;
+    margin-bottom: 1.5pt !important;
+  }
+  .datos-print header > p {
+    font-size: 7.6pt !important;
+  }
+  .datos-print [data-seccion='cifras'] {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4pt;
+    margin-top: 4pt !important;
+  }
+  .datos-print [data-seccion='cifras'] > div {
+    padding: 3pt 6pt !important;
+  }
+  .datos-print [data-seccion='cifras'] dd {
+    font-size: 12pt !important;
+  }
+  .datos-print [data-seccion='cifras'] dd span.font-display {
+    font-size: 8pt !important;
+  }
+  .datos-print [data-seccion='cifras'] dt {
+    font-size: 6.2pt !important;
+    margin-top: 1pt !important;
+    margin-bottom: 1pt !important;
+  }
+  .datos-print [data-seccion='cifras'] p {
+    font-size: 5.7pt !important;
+    margin-top: 1pt !important;
+    margin-bottom: 1pt !important;
+  }
+  .datos-print [data-seccion='cifras'] p span[data-estado],
+  .datos-print [data-seccion='cifras'] p > span {
+    font-size: 6pt !important;
+  }
+  .datos-print svg[role='img'] {
+    width: 48px;
+    height: 48px;
+  }
+  /* cada mirada: la dona a la izquierda y su texto al lado, para gastar poco alto */
+  .datos-print [data-seccion='debajo'] .datos-caja {
+    display: grid !important;
+    grid-template-columns: 54px 1fr;
+    grid-template-rows: auto auto auto auto;
+    column-gap: 8pt;
+    align-items: center !important;
+    text-align: left !important;
+  }
+  .datos-print [data-seccion='debajo'] .datos-caja > h3 {
+    grid-column: 1 / -1;
+  }
+  .datos-print [data-seccion='debajo'] .datos-caja > .relative {
+    grid-area: 2 / 1 / 5 / 2;
+    margin: 0 !important;
+  }
+  .datos-print [data-seccion='debajo'] .relative > span[aria-hidden] {
+    font-size: 9pt !important;
+  }
+  .datos-print [data-seccion='debajo'] .relative {
+    margin-top: 1pt !important;
+  }
+  .datos-print [data-seccion='debajo'] > div > div {
+    gap: 6pt !important;
+    margin-top: 3pt !important;
+  }
+  .datos-print [data-seccion='debajo'] > p.border-t {
+    padding-top: 3pt !important;
+  }
+  .datos-print [data-seccion='concentracion'] p,
+  .datos-print [data-seccion='participacion'] p {
+    font-size: 5.8pt !important;
+  }
+  .datos-print [data-seccion='concentracion'] li p.font-display {
+    font-size: 10pt !important;
+  }
+  .datos-print .font-display.text-2xl,
+  .datos-print .font-display.text-3xl,
+  .datos-print .font-display.text-4xl {
+    font-size: 9.5pt !important;
+  }
+  .datos-print [data-seccion='salto'] > div {
+    margin-top: 3pt !important;
+    gap: 5pt !important;
+  }
+  .datos-print [data-seccion='salto'] [role='img'] {
+    height: 8px !important;
+    margin-top: 1pt !important;
+  }
+  .datos-print [data-seccion='concentracion'] ul {
+    margin-top: 2pt !important;
+    gap: 4pt !important;
+  }
+  .datos-print [data-seccion='concentracion'] li {
+    padding: 3pt 6pt !important;
+  }
+  .datos-print [data-seccion='concentracion'] .font-display {
+    font-size: 10.5pt !important;
+  }
+  /* la línea de tiempo, en vertical (como en celular) */
+  .datos-print .datos-linea {
+    margin-top: 4pt !important;
+    gap: 3pt !important;
+    grid-template-columns: 1fr !important;
+  }
+  .datos-print .datos-linea::before {
+    left: 3px !important;
+    right: auto !important;
+    top: 8px !important;
+    bottom: 8px !important;
+    width: 2px !important;
+    height: auto !important;
+  }
+  .datos-print .datos-hito {
+    padding-top: 0 !important;
+    padding-left: 15px !important;
+  }
+  .datos-print .datos-hito p.font-display {
+    font-size: 10.5pt !important;
+  }
+  .datos-print .datos-punto {
+    left: 0 !important;
+    top: 3px !important;
+    width: 5px !important;
+    height: 5px !important;
+    transform: none !important;
+  }
+  .datos-print .tabla-indicadores {
+    font-size: 6pt;
+    margin-top: 2pt !important;
+  }
+  .datos-print .tabla-indicadores th,
+  .datos-print .tabla-indicadores td {
+    padding: 0.7pt 4pt 0.7pt 0 !important;
+    line-height: 1.15 !important;
+  }
+  .datos-print .tabla-indicadores th {
+    font-size: 5.6pt !important;
+    padding-bottom: 0.4pt !important;
+  }
+  /* columnas: el indicador se estira, la cifra y el estado no */
+  .datos-print .tabla-indicadores th:nth-child(2),
+  .datos-print .tabla-indicadores td:nth-child(2) {
+    width: 15%;
+  }
+  .datos-print .tabla-indicadores th:nth-child(3),
+  .datos-print .tabla-indicadores td:nth-child(3) {
+    width: 27%;
+  }
+  .datos-print .tabla-indicadores th:nth-child(4),
+  .datos-print .tabla-indicadores td:nth-child(4) {
+    width: 12%;
+  }
+  .datos-print .tabla-indicadores td.font-display {
+    font-size: 6.6pt;
+  }
+  .datos-print .tabla-indicadores td:last-child span {
+    font-size: 5.2pt !important;
+    padding: 0 3pt !important;
+  }
+}

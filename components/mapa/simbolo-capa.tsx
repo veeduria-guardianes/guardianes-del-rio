@@ -42,6 +42,18 @@ function definiciones(capa: Capa) {
           <path d="M0 1 H10" stroke={o} strokeWidth="1.4" opacity="0.45" />
         </pattern>
       )
+    case 'cruces':
+      return (
+        <pattern id={id} width="11" height="11" patternUnits="userSpaceOnUse">
+          <path d="M0 11 L11 0 M0 0 L11 11" stroke={o} strokeWidth="1.3" opacity="0.4" />
+        </pattern>
+      )
+    case 'puntos':
+      return (
+        <pattern id={id} width="8" height="8" patternUnits="userSpaceOnUse">
+          <path d="M2.4 4 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0" fill={o} opacity="0.5" />
+        </pattern>
+      )
     default:
       return (
         <pattern id={id} width={capa.id === 'area-interes' ? 10 : 12} height={capa.id === 'area-interes' ? 10 : 12} patternUnits="userSpaceOnUse">

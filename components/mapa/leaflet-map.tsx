@@ -22,6 +22,8 @@ import { CAPA_DE, tieneTrama, trazoDe } from '@/lib/capas'
 import { Tramas, idTrama } from '@/components/mapa/tramas'
 import '@/components/mapa/clases-de-capa'
 import { crearPlanos, PlanosEnElMapa, type Planos } from '@/components/mapa/planos-de-capas'
+import { CapasPot, SitiosMinerosPot } from '@/components/mapa/capas-pot'
+import { cargarPot, cargarSitiosMinerosPot, type PotGeoJSON, type SitiosMinerosPot as SitiosMinerosPotDatos } from '@/lib/pot-data'
 import {
   cargarZonificacion,
   cargarZonificacionPopayan,
@@ -133,6 +135,8 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
   const [riosOsm, setRiosOsm] = useState<TramoAguaProps[] | null>(null)
   const [zonificacion, setZonificacion] = useState<ZonificacionGeoJSON | null>(null)
   const [zonificacionPty, setZonificacionPty] = useState<ZonificacionGeoJSON | null>(null)
+  const [pot, setPot] = useState<PotGeoJSON | null>(null)
+  const [sitiosPot, setSitiosPot] = useState<SitiosMinerosPotDatos | null>(null)
   const [zoomActual, setZoomActual] = useState(MAP_ZOOM)
 
   // Carga diferida: el GeoJSON de 2,7 MB solo se descarga al activar la capa
@@ -141,6 +145,15 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
       cargarZonificacion().then(setZonificacion)
     }
   }, [activeLayers.zonificacion, zonificacion])
+
+  // Igual de diferidas: las capas del POT (Acuerdo 006 de 2002) solo se descargan al encenderse
+  useEffect(() => {
+    if (activeLayers.pot && !pot) cargarPot().then((d) => d && setPot(d))
+  }, [activeLayers.pot, pot])
+
+  useEffect(() => {
+    if (activeLayers.potMinas && !sitiosPot) cargarSitiosMinerosPot().then((d) => d && setSitiosPot(d))
+  }, [activeLayers.potMinas, sitiosPot])
 
   useEffect(() => {
     cargarPoligonos().then(setDatosReales)
@@ -410,6 +423,12 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             )
           })
         })}
+
+      {/* POT DE POPAYÁN (Acuerdo 006 de 2002): la clasificación normativa del
+          suelo. Va en el plano «suelo», debajo de los ríos y de los expedientes. */}
+      {pot && activeLayers.pot && <CapasPot prefijo={prefijo} planos={planos} datos={pot} />}
+      {sitiosPot && activeLayers.potMinas && <SitiosMinerosPot prefijo={prefijo} planos={planos} datos={sitiosPot} />}
+
       {/* RESERVAS FORESTALES LEY 2ª (IGAC): UNA masa verde continua —
           136 fragmentos disueltos en 3 por tipo de zonificación (A/B/Previa
           Decisión), sin costuras internas. Resolución 1922 de 2013. */}

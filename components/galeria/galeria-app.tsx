@@ -1,5 +1,6 @@
 'use client'
 
+import { SITIO_DOMINIO } from '@/lib/sitio'
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -108,13 +109,13 @@ export function GaleriaApp() {
             <div className="flex flex-wrap items-center gap-6">
               <Image
                 src="/galeria/qr-sticker.png"
-                alt="Código QR que lleva a guardianesdelrio.org"
+                alt={`Código QR que lleva a ${SITIO_DOMINIO}`}
                 width={120}
                 height={120}
                 className="rounded-lg border border-line"
               />
               <div className="text-sm">
-                <p className="font-semibold text-forest">URL: guardianesdelrio.org?ref=sticker</p>
+                <p className="font-semibold text-forest">URL: {SITIO_DOMINIO}?ref=sticker</p>
                 <p className="mt-1 text-ink-soft">Estable: las impresiones viejas nunca se rompen.</p>
                 <p className="mt-1 text-ink-soft">Zona de silencio garantizada · mínimo 2×2 cm.</p>
                 <a

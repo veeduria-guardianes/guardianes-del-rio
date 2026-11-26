@@ -6,6 +6,7 @@ import {
   Droplets,
   FileCheck2,
   FileClock,
+  LandPlot,
   MapPin,
   Pickaxe,
   Search,
@@ -94,6 +95,20 @@ const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[]
     porQue:
       'La vocación del suelo de Popayán ya se ve pintada siempre (tonos suaves). Este interruptor añade TODO el departamento: el 61% del Cauca tiene vocación de protección; 0 hectáreas de vocación minera. Escala departamental, no sustituye el POT.',
   },
+  {
+    id: 'pot',
+    label: 'POT — Interés ambiental (Acuerdo 006 de 2002)',
+    icon: LandPlot,
+    porQue:
+      'La clasificación normativa del suelo de Popayán. La vocación del IGAC orienta; el POT decide. 11 de las 17 solicitudes mineras tienen la mitad o más de su área sobre la protección del POT. Solo se descarga al encenderlo (1,6 MB).',
+  },
+  {
+    id: 'potMinas',
+    label: 'POT — Sitios mineros ya declarados',
+    icon: Pickaxe,
+    porQue:
+      'Los 20 sitios de extracción que el Plan de Ordenamiento ya declara (Acuerdo 006 de 2002): donde el municipio reconoció la minería como uso del suelo.',
+  },
 ]
 
 type ItemDeLeyenda = { label: string; capa?: IdCapa; banderin?: FormaBanderin }
@@ -140,6 +155,17 @@ const LEYENDA: { tema: TemaCapa | 'solicitud'; titulo: string; items: ItemDeLeye
     items: [
       { label: 'Casco urbano de Popayán', capa: 'ciudad' },
       { label: 'Límite municipal de Popayán', capa: 'limite' },
+    ],
+  },
+  {
+    tema: 'territorio',
+    titulo: 'POT de Popayán (Acuerdo 006 de 2002)',
+    items: [
+      { label: 'Protección — conservación activa, recuperación, páramo, ríos y cuenca de Las Piedras', capa: 'pot-proteccion' },
+      { label: 'Suelo productivo — pecuario, agrícola y sin uso', capa: 'pot-productivo' },
+      { label: 'Áreas mineras', capa: 'pot-mineros' },
+      { label: 'Zona urbana y poblados', capa: 'pot-urbano' },
+      { label: 'Sitios de extracción ya declarados', capa: 'pot-sitios' },
     ],
   },
 ]
@@ -237,7 +263,8 @@ export function ControlPanel({ activeLayers, onToggle, onGoTo }: ControlPanelPro
           catastro publique sus polígonos. Las reservas forestales, el
           límite municipal y la zonificación son capas oficiales del IGAC.
           La zonificación de tierras es un estudio de vocación a escala
-          departamental (2009): no sustituye el POT.
+          departamental (2009): no sustituye el POT. Las capas del POT
+          (Acuerdo 006 de 2002) salen del SIG municipal.
         </p>
       </fieldset>
 

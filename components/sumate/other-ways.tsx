@@ -1,3 +1,4 @@
+import { SITIO_URL } from '@/lib/sitio'
 import { ArrowUpRight, Megaphone, MessageCircle, Search } from 'lucide-react'
 import { enlaceWhatsApp } from '@/lib/contacto'
 
@@ -8,7 +9,7 @@ const ways = [
     text: 'Envía el mapa del agua a tu familia y a los grupos de tu vereda.',
     cta: 'Compartir',
     href: `https://wa.me/?text=${encodeURIComponent(
-      'Mira qué títulos mineros hay cerca de nuestros ríos: https://guardianesdelrio.org/mapa',
+      `Mira qué títulos mineros hay cerca de nuestros ríos: ${SITIO_URL}/mapa`,
     )}`,
   },
   {

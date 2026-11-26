@@ -10,6 +10,7 @@ import {
   Scale,
   ScrollText,
   ShieldAlert,
+  type LucideIcon,
 } from 'lucide-react'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
@@ -65,13 +66,65 @@ const sentencias = [
   'T-038 de 2019 · Río Cauca, protección reforzada',
 ]
 
-const descargables = [
+/** Cada documento con su tamaño real en disco, para que nadie descargue a ciegas. */
+type Descargable = {
+  icon: LucideIcon
+  titulo: string
+  texto: string
+  href: string
+  cta: string
+  tamano?: string
+}
+
+const descargables: Descargable[] = [
   {
     icon: FileText,
     titulo: 'Concepto jurídico de la veeduría',
     texto: 'Los tres ejes completos en un PDF para citar, imprimir o anexar a un derecho de petición.',
     href: '/documentos/concepto-juridico.pdf',
     cta: 'Descargar PDF',
+    tamano: '117 KB',
+  },
+  // ── documentos oficiales verificados ──
+  {
+    icon: Gavel,
+    titulo: 'Resolución ANM 1242 de 2026',
+    texto: 'Lo acordado obliga al contrato: la audiencia pública minera queda elevada a la forma en que la ANM decide.',
+    href: '/documentos/Resolucion-ANM-1242-2026-Audiencia-Publica-Minera.pdf',
+    cta: 'Descargar PDF',
+    tamano: '261 KB',
+  },
+  {
+    icon: Gavel,
+    titulo: 'Sentencia T-038 de 2019 · el río Cauca, sujeto de derechos',
+    texto: 'El tribunal habló: el Tribunal Superior de Medellín declaró al río Cauca sujeto de derechos (caso Hidroituango).',
+    href: '/documentos/sentencia-T038-2019-rio-cauca-sujeto-de-derechos.pdf',
+    cta: 'Descargar PDF',
+    tamano: '2,3 MB',
+  },
+  {
+    icon: Gavel,
+    titulo: 'Sentencia SU-095 de 2018',
+    texto: 'La llave del POT: los municipios pueden restringir la minería desde su Plan de Ordenamiento Territorial.',
+    href: '/documentos/sentencia-SU095-2018-consulta-previa.pdf',
+    cta: 'Descargar PDF',
+    tamano: '781 KB',
+  },
+  {
+    icon: Gavel,
+    titulo: 'Resolución 1922 de 2013',
+    texto: 'La determinante ambiental: zonifica la Reserva Forestal Central, donde la minería está restringida.',
+    href: '/documentos/resolucion-1922-de-2013-reserva-central.pdf',
+    cta: 'Descargar PDF',
+    tamano: '692 KB',
+  },
+  {
+    icon: Scale,
+    titulo: 'Código de Minas · Ley 685 de 2001',
+    texto: 'La ley ya lo dice: sus artículos 34 y 35 definen las zonas excluibles de la minería.',
+    href: '/documentos/ley-685-2001-codigo-de-minas.pdf',
+    cta: 'Descargar PDF',
+    tamano: '4,5 MB',
   },
   {
     icon: ScrollText,
@@ -184,7 +237,7 @@ export default function EvidenciaPage() {
               sitio. Úsalas en tus grupos de WhatsApp, asambleas y clases.
             </p>
             <ul className="mt-8 grid gap-6 md:grid-cols-2">
-              {descargables.map(({ icon: Icon, titulo, texto, href, cta }) => (
+              {descargables.map(({ icon: Icon, titulo, texto, href, cta, tamano }) => (
                 <li key={titulo}>
                   <a
                     href={href}
@@ -198,6 +251,7 @@ export default function EvidenciaPage() {
                       <span className="mt-auto inline-flex items-center gap-1.5 pt-2 font-semibold text-teal">
                         <Download className="size-4" aria-hidden="true" />
                         {cta}
+                        {tamano && <span className="font-normal text-ink-soft">· {tamano}</span>}
                       </span>
                     </span>
                   </a>
