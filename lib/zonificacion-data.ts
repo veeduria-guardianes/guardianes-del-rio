@@ -1,55 +1,58 @@
 /**
  * Zonificación de Tierras del Cauca (IGAC, 2009) — vocación oficial del suelo.
  * Carga diferida: el GeoJSON (2,7 MB) solo se descarga al activar la capa.
+ *
+ * Las familias y sus colores son las del registro único de capas (lib/capas.ts).
  */
+
+import { CAPA_DE, CAPA_DE_FAMILIA, type IdCapa } from './capas'
+import { FAMILIAS_VOCACION, type FamiliaVocacion } from './sobre-que-esta'
 
 export type FamiliaZonificacion = {
   id: string
   titulo: string
   descripcion: string
+  /** Tono pleno; el relleno claro y el borde oscuro están en la capa del registro. */
   color: string
-  fillOpacity: number
   clases: string[]
+  familia: FamiliaVocacion
+  capa: IdCapa
 }
 
-/** 4 familias ciudadanas que agrupan las 13 clases del IGAC. */
-export const FAMILIAS: FamiliaZonificacion[] = [
-  {
-    id: 'agua',
-    titulo: 'Agua y ecosistemas',
-    descripcion: 'Páramos, subpáramos y humedales',
-    color: '#366f77',
-    fillOpacity: 0.45,
-    clases: ['CRH'],
-  },
-  {
-    id: 'proteccion',
-    titulo: 'Protección',
-    descripcion: 'Bosques, parques y áreas en recuperación',
-    color: '#225130',
-    fillOpacity: 0.35,
-    clases: ['FPR', 'FPP', 'PNN', 'CRE'],
-  },
-  {
-    id: 'colectivos',
-    titulo: 'Territorios colectivos',
-    descripcion: 'Resguardos indígenas',
-    color: '#df5e1d',
-    fillOpacity: 0.25,
-    clases: ['RI'],
-  },
-  {
-    id: 'agropecuaria',
-    titulo: 'Agropecuaria',
-    descripcion: 'Cultivos, ganadería y sistemas agroforestales',
-    color: '#9dc044',
-    fillOpacity: 0.25,
-    clases: ['SPA', 'ASP', 'AGS', 'CTI', 'CTS', 'CPS', 'PEX'],
-  },
-]
+const DESCRIPCION: Record<FamiliaVocacion, string> = {
+  agua: 'Páramos, subpáramos y humedales',
+  proteccion: 'Bosques, parques y áreas protegidas',
+  recuperacion: 'Suelos degradados que el IGAC manda a recuperar',
+  colectivos: 'Resguardos indígenas',
+  agropecuaria: 'Cultivos, ganadería y sistemas agroforestales',
+}
+
+/** Las MISMAS 5 familias ciudadanas de /vocacion y de las fichas (antes aquí
+ *  eran 4: la recuperación iba con la protección y llevaba otro color). Los
+ *  colores salen del registro único de capas: una vocación, un color en toda
+ *  la web. */
+const CLASES: Record<FamiliaVocacion, string[]> = {
+  agua: ['CRH'],
+  proteccion: ['FPR', 'FPP', 'PNN'],
+  recuperacion: ['CRE'],
+  colectivos: ['RI'],
+  agropecuaria: ['SPA', 'ASP', 'AGS', 'CTI', 'CTS', 'CPS', 'PEX'],
+}
+
+export const FAMILIAS: FamiliaZonificacion[] = (['agua', 'proteccion', 'recuperacion', 'colectivos', 'agropecuaria'] as const).map(
+  (familia) => ({
+    id: familia,
+    titulo: FAMILIAS_VOCACION[familia].nombre,
+    descripcion: DESCRIPCION[familia],
+    color: CAPA_DE[CAPA_DE_FAMILIA[familia]].color,
+    clases: CLASES[familia],
+    familia,
+    capa: CAPA_DE_FAMILIA[familia],
+  }),
+)
 
 export function familiaPorClase(clase: string): FamiliaZonificacion {
-  return FAMILIAS.find((f) => f.clases.includes(clase)) ?? FAMILIAS[3]
+  return FAMILIAS.find((f) => f.clases.includes(clase)) ?? FAMILIAS[4]
 }
 
 export type ZonificacionFeature = {

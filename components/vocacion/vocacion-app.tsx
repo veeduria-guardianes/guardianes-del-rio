@@ -6,15 +6,20 @@
  * SIN saturar el mapa del agua (metodología de pequeños múltiples).
  * El dato insignia es fijo: 0 hectáreas de vocación minera en el Cauca.
  */
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useId, useMemo, useState } from 'react'
 import L from 'leaflet'
 import { Polygon, Tooltip } from 'react-leaflet'
 import { MapaBase, aLL } from '@/components/mapa/mapa-base'
+import { SimboloCapa } from '@/components/mapa/simbolo-capa'
+import { Tramas, idTrama } from '@/components/mapa/tramas'
+import { crearPlanos, type Planos } from '@/components/mapa/planos-de-capas'
+import { CAPA_DE, CAPA_DE_FAMILIA, tieneTrama, type Capa } from '@/lib/capas'
+import type { FamiliaVocacion } from '@/lib/sobre-que-esta'
 
 type GrupoVocacion = {
-  id: string
+  /** La familia de vocación: también es el id de su capa en el registro. */
+  id: FamiliaVocacion
   nombre: string
-  color: string
   clases: string[]
   queEs: string
   contexto: string
@@ -25,7 +30,6 @@ const GRUPOS: GrupoVocacion[] = [
   {
     id: 'agua',
     nombre: 'Agua y humedales',
-    color: '#366f77',
     clases: ['CRH'],
     queEs:
       'Zonas de nacimiento y regulación de agua: páramos, subpáramos, humedales y ríos que el IGAC marca con vocación de conservación hídrica.',
@@ -37,7 +41,6 @@ const GRUPOS: GrupoVocacion[] = [
   {
     id: 'proteccion',
     nombre: 'Bosques y parques',
-    color: '#225130',
     clases: ['FPR', 'FPP', 'PNN'],
     queEs:
       'Bosques protectores y productores y áreas de parque: suelos cuya función es sostener el bosque y la vida que depende de él.',
@@ -49,7 +52,6 @@ const GRUPOS: GrupoVocacion[] = [
   {
     id: 'recuperacion',
     nombre: 'Recuperación',
-    color: '#4c8a5c',
     clases: ['CRE'],
     queEs:
       'Suelos ya degradados que el IGAC manda a RECUPERAR: la prioridad legal es devolverles su cobertura y su función ecológica.',
@@ -61,7 +63,6 @@ const GRUPOS: GrupoVocacion[] = [
   {
     id: 'colectivos',
     nombre: 'Resguardos indígenas',
-    color: '#df5e1d',
     clases: ['RI'],
     queEs:
       'Territorios colectivos de comunidades indígenas: la vocación oficial respeta su identidad cultural y su derecho al territorio.',
@@ -73,7 +74,6 @@ const GRUPOS: GrupoVocacion[] = [
   {
     id: 'agropecuaria',
     nombre: 'Cultivos y ganadería',
-    color: '#9dc044',
     clases: ['SPA', 'ASP', 'AGS', 'CTI', 'CTS', 'CPS', 'PEX'],
     queEs:
       'Suelos aptos para la producción del campo: cultivos transitorios y permanentes, sistemas agroforestales, silvopastoriles y parcelas campesinas.',
@@ -83,6 +83,10 @@ const GRUPOS: GrupoVocacion[] = [
       'Agricultura y ganadería con prácticas de conservación: curvas de nivel, coberturas, agroforestería y control de quemas.',
   },
 ]
+
+/** La capa de cada familia en el registro único: su color y su trama son los
+ *  mismos de las fichas de concesión y de /mapa. */
+const capaDe = (g: GrupoVocacion): Capa => CAPA_DE[CAPA_DE_FAMILIA[g.id]]
 
 type ZonFeature = {
   properties: { clase: string; uso_princi: string; recomendac?: string; caracteris?: string }
@@ -103,6 +107,9 @@ function areaHa(rings: number[][][]): number {
 }
 
 export function VocacionApp() {
+  const prefijo = useId().replace(/[^a-zA-Z0-9]/g, '')
+  // un dibujante por plano: la vocación va debajo de los ríos y de Popayán, como en las fichas
+  const planos = useMemo<Planos>(crearPlanos, [])
   const [zon, setZon] = useState<ZonFeature[] | null>(null)
   const [activos, setActivos] = useState<string[]>(GRUPOS.map((g) => g.id))
 
@@ -154,17 +161,15 @@ export function VocacionApp() {
               type="button"
               onClick={() => toggle(g.id)}
               aria-pressed={activo}
-              className={`inline-flex h-11 items-center gap-2 rounded-full border-2 px-4 text-sm font-semibold transition-colors ${
+              data-capa={capaDe(g).id}
+              className={`inline-flex min-h-[46px] items-center gap-2.5 rounded-full border-2 py-1.5 pl-2 pr-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${
                 activo
                   ? 'border-forest bg-forest text-surface'
                   : 'border-line bg-surface text-forest hover:border-teal'
               }`}
             >
-              <span
-                className="size-3.5 rounded-full border border-surface/60"
-                style={{ background: g.color }}
-                aria-hidden="true"
-              />
+              {/* el mismo símbolo que la capa en el mapa: color y trama */}
+              <SimboloCapa capa={capaDe(g)} className={activo ? '' : 'opacity-70'} />
               {g.nombre}
               <span aria-hidden="true">{activo ? ' ✓' : ' +'}</span>
             </button>
@@ -185,25 +190,49 @@ export function VocacionApp() {
           rueda
           className="h-[420px] w-full md:h-[560px]"
         >
-          {GRUPOS.filter((g) => activos.includes(g.id)).flatMap((g) =>
-            (featuresPorGrupo[g.id] ?? []).flatMap((f, fi) =>
-              f.geometry.coordinates.map((parte, pi) => (
-                <Polygon
-                  key={`zon-${g.id}-${fi}-${pi}`}
-                  positions={parte.map((anillo) => aLL(anillo))}
-                  pathOptions={{ color: g.color, weight: 1.5, fillColor: g.color, fillOpacity: 0.3 }}
-                >
-                  <Tooltip sticky>
-                    <b>{f.properties.uso_princi}</b> — {g.nombre}
-                  </Tooltip>
-                </Polygon>
-              )),
-            ),
-          )}
+          <Tramas prefijo={prefijo} plano="suelo" renderer={planos.suelo} />
+          {GRUPOS.filter((g) => activos.includes(g.id)).flatMap((g) => {
+            const capa = capaDe(g)
+            return (featuresPorGrupo[g.id] ?? []).flatMap((f, fi) =>
+              f.geometry.coordinates.map((parte, pi) => {
+                const posiciones = parte.map((anillo) => aLL(anillo))
+                return (
+                  <Fragment key={`zon-${g.id}-${fi}-${pi}`}>
+                    {/* área clara con borde oscuro, y su trama: nunca solo color */}
+                    <Polygon
+                      positions={posiciones}
+                      renderer={planos.suelo}
+                      pathOptions={{
+                        color: capa.oscuro,
+                        weight: 1.3,
+                        opacity: 0.85,
+                        fillColor: capa.relleno ?? capa.color,
+                        fillOpacity: 0.85,
+                        className: `capa capa-${capa.id}`,
+                      }}
+                    >
+                      <Tooltip sticky>
+                        <b>{f.properties.uso_princi}</b> — {g.nombre}
+                      </Tooltip>
+                    </Polygon>
+                    {tieneTrama(capa) && (
+                      <Polygon
+                        positions={posiciones}
+                        renderer={planos.suelo}
+                        interactive={false}
+                        pathOptions={{ stroke: false, fillColor: `url(#${idTrama(capa, prefijo, 'suelo')})`, fillOpacity: 1 }}
+                      />
+                    )}
+                  </Fragment>
+                )
+              }),
+            )
+          })}
         </MapaBase>
         <p className="border-t border-line bg-paper px-4 py-2.5 text-xs text-ink-soft">
           Toca una capa arriba para pintarla o quitarla; pasa el cursor por las zonas para ver su clase.
-          Azul: red hídrica. Fuente: IGAC, Zonificación de Tierras 2009 (recorte municipal).
+          Cada familia de vocación tiene su color y su trama, los mismos de las fichas de cada solicitud.
+          Azul: ríos y quebradas. Fuente: IGAC, Zonificación de Tierras 2009 (recorte municipal).
         </p>
       </div>
       )}
@@ -226,11 +255,7 @@ export function VocacionApp() {
                 className="flex w-full items-center justify-between gap-3 text-left"
               >
                 <span className="flex items-center gap-3">
-                  <span
-                    className="size-5 shrink-0 rounded-sm"
-                    style={{ background: g.color }}
-                    aria-hidden="true"
-                  />
+                  <SimboloCapa capa={capaDe(g)} />
                   <span className="text-lg font-semibold text-forest">{g.nombre}</span>
                 </span>
                 <span className="text-sm font-semibold text-teal">{activo ? 'en el mapa ✓' : 'pintar'}</span>

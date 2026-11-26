@@ -1,9 +1,8 @@
 'use client'
 
 import 'leaflet/dist/leaflet.css'
-import L from 'leaflet'
-import { useEffect, useMemo, useState } from 'react'
-import { MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { Fragment, useEffect, useId, useMemo, useState } from 'react'
+import { Circle, MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import {
   MAP_CENTER,
   MAP_ZOOM,
@@ -11,7 +10,6 @@ import {
   concessions,
   expedientesPorRio,
   ESTADO_COLOR,
-  layerColors,
   protectedZones,
   rivers,
   type EstadoConcesion,
@@ -20,7 +18,10 @@ import {
 } from '@/lib/mapa-data'
 import { aLeaflet, cargarPoligonos, centroidePoligono, type GeoJSONConcesiones } from '@/lib/poligonos-reales'
 import { banderaIcon, formaDeEstado } from '@/lib/bandera'
-import { fichasTerritorio } from '@/lib/territorio-data'
+import { CAPA_DE, tieneTrama, trazoDe } from '@/lib/capas'
+import { Tramas, idTrama } from '@/components/mapa/tramas'
+import '@/components/mapa/clases-de-capa'
+import { crearPlanos, PlanosEnElMapa, type Planos } from '@/components/mapa/planos-de-capas'
 import {
   cargarZonificacion,
   cargarZonificacionPopayan,
@@ -36,13 +37,20 @@ import {
   cargarRiosOsm,
   type SectorUrbano as SectorUrbanoProps,
   type TramoAgua as TramoAguaProps,
-  cargarDrenajesIgac,
   cargarLimiteMunicipal,
   cargarReservasForestales,
   type DrenajeIgac as DrenajeIgacProps,
   type LimiteMunicipal as LimiteMunicipalProps,
   type ReservaForestal as ReservaForestalProps,
 } from '@/lib/capas-igac'
+
+/** Radio (en metros) del círculo con el que se generaliza cada acueducto:
+ *  la ubicación de bocatomas e instalaciones nunca se publica como un punto. */
+const RADIO_ACUEDUCTO_M = 1200
+
+/** El grosor dice la jerarquía del cauce: el Cauca, luego los ríos, las quebradas… */
+const PESO_POR_NIVEL: Record<string, number> = { cauca: 6, rio: 3, quebrada: 1.6, menor: 0.9 }
+const OPACIDAD_POR_NIVEL: Record<string, number> = { cauca: 0.95, rio: 0.85, quebrada: 0.75, menor: 0.5 }
 
 type LeafletMapProps = {
   activeLayers: Record<LayerId, boolean>
@@ -51,42 +59,13 @@ type LeafletMapProps = {
   onSelect: (id: string) => void
 }
 
-function pinIcon(color: string, { selected = false, small = false } = {}) {
-  const size = small ? 16 : selected ? 34 : 26
-  return L.divIcon({
-    className: '',
-    iconSize: [size, size],
-    iconAnchor: [size / 2, size / 2],
-    html: `<span style="display:block;width:${size}px;height:${size}px;border-radius:9999px;background:${color};border:3px solid #fffdf8;box-shadow:0 0 0 ${selected ? 3 : 1}px ${selected ? '#225130' : 'rgba(34,81,48,.35)'},0 2px 6px rgba(31,58,42,.3);transition:all .15s"></span>`,
-  })
-}
-
-/** Etiqueta permanente de un río: nombre + expedientes mineros sobre su cuenca. */
-function rioEtiqueta(nombre: string, expedientes: number) {
-  const ancho = Math.max(nombre.length, 16) * 7.2 + (expedientes ? 52 : 8)
-  return L.divIcon({
-    className: '',
-    iconSize: [ancho, 22],
-    iconAnchor: [ancho / 2, 11],
-    html: `<span class="rio-etiqueta">${nombre}${expedientes ? ` <b>${expedientes}</b> <span aria-hidden="true">⛏</span>` : ''}</span>`,
-  })
-}
-
-/** Punto medio de un cauce para ubicar su etiqueta. */
-function puntoMedio(path: LatLng[]): LatLng {
-  return path[Math.floor(path.length / 2)]
-}
-
-/** Banderita al centroide de cada polígono real: asta verde bosque con
- *  banderín del color del estado de la solicitud. */
+/** Centro aproximado de una figura: para la banderita de la reserva forestal. */
 function centroPoligono(geom: { type: string; coordinates: number[][][] | number[][][][] }): [number, number] {
   const pols = geom.type === 'Polygon' ? [geom.coordinates as number[][][]] : (geom.coordinates as number[][][][])
   let sLat = 0
   let sLon = 0
   let n = 0
-  const mayor = pols.reduce((mejor, pol) =>
-    pol[0].length > mejor[0].length ? pol : mejor,
-  )
+  const mayor = pols.reduce((mejor, pol) => (pol[0].length > mejor[0].length ? pol : mejor))
   for (const [lon, lat] of mayor[0]) {
     sLat += lat
     sLon += lon
@@ -94,7 +73,6 @@ function centroPoligono(geom: { type: string; coordinates: number[][][] | number
   }
   return [sLat / n, sLon / n]
 }
-
 
 /** Reporta el nivel de zoom para la generalización por escala
  *  (metodología cartográfica: más detalle solo al acercarse). */
@@ -144,6 +122,10 @@ function FocusController({ focus }: { focus: LeafletMapProps['focus'] }) {
 }
 
 export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }: LeafletMapProps) {
+  const prefijo = useId().replace(/[^a-zA-Z0-9]/g, '')
+  // un dibujante por plano: es lo que fija el orden de pintado (los polígonos de
+  // los expedientes, siempre encima de las capas que se enciendan o lleguen después)
+  const planos = useMemo<Planos>(crearPlanos, [])
   const [datosReales, setDatosReales] = useState<GeoJSONConcesiones | null>(null)
   const [limiteMunicipal, setLimiteMunicipal] = useState<LimiteMunicipalProps | null>(null)
   const [reservasForestales, setReservasForestales] = useState<ReservaForestalProps[] | null>(null)
@@ -168,20 +150,6 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
     cargarRiosOsm().then(setRiosOsm)
     cargarZonificacionPopayan().then(setZonificacionPty)
   }, [])
-
-  const icons = useMemo(
-    () => ({
-      otorgado: pinIcon(layerColors.otorgados),
-      otorgadoSel: pinIcon(layerColors.otorgados, { selected: true }),
-      viabilizada: pinIcon(layerColors.viabilizadas),
-      viabilizadaSel: pinIcon(layerColors.viabilizadas, { selected: true }),
-      tramite: pinIcon(layerColors.tramite),
-      tramiteSel: pinIcon(layerColors.tramite, { selected: true }),
-      agua: pinIcon(layerColors.acueductos, { small: true }),
-      protegida: pinIcon(layerColors.protegidas, { small: true }),
-    }),
-    [],
-  )
 
   function layerOf(status: string): LayerId {
     if (status === 'En espera') return 'tramite'
@@ -208,6 +176,9 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
       <ResizeWatcher />
       <FocusController focus={focus} />
       <EscalaActual onZoom={setZoomActual} />
+      <PlanosEnElMapa />
+      <Tramas prefijo={prefijo} plano="suelo" renderer={planos.suelo} />
+      <Tramas prefijo={prefijo} plano="territorio" renderer={planos.territorio} />
 
       {/* CAPAS OFICIALES IGAC: casco urbano + límite municipal.
           Fuentes: mapas.igac.gov.co (servicios ArcGIS REST). La capa IGAC de
@@ -228,12 +199,14 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             <Polygon
               key={`igac-casco-${i}-${j}`}
               positions={pol.map((anillo) => aLeafletIgac(anillo))}
+              renderer={planos.territorio}
               pathOptions={{
-                color: '#366f77',
-                weight: 3.5,
-                fillColor: '#366f77',
-                fillOpacity: 0.11,
+                color: CAPA_DE.ciudad.oscuro,
+                weight: 1.8,
+                fillColor: CAPA_DE.ciudad.relleno,
+                fillOpacity: 0.6,
               }}
+              className="capa-ciudad"
             >
               <Tooltip sticky>
                 <b>Casco urbano de Popayán</b>
@@ -254,15 +227,12 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
         <Polygon
           key="igac-limite"
           positions={aLeafletIgac(limiteMunicipal.geometry.coordinates[0])}
-          pathOptions={{
-            color: '#225130',
-            weight: 3,
-            dashArray: '10 6',
-            fill: false,
-          }}
+          renderer={planos.territorio}
+          pathOptions={{ ...trazoDe(CAPA_DE.limite), color: CAPA_DE.limite.color, fill: false }}
+          className="capa-limite"
         >
           <Tooltip sticky>
-            <b>Limite municipal de {limiteMunicipal.properties.nombre}</b>
+            <b>Límite municipal de {limiteMunicipal.properties.nombre}</b>
             <br />
             POT {limiteMunicipal.properties.pot_aprobacion} · vigencia{' '}
             {limiteMunicipal.properties.pot_vigencia}
@@ -283,14 +253,12 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
         riosOsm.flatMap((d, i) => {
           const ficha = fichaRioPorNombre(d.properties.nombre)
           const nivel = d.properties.nivel ?? 'quebrada'
-          const estilo =
-            nivel === 'cauca'
-              ? { color: '#2f7fb8', weight: 6, opacity: 0.95 }
-              : nivel === 'rio'
-                ? { color: '#4f9fd4', weight: 3, opacity: 0.85 }
-                : nivel === 'quebrada'
-                  ? { color: '#6ab3e0', weight: 1.6, opacity: 0.75 }
-                  : { color: '#8cc3e8', weight: 0.9, opacity: 0.5 }
+          // un solo azul para toda la red hídrica: la jerarquía la dice el grosor
+          const estilo = {
+            color: CAPA_DE.rios.color,
+            weight: PESO_POR_NIVEL[nivel] ?? 1.6,
+            opacity: OPACIDAD_POR_NIVEL[nivel] ?? 0.75,
+          }
           // generalización por escala: quebradas desde z13, menores desde z14
           const visible =
             nivel === 'cauca' ||
@@ -303,7 +271,8 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             <Polyline
               key={`osm-agua-${i}`}
               positions={posiciones}
-              pathOptions={estilo}
+              renderer={planos.agua}
+              pathOptions={{ ...estilo, className: 'capa-rios' }}
               eventHandlers={
                 ficha
                   ? { click: () => { window.location.href = `/territorio/${ficha}` } }
@@ -329,6 +298,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
               <Polyline
                 key={`osm-agua-casing-${i}`}
                 positions={posiciones}
+                renderer={planos.agua}
                 pathOptions={{ color: '#fffdf8', weight: 9, opacity: 0.75 }}
                 interactive={false}
               />,
@@ -347,28 +317,44 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
         zonificacionPty.features.flatMap((f, i) => {
           const p = f.properties
           const fam = familiaPorClase(p.clase)
-          return f.geometry.coordinates.map((parte, j) => (
-            <Polygon
-              key={`zonp-${i}-${j}`}
-              positions={parte.map((r) => aLeafletZonificacion(simplificarAnillo(r, 120)))}
-              pathOptions={{
-                color: fam.color,
-                weight: 1,
-                fillColor: fam.color,
-                fillOpacity: 0.11,
-              }}
-            >
-              <Tooltip sticky>
-                <b>{p.uso_princi}</b>
-                <br />
-                <span style={{ fontSize: '0.85em', color: '#366f77' }}>{fam.titulo}</span>
-                <br />
-                <span style={{ fontSize: '0.8em' }}>
-                  Vocación según IGAC, Zonificación 2009 · activa «Cauca completo» para el departamento
-                </span>
-              </Tooltip>
-            </Polygon>
-          ))
+          const capa = CAPA_DE[fam.capa]
+          return f.geometry.coordinates.map((parte, j) => {
+            const posiciones = parte.map((r) => aLeafletZonificacion(simplificarAnillo(r, 120)))
+            return (
+              <Fragment key={`zonp-${i}-${j}`}>
+                <Polygon
+                  positions={posiciones}
+                  renderer={planos.suelo}
+                  pathOptions={{
+                    color: capa.oscuro,
+                    weight: 0.8,
+                    opacity: 0.6,
+                    fillColor: capa.relleno,
+                    fillOpacity: 0.45,
+                    className: `capa-${capa.id}`,
+                  }}
+                >
+                  <Tooltip sticky>
+                    <b>{p.uso_princi}</b>
+                    <br />
+                    <span style={{ fontSize: '0.85em', color: capa.oscuro }}>{fam.titulo}</span>
+                    <br />
+                    <span style={{ fontSize: '0.8em' }}>
+                      Vocación según IGAC, Zonificación 2009 · activa «Cauca completo» para el departamento
+                    </span>
+                  </Tooltip>
+                </Polygon>
+                {tieneTrama(capa) && (
+                  <Polygon
+                    positions={posiciones}
+                    renderer={planos.suelo}
+                    interactive={false}
+                    pathOptions={{ stroke: false, fillColor: `url(#${idTrama(capa, prefijo, 'suelo')})`, fillOpacity: 0.35 }}
+                  />
+                )}
+              </Fragment>
+            )
+          })
         })}
 
       {/* ZONIFICACIÓN DE TIERRAS (IGAC 2009): vocación oficial del suelo.
@@ -381,77 +367,119 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           const fam = familiaPorClase(p.clase)
           // MultiPolygon: cada clase tiene varios parches; cada parte es
           // [anillo exterior, huecos…]. Leaflet acepta varios anillos por polígono.
-          return f.geometry.coordinates.map((parte, j) => (
-            <Polygon
-              key={`zon-${i}-${j}`}
-              positions={parte.map((r) => aLeafletZonificacion(simplificarAnillo(r, 160)))}
-              pathOptions={{
-                color: fam.color,
-                weight: 1.5,
-                fillColor: fam.color,
-                fillOpacity: fam.fillOpacity,
-              }}
-            >
-              <Tooltip sticky>
-                <b>{p.uso_princi}</b>
-                <br />
-                <span style={{ fontSize: '0.85em', color: '#366f77' }}>{fam.titulo}</span>
-                <br />
-                <span style={{ fontSize: '0.85em' }}>
-                  «{p.recomendac?.slice(0, 140) || p.caracteris?.slice(0, 140)}»
-                </span>
-                <br />
-                <span style={{ fontSize: '0.8em' }}>
-                  Vocación según IGAC, Zonificación 2009 · Área: {p.area_ha.toLocaleString('es-CO')} ha en el Cauca
-                </span>
-              </Tooltip>
-            </Polygon>
-          ))
+          const capa = CAPA_DE[fam.capa]
+          return f.geometry.coordinates.map((parte, j) => {
+            const posiciones = parte.map((r) => aLeafletZonificacion(simplificarAnillo(r, 160)))
+            return (
+              <Fragment key={`zon-${i}-${j}`}>
+                <Polygon
+                  positions={posiciones}
+                  renderer={planos.suelo}
+                  pathOptions={{
+                    color: capa.oscuro,
+                    weight: 1.2,
+                    opacity: 0.7,
+                    fillColor: capa.relleno,
+                    fillOpacity: 0.75,
+                    className: `capa-${capa.id}`,
+                  }}
+                >
+                  <Tooltip sticky>
+                    <b>{p.uso_princi}</b>
+                    <br />
+                    <span style={{ fontSize: '0.85em', color: capa.oscuro }}>{fam.titulo}</span>
+                    <br />
+                    <span style={{ fontSize: '0.85em' }}>
+                      «{p.recomendac?.slice(0, 140) || p.caracteris?.slice(0, 140)}»
+                    </span>
+                    <br />
+                    <span style={{ fontSize: '0.8em' }}>
+                      Vocación según IGAC, Zonificación 2009 · Área: {p.area_ha.toLocaleString('es-CO')} ha en el Cauca
+                    </span>
+                  </Tooltip>
+                </Polygon>
+                {tieneTrama(capa) && (
+                  <Polygon
+                    positions={posiciones}
+                    renderer={planos.suelo}
+                    interactive={false}
+                    pathOptions={{ stroke: false, fillColor: `url(#${idTrama(capa, prefijo, 'suelo')})`, fillOpacity: 0.6 }}
+                  />
+                )}
+              </Fragment>
+            )
+          })
         })}
       {/* RESERVAS FORESTALES LEY 2ª (IGAC): UNA masa verde continua —
           136 fragmentos disueltos en 3 por tipo de zonificación (A/B/Previa
           Decisión), sin costuras internas. Resolución 1922 de 2013. */}
       {reservasForestales &&
         activeLayers.reservas &&
-        reservasForestales.map((r, i) => (
-          <Polygon
-            key={`igac-reserva-${i}`}
-            positions={aLeafletReservas(r.geometry)}
-            pathOptions={{
-              color: '#6f9a1f',
-              weight: 0.75,
-              fillColor: '#9dc044',
-              fillOpacity: 0.18,
-            }}
-          >
-            <Tooltip sticky>
-              <b>Reserva Forestal Central (Ley 2ª de 1959)</b>
-              <br />
-              Zona {r.properties.tipo_zonificacion}
-              {r.properties.explicacion ? ` — ${r.properties.explicacion}` : ''}
-              <br />
-              {r.properties.area_ha.toLocaleString('es-CO')} ha ·{' '}
-              {r.properties.soporte}
-            </Tooltip>
-          </Polygon>
-        ))}
+        reservasForestales.map((r, i) => {
+          const capa = CAPA_DE.reserva
+          const posiciones = aLeafletReservas(r.geometry)
+          return (
+            <Fragment key={`igac-reserva-${i}`}>
+              <Polygon
+                positions={posiciones}
+                renderer={planos.territorio}
+                interactive={false}
+                pathOptions={{ stroke: false, fillColor: capa.relleno, fillOpacity: 0.7 }}
+              />
+              <Polygon
+                positions={posiciones}
+                renderer={planos.territorio}
+                interactive={false}
+                pathOptions={{ stroke: false, fillColor: `url(#${idTrama(capa, prefijo, 'territorio')})`, fillOpacity: 1 }}
+              />
+              <Polygon
+                positions={posiciones}
+                renderer={planos.territorio}
+                pathOptions={{ ...trazoDe(capa, -1), color: capa.color, fill: false, className: 'capa-reserva' }}
+              >
+                <Tooltip sticky>
+                  <b>Reserva Forestal Central (Ley 2ª de 1959)</b>
+                  <br />
+                  Zona {r.properties.tipo_zonificacion}
+                  {r.properties.explicacion ? ` — ${r.properties.explicacion}` : ''}
+                  <br />
+                  {r.properties.area_ha.toLocaleString('es-CO')} ha · {r.properties.soporte}
+                </Tooltip>
+              </Polygon>
+            </Fragment>
+          )
+        })}
 
       {/* ÁREAS DE INTERÉS HÍDRICO: azul agua translúcido (verde era confundible
           con reservas y vocación). Acta 001/2025: reconocidas por Alcaldía y
           Acueducto de Popayán. */}
       {activeLayers.protegidas &&
         protectedZones.map((zone) => (
-          <Polygon
-            key={zone.id}
-            positions={zone.area}
-            pathOptions={{ color: '#366f77', weight: 1.5, fillColor: '#7fb9e6', fillOpacity: 0.15, dashArray: '6 4' }}
-            eventHandlers={{ click: () => { window.location.href = `/territorio/${zone.id}` } }}
-          >
-            <Tooltip sticky>
-              {zone.name}
-              <span style={{ fontSize: '0.85em', color: '#366f77' }}> · clic para su ficha</span>
-            </Tooltip>
-          </Polygon>
+          <Fragment key={zone.id}>
+            <Polygon
+              positions={zone.area}
+              renderer={planos.territorio}
+              interactive={false}
+              pathOptions={{ stroke: false, fillColor: CAPA_DE['area-interes'].relleno, fillOpacity: 0.7 }}
+            />
+            <Polygon
+              positions={zone.area}
+              renderer={planos.territorio}
+              interactive={false}
+              pathOptions={{ stroke: false, fillColor: `url(#${idTrama(CAPA_DE['area-interes'], prefijo, 'territorio')})`, fillOpacity: 1 }}
+            />
+            <Polygon
+              positions={zone.area}
+              renderer={planos.territorio}
+              pathOptions={{ ...trazoDe(CAPA_DE['area-interes']), color: CAPA_DE['area-interes'].color, fill: false, className: 'capa-area-interes' }}
+              eventHandlers={{ click: () => { window.location.href = `/territorio/${zone.id}` } }}
+            >
+              <Tooltip sticky>
+                {zone.name}
+                <span style={{ fontSize: '0.85em', color: CAPA_DE['area-interes'].oscuro }}> · clic para su ficha</span>
+              </Tooltip>
+            </Polygon>
+          </Fragment>
         ))}
 
       {/* POLÍGONOS REALES + BANDERITAS: geometría oficial de la ANM
@@ -471,20 +499,25 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           const colorEstado = ESTADO_COLOR[(status ?? 'Solicitud vigente') as EstadoConcesion]
           const centroide = centroidePoligono(f.geometry)
           return (
-            <Polygon
-              key={`real-${p.id}`}
-              positions={ring}
-              eventHandlers={{ click: () => onSelect(p.id) }}
-              pathOptions={{
-                color: selected ? '#225130' : colorEstado,
-                weight: selected ? 3.5 : activo ? 2.5 : 1.5,
-                fillColor: colorEstado,
-                fillOpacity: activo ? 0.3 : 0.16,
-                dashArray: activo ? undefined : '4 4',
-              }}
-            >
+            <Fragment key={`real-${p.id}`}>
+              {/* halo: el polígono se lee sobre cualquier fondo */}
+              <Polygon positions={ring} renderer={planos.poligono} interactive={false} pathOptions={{ color: '#FFFDF8', weight: (selected ? 4.5 : 3) + 4, opacity: 0.9, fill: false }} />
+              <Polygon
+                positions={ring}
+                renderer={planos.poligono}
+                eventHandlers={{ click: () => onSelect(p.id) }}
+                pathOptions={{
+                  color: selected ? CAPA_DE.poligono.color : colorEstado,
+                  weight: selected ? 4.5 : activo ? 3 : 2,
+                  fillColor: colorEstado,
+                  fillOpacity: selected ? 0.35 : activo ? 0.22 : 0.12,
+                  dashArray: activo || selected ? undefined : '4 4',
+                  className: 'capa-poligono',
+                }}
+              >
               <Tooltip sticky>
-                <b>{p.codigo}</b> — {p.titulo_estado}
+                {/* el estado es el del catastro de la ficha: el campo del shapefile dice «en evaluación» para todos */}
+                <b>{p.codigo}</b> — {concession?.status ?? p.titulo_estado}
                 <br />
                 {p.area_ha.toLocaleString('es-CO')} ha · {p.clasificacion}
                 <br />
@@ -498,7 +531,8 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
                   </>
                 )}
               </Tooltip>
-            </Polygon>
+              </Polygon>
+            </Fragment>
           )
         })}
 
@@ -511,6 +545,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             <Polyline
               key={`${river.id}-hover`}
               positions={river.path}
+              renderer={planos.sensor}
               pathOptions={{
                 color: 'transparent',
                 weight: 18,
@@ -534,34 +569,31 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
           )
         })}
 
-      {activeLayers.protegidas &&
-        protectedZones.map((zone) => (
-          <Marker key={`${zone.id}-pin`} position={zone.center} icon={icons.protegida} keyboard={false}>
-            <Tooltip direction="top" offset={[0, -8]}>
-              {zone.name}
-            </Tooltip>
-          </Marker>
-        ))}
-
+      {/* ACUEDUCTOS Y CAPTACIONES: un círculo amplio, nunca un punto. Es la
+          regla de seguridad del proyecto y así se dibujan en las fichas de
+          territorio: la ubicación se generaliza. */}
       {activeLayers.acueductos &&
         aqueducts.map((aq) => (
-          <Marker
+          <Circle
             key={aq.id}
-            position={aq.position}
-            icon={icons.agua}
-            keyboard={false}
-            eventHandlers={
-              aq.fichaId
-                ? { click: () => { window.location.href = `/territorio/${aq.fichaId}` } }
-                : undefined
-            }
+            center={aq.position}
+            radius={RADIO_ACUEDUCTO_M}
+            renderer={planos.agua}
+            pathOptions={{
+              ...trazoDe(CAPA_DE.acueducto),
+              color: CAPA_DE.acueducto.oscuro,
+              fillColor: CAPA_DE.acueducto.color,
+              fillOpacity: 0.22,
+              className: 'capa-acueducto',
+            }}
+            eventHandlers={aq.fichaId ? { click: () => { window.location.href = `/territorio/${aq.fichaId}` } } : undefined}
           >
             <Tooltip direction="top" offset={[0, -8]}>
               {aq.name}
               {aq.families > 0 ? ` · ${aq.families} familias` : ''}
-              <span style={{ fontSize: '0.85em', color: '#366f77' }}> · clic para su ficha</span>
+              <span style={{ fontSize: '0.85em', color: CAPA_DE.acueducto.oscuro }}> · clic para su ficha</span>
             </Tooltip>
-          </Marker>
+          </Circle>
         ))}
 
       {/* BANDERITAS: una por polígono real, en su centroide. Clic abre la
@@ -604,7 +636,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
             <Marker
               key="reserva-bandera"
               position={centroPoligono(mayor.geometry)}
-              icon={banderaIcon('#6f9a1f', false)}
+              icon={banderaIcon(CAPA_DE.reserva.color, false)}
               title="Reserva Forestal Central — ficha"
               eventHandlers={{
                 click: () => {

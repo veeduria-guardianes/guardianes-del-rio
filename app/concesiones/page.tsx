@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { ArrowRight, Pickaxe, TriangleAlert } from 'lucide-react'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
+import { MapaTitulosCliente } from '@/components/concesiones/mapa-titulos-cliente'
+import { TITULOS_SIN_REGISTRO_CRC, fechaLarga, tituloAmbiental } from '@/lib/territorio-fichas'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { cifrasVeeduria, concessions, titulosVigentes, ESTADO_BADGE } from '@/lib/mapa-data'
 
@@ -116,31 +118,58 @@ export default function ConcesionesPage() {
           <p className="mt-3 max-w-3xl text-lg text-ink-soft">
             El catastro minero de la ANM reporta {titulosVigentes.length} títulos
             otorgados y vigentes en Popayán. El acta no publica su ubicación
-            geográfica: aquí está el inventario completo y, cuando la veeduría cargue
-            la Celda Minera, pasarán al mapa.
+            geográfica: aquí está el inventario completo. Corpocauca, en respuesta al
+            derecho de petición de la veeduría, entregó la vereda donde operan varios
+            de ellos y con qué licencia ambiental.
           </p>
 
+          <div className="mt-8">
+            <MapaTitulosCliente />
+          </div>
+
           <div className="mt-8 overflow-x-auto rounded-2xl border border-line bg-surface">
-            <table className="w-full min-w-[720px] text-left text-sm">
+            <table className="w-full min-w-[1040px] text-left text-sm">
               <thead className="border-b border-line bg-paper text-xs uppercase tracking-[0.12em] text-ink-soft">
                 <tr>
                   <th scope="col" className="px-5 py-3">Código</th>
                   <th scope="col" className="px-5 py-3">Titular</th>
                   <th scope="col" className="px-5 py-3 text-right">Área (ha)</th>
                   <th scope="col" className="px-5 py-3">Mineral</th>
+                  <th scope="col" className="px-5 py-3">Vereda o ubicación (Corpocauca)</th>
+                  <th scope="col" className="px-5 py-3">Licencia ambiental (Corpocauca)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {titulosVigentes.map((t) => (
-                  <tr key={t.codigo} className="align-top hover:bg-paper/60">
-                    <th scope="row" className="px-5 py-3 font-mono font-semibold text-forest">{t.codigo}</th>
-                    <td className="px-5 py-3 text-forest">{t.titular}</td>
-                    <td className="px-5 py-3 text-right font-semibold text-forest">
-                      {t.hectareas.toLocaleString('es-CO')}
-                    </td>
-                    <td className="px-5 py-3 text-ink-soft">{t.grupo}</td>
-                  </tr>
-                ))}
+                {titulosVigentes.map((t) => {
+                  const ambiental = tituloAmbiental(t.codigo)
+                  return (
+                    <tr key={t.codigo} className="align-top hover:bg-paper/60">
+                      <th scope="row" className="px-5 py-3 font-mono font-semibold text-forest">{t.codigo}</th>
+                      <td className="px-5 py-3 text-forest">{t.titular}</td>
+                      <td className="px-5 py-3 text-right font-semibold text-forest">
+                        {t.hectareas.toLocaleString('es-CO')}
+                      </td>
+                      <td className="px-5 py-3 text-ink-soft">{t.grupo}</td>
+                      {!ambiental || ambiental.sin_registro_crc ? (
+                        <td colSpan={2} className="px-5 py-3 text-ink-soft">
+                          No aparece en el listado de Corpocauca
+                        </td>
+                      ) : (
+                        <>
+                          <td className="px-5 py-3 text-forest">
+                            {ambiental.veredas_crc && ambiental.veredas_crc.length > 0
+                              ? `Vereda${ambiental.veredas_crc.length > 1 ? 's' : ''} ${ambiental.veredas_crc.join(' y ')}`
+                              : ambiental.ubicacion}
+                          </td>
+                          <td className="px-5 py-3 text-forest">
+                            {ambiental.instrumento} · Res. {ambiental.resolucion} del{' '}
+                            {fechaLarga(ambiental.fecha ?? '')}
+                          </td>
+                        </>
+                      )}
+                    </tr>
+                  )
+                })}
               </tbody>
               <tfoot className="border-t border-line bg-paper text-sm font-semibold text-forest">
                 <tr>
@@ -151,13 +180,25 @@ export default function ConcesionesPage() {
                     {titulosVigentes.reduce((s, t) => s + t.hectareas, 0).toLocaleString('es-CO', { maximumFractionDigits: 0 })}
                   </td>
                   <td className="px-5 py-3">ha tituladas</td>
+                  <td className="px-5 py-3" colSpan={2}>
+                    {titulosVigentes.length - TITULOS_SIN_REGISTRO_CRC.length} de {titulosVigentes.length} con instrumento ambiental según Corpocauca
+                  </td>
                 </tr>
               </tfoot>
             </table>
           </div>
-          <p className="mt-3 text-sm text-ink-soft">
-            Fuente: catastro minero ANM (AnnA Minería), anexo del Acta de Concertación
-            N.° 001 del 25 de marzo de 2025.
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+            Fuentes: catastro minero de la ANM (AnnA Minería), anexo del Acta de Concertación N.° 001 del
+            25 de marzo de 2025 · Corpocauca, respuesta al derecho de petición radicado SGA-983-2026
+            (comunicación SGA-20150-2026 del 20 de octubre de 2026) · veredas: límite veredal del
+            departamento del Cauca.
+          </p>
+          <p className="mt-4 rounded-2xl border border-line bg-mist p-5 text-sm leading-relaxed text-forest">
+            <strong>Cómo leerlo:</strong> «no aparece en el listado de Corpocauca» significa que la
+            Corporación no lo incluye entre los proyectos mineros del municipio con licencia ambiental,
+            plan de manejo o licencia temporal. No afirma que el título no exista ni que carezca de
+            permiso: dice que la veeduría no ha recibido información al respecto. Sobre títulos y
+            solicitudes mineras, Corpocauca remitió la petición a la Agencia Nacional de Minería.
           </p>
         </section>
 

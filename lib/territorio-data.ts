@@ -168,19 +168,24 @@ export const fichasTerritorio: FichaTerritorio[] = [
     id: 'reserva-forestal-central',
     tipo: 'reserva',
     titulo: 'Reserva Forestal Central (Ley 2ª de 1959)',
-    ubicacion: 'Oriente y sur del municipio de Popayán',
-    datoClave: '34.210 ha en el municipio · Resolución 1922 de 2013',
+    ubicacion: 'Llega al suelo rural de Popayán, por el oriente del municipio',
+    datoClave: 'Determinante ambiental (Res. 1922 de 2013) · 1.496.512 ha en diez departamentos',
     cuenca: 'Cauca, Pisojé y Las Piedras',
+    // ⚠ Corregido el 25-nov-2026: aquí se decía «34.210 ha en Popayán». Ese
+    // número es el área de tres polígonos completos de la capa del IGAC que
+    // se extienden por el oriente del Cauca; dentro de Popayán caen unas
+    // 2.200 ha (cálculo de la veeduría). Lo que dice la Resolución 1922 es
+    // que Popayán es uno de los municipios con suelo rural en las zonas A y B.
     porQueImporta:
-      'La Reserva Forestal Central Protectora (Ley 2ª de 1959) protege los bosques que regulan el agua en las partes altas y medias del municipio. Dentro de Popayán suma 34.210 hectáreas en tres masas continuas de zonificación A (preservación), B (restauración) y áreas con previa decisión de ordenamiento. Es suelo de protección forestal: la minería no puede instalarse sin agotar antes una evaluación ambiental a fondo.',
+      'La Reserva Forestal Central —creada por la Ley 2ª de 1959— se extiende por cerca de millón y medio de hectáreas en diez departamentos, con unos 399.232 hectáreas en el Cauca. La Resolución 1922 de 2013 nombra a Popayán entre los municipios caucanos con suelo rural dentro de sus zonas de preservación (A) y restauración (B), y declara la reserva determinante ambiental: los planes de ordenamiento territorial no pueden desconocerla ni modificarla. Dentro de ella, cualquier actividad que implique cambiar el uso del suelo exige una sustracción previa tramitada ante el Ministerio de Ambiente.',
     protege:
-      'Bosques altoandinos, zonas de recarga y el corredor biológico del oriente payanés.',
-    fuente: 'IGAC — ambiente/reservasforestalesley2da (Resolución 1922 de 2013)',
+      'Bosques altoandinos, zonas de recarga y el corredor biológico del oriente del municipio.',
+    fuente: 'Ministerio de Ambiente — Resolución 1922 de 2013 · geometría: IGAC (reservasforestalesley2da)',
     documentos: [
       {
         titulo: 'Resolución 1922 de 2013 (MinAmbiente)',
         descripcion:
-          'Acto administrativo que zonificó la Reserva Forestal Central Protectora. Solicitar copia a la CAR o consultarla en el SIGOT.',
+          'Acto con el que el Ministerio de Ambiente zonificó y ordenó la Reserva Forestal Central: extensión, departamentos y municipios que abarca, tipos de zona (A, B y C) y su carácter de determinante ambiental (artículo 7).',
       },
     ],
     center: [2.455, -76.51],

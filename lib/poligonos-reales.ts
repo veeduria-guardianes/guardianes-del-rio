@@ -42,7 +42,7 @@ let cache: GeoJSONConcesiones | null = null
 export async function cargarPoligonos(): Promise<GeoJSONConcesiones | null> {
   if (cache) return cache
   try {
-    const resp = await fetch('/data/concesiones-geo.json')
+    const resp = await fetch('/data/concesiones-geo.json?v=3')
     if (!resp.ok) return null
     cache = (await resp.json()) as GeoJSONConcesiones
     return cache

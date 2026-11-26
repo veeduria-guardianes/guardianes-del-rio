@@ -1,0 +1,1746 @@
+{
+ "calculado": "2026-11-25",
+ "expedientes": {
+  "jit-10451": {
+   "ha": 9252.1,
+   "subzonas": [
+    {
+     "id": "2603",
+     "nombre": "Río Salado y otros directos Cauca",
+     "ha": 6895.4,
+     "pct": 74.5,
+     "ancla": [
+      -76.797,
+      2.6325
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    },
+    {
+     "id": "2602",
+     "nombre": "Río Palacé",
+     "ha": 2333.3,
+     "pct": 25.2,
+     "ancla": [
+      -76.725035,
+      2.712676
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    },
+    {
+     "id": "2627",
+     "nombre": "Río Piendamó",
+     "ha": 23.4,
+     "pct": 0.3,
+     "ancla": [
+      -76.697554,
+      2.718597
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t19",
+     "nombre": null,
+     "ha": 1899.7,
+     "pct": 20.5,
+     "ancla": [
+      -76.803375,
+      2.622502
+     ],
+     "nivel": null,
+     "area_km2": 105.8,
+     "truncada": true,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t20",
+     "nombre": "Río Sucio",
+     "ha": 1441.7,
+     "pct": 15.6,
+     "ancla": [
+      -76.795333,
+      2.564861
+     ],
+     "nivel": "rio",
+     "area_km2": 132.0,
+     "truncada": true,
+     "tipo": "rio"
+    },
+    {
+     "id": "t0",
+     "nombre": null,
+     "ha": 743.7,
+     "pct": 8.0,
+     "ancla": [
+      -76.784917,
+      2.692499
+     ],
+     "nivel": null,
+     "area_km2": 125.3,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t7",
+     "nombre": null,
+     "ha": 488.0,
+     "pct": 5.3,
+     "ancla": [
+      -76.774583,
+      2.685558
+     ],
+     "nivel": null,
+     "area_km2": 5.0,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t21",
+     "nombre": null,
+     "ha": 455.0,
+     "pct": 4.9,
+     "ancla": [
+      -76.757875,
+      2.589441
+     ],
+     "nivel": null,
+     "area_km2": 18.6,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t23",
+     "nombre": "Río Palace",
+     "ha": 366.3,
+     "pct": 4.0,
+     "ancla": [
+      -76.756139,
+      2.575502
+     ],
+     "nivel": "rio",
+     "area_km2": 625.4,
+     "truncada": true,
+     "tipo": "rio"
+    },
+    {
+     "id": "t13",
+     "nombre": null,
+     "ha": 257.7,
+     "pct": 2.8,
+     "ancla": [
+      -76.788278,
+      2.644361
+     ],
+     "nivel": null,
+     "area_km2": 4.3,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t10",
+     "nombre": null,
+     "ha": 234.3,
+     "pct": 2.5,
+     "ancla": [
+      -76.778528,
+      2.66528
+     ],
+     "nivel": null,
+     "area_km2": 2.8,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t12",
+     "nombre": null,
+     "ha": 194.0,
+     "pct": 2.1,
+     "ancla": [
+      -76.785194,
+      2.657112
+     ],
+     "nivel": null,
+     "area_km2": 3.0,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t18",
+     "nombre": null,
+     "ha": 179.8,
+     "pct": 1.9,
+     "ancla": [
+      -76.791278,
+      2.623806
+     ],
+     "nivel": null,
+     "area_km2": 3.0,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t22",
+     "nombre": null,
+     "ha": 154.5,
+     "pct": 1.7,
+     "ancla": [
+      -76.77986,
+      2.561527
+     ],
+     "nivel": null,
+     "area_km2": 1.6,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t2",
+     "nombre": null,
+     "ha": 146.1,
+     "pct": 1.6,
+     "ancla": [
+      -76.743361,
+      2.70775
+     ],
+     "nivel": null,
+     "area_km2": 2.0,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t3",
+     "nombre": null,
+     "ha": 127.2,
+     "pct": 1.4,
+     "ancla": [
+      -76.7705,
+      2.703501
+     ],
+     "nivel": null,
+     "area_km2": 1.9,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t1",
+     "nombre": null,
+     "ha": 112.3,
+     "pct": 1.2,
+     "ancla": [
+      -76.760587,
+      2.714308
+     ],
+     "nivel": null,
+     "area_km2": 1.3,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t24",
+     "nombre": null,
+     "ha": 104.4,
+     "pct": 1.1,
+     "ancla": [
+      -76.772083,
+      2.561527
+     ],
+     "nivel": null,
+     "area_km2": 1.1,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t4",
+     "nombre": null,
+     "ha": 101.6,
+     "pct": 1.1,
+     "ancla": [
+      -76.765646,
+      2.695417
+     ],
+     "nivel": null,
+     "area_km2": 1.2,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t15",
+     "nombre": null,
+     "ha": 91.4,
+     "pct": 1.0,
+     "ancla": [
+      -76.790972,
+      2.633306
+     ],
+     "nivel": null,
+     "area_km2": 1.8,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t25",
+     "nombre": "Río Los Robles",
+     "ha": 67.2,
+     "pct": 0.7,
+     "ancla": [
+      -76.780583,
+      2.551666
+     ],
+     "nivel": "rio",
+     "area_km2": 346.4,
+     "truncada": false,
+     "tipo": "rio"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001014",
+     "nombre": "Los Cerrillos",
+     "ha": 56.5,
+     "pct": 0.6,
+     "ancla": [
+      -76.762944,
+      2.565431
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 2089.0,
+    "pct": 22.6
+   }
+  },
+  "kjs-15061": {
+   "ha": 2093.1,
+   "subzonas": [
+    {
+     "id": "2602",
+     "nombre": "Río Palacé",
+     "ha": 1717.1,
+     "pct": 82.0,
+     "ancla": [
+      -76.6565,
+      2.5445
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    },
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 376.0,
+     "pct": 18.0,
+     "ancla": [
+      -76.662645,
+      2.517497
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t23",
+     "nombre": "Río Palace",
+     "ha": 1766.0,
+     "pct": 84.4,
+     "ancla": [
+      -76.6565,
+      2.5445
+     ],
+     "nivel": "rio",
+     "area_km2": 625.4,
+     "truncada": true,
+     "tipo": "rio"
+    },
+    {
+     "id": "t32",
+     "nombre": "Quebrada El Pambazo",
+     "ha": 327.1,
+     "pct": 15.6,
+     "ancla": [
+      -76.666005,
+      2.517644
+     ],
+     "nivel": "quebrada",
+     "area_km2": 38.9,
+     "truncada": false,
+     "tipo": "quebrada"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001022",
+     "nombre": "Santa Rosa",
+     "ha": 1495.4,
+     "pct": 71.4,
+     "ancla": [
+      -76.6565,
+      2.5375
+     ]
+    },
+    {
+     "id": "19001020",
+     "nombre": "San Rafael",
+     "ha": 220.7,
+     "pct": 10.5,
+     "ancla": [
+      -76.666767,
+      2.518534
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 0.1,
+    "pct": 0.0
+   }
+  },
+  "kjs-15091": {
+   "ha": 2082.0,
+   "subzonas": [
+    {
+     "id": "2602",
+     "nombre": "Río Palacé",
+     "ha": 1384.5,
+     "pct": 66.5,
+     "ancla": [
+      -76.6815,
+      2.5535
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    },
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 697.5,
+     "pct": 33.5,
+     "ancla": [
+      -76.6815,
+      2.5255
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t23",
+     "nombre": "Río Palace",
+     "ha": 1351.0,
+     "pct": 64.9,
+     "ancla": [
+      -76.6815,
+      2.5545
+     ],
+     "nivel": "rio",
+     "area_km2": 625.4,
+     "truncada": true,
+     "tipo": "rio"
+    },
+    {
+     "id": "t32",
+     "nombre": "Quebrada El Pambazo",
+     "ha": 463.7,
+     "pct": 22.3,
+     "ancla": [
+      -76.680076,
+      2.521194
+     ],
+     "nivel": "quebrada",
+     "area_km2": 38.9,
+     "truncada": false,
+     "tipo": "quebrada"
+    },
+    {
+     "id": "t28",
+     "nombre": "Río Gualímbio",
+     "ha": 267.3,
+     "pct": 12.8,
+     "ancla": [
+      -76.68825,
+      2.532641
+     ],
+     "nivel": "rio",
+     "area_km2": 17.4,
+     "truncada": false,
+     "tipo": "rio"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001022",
+     "nombre": "Santa Rosa",
+     "ha": 727.7,
+     "pct": 35.0,
+     "ancla": [
+      -76.678856,
+      2.546441
+     ]
+    },
+    {
+     "id": "19001020",
+     "nombre": "San Rafael",
+     "ha": 462.3,
+     "pct": 22.2,
+     "ancla": [
+      -76.6845,
+      2.5185
+     ]
+    },
+    {
+     "id": "19001012",
+     "nombre": "Las Mercedes",
+     "ha": 225.0,
+     "pct": 10.8,
+     "ancla": [
+      -76.690292,
+      2.542818
+     ]
+    },
+    {
+     "id": "19001009",
+     "nombre": "La Meseta",
+     "ha": 48.3,
+     "pct": 2.3,
+     "ancla": [
+      -76.692164,
+      2.510499
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 0.4,
+    "pct": 0.0
+   }
+  },
+  "pka-12011": {
+   "ha": 252.1,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 252.1,
+     "pct": 100.0,
+     "ancla": [
+      -76.7415,
+      2.5255
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t29",
+     "nombre": null,
+     "ha": 57.5,
+     "pct": 22.8,
+     "ancla": [
+      -76.739028,
+      2.519722
+     ],
+     "nivel": null,
+     "area_km2": 1.8,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t26",
+     "nombre": null,
+     "ha": 37.5,
+     "pct": 14.9,
+     "ancla": [
+      -76.744944,
+      2.523028
+     ],
+     "nivel": null,
+     "area_km2": 4.6,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    },
+    {
+     "id": "t28",
+     "nombre": "Río Gualímbio",
+     "ha": 3.5,
+     "pct": 1.4,
+     "ancla": [
+      -76.736472,
+      2.530639
+     ],
+     "nivel": "rio",
+     "area_km2": 17.4,
+     "truncada": false,
+     "tipo": "rio"
+    },
+    {
+     "id": "t27",
+     "nombre": null,
+     "ha": 0.4,
+     "pct": 0.2,
+     "ancla": [
+      -76.741701,
+      2.534861
+     ],
+     "nivel": null,
+     "area_km2": 2.6,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001011",
+     "nombre": "La Yunga",
+     "ha": 224.1,
+     "pct": 88.9,
+     "ancla": [
+      -76.7415,
+      2.5255
+     ]
+    },
+    {
+     "id": "19001014",
+     "nombre": "Los Cerrillos",
+     "ha": 22.8,
+     "pct": 9.0,
+     "ancla": [
+      -76.738277,
+      2.53268
+     ]
+    },
+    {
+     "id": "19001009",
+     "nombre": "La Meseta",
+     "ha": 5.2,
+     "pct": 2.1,
+     "ancla": [
+      -76.736878,
+      2.53069
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 153.2,
+    "pct": 60.8
+   }
+  },
+  "513245": {
+   "ha": 220.2,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 220.2,
+     "pct": 100.0,
+     "ancla": [
+      -76.5195,
+      2.415
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t40",
+     "nombre": "Río Molino",
+     "ha": 116.7,
+     "pct": 53.0,
+     "ancla": [
+      -76.519,
+      2.414322
+     ],
+     "nivel": "rio",
+     "area_km2": 83.6,
+     "truncada": false,
+     "tipo": "rio"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001021",
+     "nombre": "Santa Bárbara",
+     "ha": 212.2,
+     "pct": 96.4,
+     "ancla": [
+      -76.5195,
+      2.415
+     ]
+    },
+    {
+     "id": "19001013",
+     "nombre": "Las Piedras",
+     "ha": 3.1,
+     "pct": 1.4,
+     "ancla": [
+      -76.513445,
+      2.420682
+     ]
+    },
+    {
+     "id": "19001017",
+     "nombre": "Quintana",
+     "ha": 0.6,
+     "pct": 0.3,
+     "ancla": [
+      -76.508168,
+      2.416156
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 103.5,
+    "pct": 47.0
+   }
+  },
+  "512505": {
+   "ha": 97.2,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 97.2,
+     "pct": 100.0,
+     "ancla": [
+      -76.5035,
+      2.390501
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [],
+   "veredas": [
+    {
+     "id": "19001021",
+     "nombre": "Santa Bárbara",
+     "ha": 97.1,
+     "pct": 100.0,
+     "ancla": [
+      -76.5035,
+      2.390501
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 97.2,
+    "pct": 100.0
+   }
+  },
+  "tls-08101": {
+   "ha": 81.2,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 81.2,
+     "pct": 100.0,
+     "ancla": [
+      -76.525,
+      2.428998
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t40",
+     "nombre": "Río Molino",
+     "ha": 19.6,
+     "pct": 24.1,
+     "ancla": [
+      -76.533,
+      2.4305
+     ],
+     "nivel": "rio",
+     "area_km2": 83.6,
+     "truncada": false,
+     "tipo": "rio"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001021",
+     "nombre": "Santa Bárbara",
+     "ha": 75.0,
+     "pct": 92.4,
+     "ancla": [
+      -76.525396,
+      2.428998
+     ]
+    },
+    {
+     "id": "19001013",
+     "nombre": "Las Piedras",
+     "ha": 6.2,
+     "pct": 7.6,
+     "ancla": [
+      -76.522584,
+      2.426951
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 61.6,
+    "pct": 75.9
+   }
+  },
+  "ldl-08441": {
+   "ha": 76.3,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 76.3,
+     "pct": 100.0,
+     "ancla": [
+      -76.5315,
+      2.451
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [],
+   "veredas": [
+    {
+     "id": "19001021",
+     "nombre": "Santa Bárbara",
+     "ha": 64.6,
+     "pct": 84.7,
+     "ancla": [
+      -76.531475,
+      2.450514
+     ]
+    },
+    {
+     "id": "19001013",
+     "nombre": "Las Piedras",
+     "ha": 11.7,
+     "pct": 15.3,
+     "ancla": [
+      -76.530286,
+      2.453352
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 76.3,
+    "pct": 100.0
+   }
+  },
+  "lbj-11441": {
+   "ha": 57.8,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 57.8,
+     "pct": 100.0,
+     "ancla": [
+      -76.571,
+      2.441
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t40",
+     "nombre": "Río Molino",
+     "ha": 57.8,
+     "pct": 100.0,
+     "ancla": [
+      -76.571,
+      2.441
+     ],
+     "nivel": "rio",
+     "area_km2": 83.6,
+     "truncada": false,
+     "tipo": "rio"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001021",
+     "nombre": "Santa Bárbara",
+     "ha": 45.0,
+     "pct": 77.8,
+     "ancla": [
+      -76.571,
+      2.441
+     ]
+    },
+    {
+     "id": "19001005",
+     "nombre": "El Sendero",
+     "ha": 12.8,
+     "pct": 22.2,
+     "ancla": [
+      -76.574995,
+      2.4393
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 0.0,
+    "pct": 0.0
+   }
+  },
+  "pjv-12071": {
+   "ha": 50.4,
+   "subzonas": [
+    {
+     "id": "2602",
+     "nombre": "Río Palacé",
+     "ha": 50.4,
+     "pct": 100.0,
+     "ancla": [
+      -76.528,
+      2.4685
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t23",
+     "nombre": "Río Palace",
+     "ha": 50.4,
+     "pct": 100.0,
+     "ancla": [
+      -76.528,
+      2.4685
+     ],
+     "nivel": "rio",
+     "area_km2": 625.4,
+     "truncada": true,
+     "tipo": "rio"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001013",
+     "nombre": "Las Piedras",
+     "ha": 50.4,
+     "pct": 100.0,
+     "ancla": [
+      -76.528,
+      2.4685
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 0.0,
+    "pct": 0.0
+   }
+  },
+  "511692": {
+   "ha": 45.5,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 45.5,
+     "pct": 100.0,
+     "ancla": [
+      -76.577,
+      2.447
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t40",
+     "nombre": "Río Molino",
+     "ha": 45.5,
+     "pct": 100.0,
+     "ancla": [
+      -76.577,
+      2.447
+     ],
+     "nivel": "rio",
+     "area_km2": 83.6,
+     "truncada": false,
+     "tipo": "rio"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001021",
+     "nombre": "Santa Bárbara",
+     "ha": 45.4,
+     "pct": 99.8,
+     "ancla": [
+      -76.577,
+      2.447
+     ]
+    },
+    {
+     "id": "19001005",
+     "nombre": "El Sendero",
+     "ha": 0.1,
+     "pct": 0.2,
+     "ancla": [
+      -76.576916,
+      2.444151
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 0.0,
+    "pct": 0.0
+   }
+  },
+  "513383": {
+   "ha": 43.0,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 43.0,
+     "pct": 100.0,
+     "ancla": [
+      -76.751,
+      2.543
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t26",
+     "nombre": null,
+     "ha": 0.1,
+     "pct": 0.3,
+     "ancla": [
+      -76.750917,
+      2.538195
+     ],
+     "nivel": null,
+     "area_km2": 4.6,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001011",
+     "nombre": "La Yunga",
+     "ha": 28.7,
+     "pct": 66.8,
+     "ancla": [
+      -76.7505,
+      2.5415
+     ]
+    },
+    {
+     "id": "19001014",
+     "nombre": "Los Cerrillos",
+     "ha": 14.3,
+     "pct": 33.2,
+     "ancla": [
+      -76.753,
+      2.5465
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 42.9,
+    "pct": 99.7
+   }
+  },
+  "510254": {
+   "ha": 28.3,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 28.3,
+     "pct": 100.0,
+     "ancla": [
+      -76.501,
+      2.3935
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [],
+   "veredas": [
+    {
+     "id": "19001021",
+     "nombre": "Santa Bárbara",
+     "ha": 27.4,
+     "pct": 96.7,
+     "ancla": [
+      -76.501,
+      2.3935
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 28.3,
+    "pct": 100.0
+   }
+  },
+  "ti5-09401": {
+   "ha": 23.4,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 23.4,
+     "pct": 100.0,
+     "ancla": [
+      -76.722,
+      2.503
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t31",
+     "nombre": null,
+     "ha": 18.6,
+     "pct": 79.6,
+     "ancla": [
+      -76.723,
+      2.5035
+     ],
+     "nivel": null,
+     "area_km2": 1.2,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001011",
+     "nombre": "La Yunga",
+     "ha": 20.8,
+     "pct": 88.8,
+     "ancla": [
+      -76.722004,
+      2.503
+     ]
+    },
+    {
+     "id": "19001006",
+     "nombre": "El Tablón",
+     "ha": 2.6,
+     "pct": 11.2,
+     "ancla": [
+      -76.718691,
+      2.5015
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 4.8,
+    "pct": 20.4
+   }
+  },
+  "506073": {
+   "ha": 18.4,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 18.4,
+     "pct": 100.0,
+     "ancla": [
+      -76.7555,
+      2.5435
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t26",
+     "nombre": null,
+     "ha": 10.0,
+     "pct": 54.4,
+     "ancla": [
+      -76.754639,
+      2.543528
+     ],
+     "nivel": null,
+     "area_km2": 4.6,
+     "truncada": false,
+     "tipo": "sin-nombre"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001011",
+     "nombre": "La Yunga",
+     "ha": 13.7,
+     "pct": 74.0,
+     "ancla": [
+      -76.7555,
+      2.5435
+     ]
+    },
+    {
+     "id": "19001014",
+     "nombre": "Los Cerrillos",
+     "ha": 4.8,
+     "pct": 26.0,
+     "ancla": [
+      -76.755448,
+      2.545332
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 8.4,
+    "pct": 45.6
+   }
+  },
+  "503648": {
+   "ha": 14.8,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 14.8,
+     "pct": 100.0,
+     "ancla": [
+      -76.525,
+      2.4445
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [],
+   "veredas": [
+    {
+     "id": "19001021",
+     "nombre": "Santa Bárbara",
+     "ha": 14.3,
+     "pct": 96.8,
+     "ancla": [
+      -76.525048,
+      2.4445
+     ]
+    },
+    {
+     "id": "19001013",
+     "nombre": "Las Piedras",
+     "ha": 0.5,
+     "pct": 3.2,
+     "ancla": [
+      -76.524049,
+      2.443778
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 14.8,
+    "pct": 100.0
+   }
+  },
+  "nhr-11131": {
+   "ha": 14.8,
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 14.8,
+     "pct": 100.0,
+     "ancla": [
+      -76.523,
+      2.4495
+     ],
+     "zona": "Cauca",
+     "area": "Magdalena Cauca"
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t45",
+     "nombre": "Río Las Piedras",
+     "ha": 0.4,
+     "pct": 3.0,
+     "ancla": [
+      -76.521194,
+      2.449583
+     ],
+     "nivel": "rio",
+     "area_km2": 58.3,
+     "truncada": false,
+     "tipo": "rio"
+    }
+   ],
+   "veredas": [
+    {
+     "id": "19001013",
+     "nombre": "Las Piedras",
+     "ha": 14.2,
+     "pct": 96.3,
+     "ancla": [
+      -76.52271,
+      2.449341
+     ]
+    },
+    {
+     "id": "19001021",
+     "nombre": "Santa Bárbara",
+     "ha": 0.5,
+     "pct": 3.7,
+     "ancla": [
+      -76.524709,
+      2.449341
+     ]
+    }
+   ],
+   "directo_cauca": {
+    "ha": 14.3,
+    "pct": 97.0
+   }
+  }
+ },
+ "titulos": [
+  {
+   "codigo": "U9-10051",
+   "sin_registro_crc": true
+  },
+  {
+   "codigo": "20984",
+   "sin_registro_crc": true
+  },
+  {
+   "codigo": "508710",
+   "sin_registro_crc": true
+  },
+  {
+   "codigo": "HAI-091",
+   "instrumento": "Licencia ambiental",
+   "resolucion": "2344",
+   "fecha": "2012-06-28",
+   "proyecto": "Explotación de materiales de construcción",
+   "ubicacion": "Vereda La Unión",
+   "veredas_crc": [],
+   "veredas_mapa": []
+  },
+  {
+   "codigo": "LH2-11461",
+   "instrumento": "Licencia ambiental temporal",
+   "resolucion": "1011",
+   "fecha": "2022-07-21",
+   "proyecto": "Explotación minera tradicional de oro",
+   "ubicacion": "Vereda San Rafael",
+   "veredas_crc": [
+    "San Rafael"
+   ],
+   "veredas_mapa": [
+    "19001020"
+   ],
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 913.5,
+     "pct": 98.5,
+     "ancla": [
+      -76.676786,
+      2.517239
+     ]
+    },
+    {
+     "id": "2602",
+     "nombre": "Río Palacé",
+     "ha": 14.1,
+     "pct": 1.5,
+     "ancla": [
+      -76.667742,
+      2.525936
+     ]
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t32",
+     "nombre": "Quebrada El Pambazo",
+     "ha": 787.4,
+     "pct": 84.9,
+     "ancla": [
+      -76.676638,
+      2.517089
+     ]
+    },
+    {
+     "id": "t28",
+     "nombre": "Río Gualímbio",
+     "ha": 132.3,
+     "pct": 14.3,
+     "ancla": [
+      -76.691278,
+      2.524168
+     ]
+    },
+    {
+     "id": "t23",
+     "nombre": "Río Palace",
+     "ha": 7.9,
+     "pct": 0.9,
+     "ancla": [
+      -76.669008,
+      2.527917
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "EGU-111",
+   "instrumento": "Licencia ambiental",
+   "resolucion": "0610",
+   "fecha": "1995-11-03",
+   "proyecto": "Explotación de cantera, Pueblillo",
+   "ubicacion": "Pueblillo, Popayán",
+   "veredas_crc": [],
+   "veredas_mapa": []
+  },
+  {
+   "codigo": "JBF-08001X",
+   "instrumento": "Licencia ambiental",
+   "resolucion": "0121",
+   "fecha": "2003-02-12",
+   "proyecto": "Explotación de cantera Pisojé (CONEXPE S.A.)",
+   "ubicacion": "Planta en vereda Pisojé, Popayán",
+   "veredas_crc": [],
+   "veredas_mapa": []
+  },
+  {
+   "codigo": "AJD-121",
+   "instrumento": "Plan de manejo ambiental (PMA)",
+   "resolucion": "0305",
+   "fecha": "2000-04-11",
+   "proyecto": "Explotación de materiales de construcción, cantera La Yunga",
+   "ubicacion": "Vereda La Yunga, vía Popayán–El Tambo",
+   "veredas_crc": [
+    "La Yunga"
+   ],
+   "veredas_mapa": [
+    "19001011"
+   ],
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 1215.5,
+     "pct": 51.1,
+     "ancla": [
+      -76.743436,
+      2.522476
+     ]
+    },
+    {
+     "id": "2603",
+     "nombre": "Río Salado y otros directos Cauca",
+     "ha": 1164.9,
+     "pct": 48.9,
+     "ancla": [
+      -76.754845,
+      2.51415
+     ]
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t25",
+     "nombre": "Río Los Robles",
+     "ha": 1076.5,
+     "pct": 45.2,
+     "ancla": [
+      -76.756094,
+      2.513739
+     ]
+    },
+    {
+     "id": "t26",
+     "nombre": null,
+     "ha": 462.2,
+     "pct": 19.4,
+     "ancla": [
+      -76.751528,
+      2.526667
+     ]
+    },
+    {
+     "id": "t29",
+     "nombre": null,
+     "ha": 178.2,
+     "pct": 7.5,
+     "ancla": [
+      -76.735833,
+      2.513333
+     ]
+    },
+    {
+     "id": "t30",
+     "nombre": null,
+     "ha": 121.1,
+     "pct": 5.1,
+     "ancla": [
+      -76.728976,
+      2.504861
+     ]
+    },
+    {
+     "id": "t31",
+     "nombre": null,
+     "ha": 117.6,
+     "pct": 4.9,
+     "ancla": [
+      -76.723403,
+      2.503334
+     ]
+    },
+    {
+     "id": "t33",
+     "nombre": null,
+     "ha": 26.6,
+     "pct": 1.1,
+     "ancla": [
+      -76.724192,
+      2.491855
+     ]
+    },
+    {
+     "id": "t27",
+     "nombre": null,
+     "ha": 0.5,
+     "pct": 0.0,
+     "ancla": [
+      -76.743472,
+      2.53625
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "20173",
+   "instrumento": "Licencia ambiental",
+   "resolucion": "0707",
+   "fecha": "1997-09-30",
+   "proyecto": "Cantera Golondrina Azul",
+   "ubicacion": "Calle 11N # 9N-112, km 21 de la vía Popayán–Coconuco",
+   "veredas_crc": [],
+   "veredas_mapa": []
+  },
+  {
+   "codigo": "NF5-09411",
+   "instrumento": "Licencia ambiental",
+   "resolucion": "0809",
+   "fecha": "2023-07-20",
+   "proyecto": "Explotación de arcilla, formalización de minería tradicional",
+   "ubicacion": "Vereda Bajo Cauca",
+   "veredas_crc": [],
+   "veredas_mapa": []
+  },
+  {
+   "codigo": "DAM-091",
+   "instrumento": "Licencia ambiental",
+   "resolucion": "0348",
+   "fecha": "2009-09-10",
+   "proyecto": "Explotación de material de lastre",
+   "ubicacion": "Vereda Figueroa",
+   "veredas_crc": [
+    "Figueroa"
+   ],
+   "veredas_mapa": [
+    "19001007"
+   ],
+   "subzonas": [
+    {
+     "id": "2603",
+     "nombre": "Río Salado y otros directos Cauca",
+     "ha": 662.6,
+     "pct": 80.2,
+     "ancla": [
+      -76.679195,
+      2.451228
+     ]
+    },
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 164.0,
+     "pct": 19.8,
+     "ancla": [
+      -76.674816,
+      2.454391
+     ]
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t25",
+     "nombre": "Río Los Robles",
+     "ha": 580.1,
+     "pct": 70.2,
+     "ancla": [
+      -76.679793,
+      2.451228
+     ]
+    },
+    {
+     "id": "t33",
+     "nombre": null,
+     "ha": 246.5,
+     "pct": 29.8,
+     "ancla": [
+      -76.674537,
+      2.453888
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "NFT-10041",
+   "instrumento": "Licencia ambiental",
+   "resolucion": "0472",
+   "fecha": "2025-05-13",
+   "proyecto": "Explotación minera tradicional de oro",
+   "ubicacion": "Veredas San Rafael y Las Mercedes",
+   "veredas_crc": [
+    "San Rafael",
+    "Las Mercedes"
+   ],
+   "veredas_mapa": [
+    "19001020",
+    "19001012"
+   ],
+   "subzonas": [
+    {
+     "id": "2601",
+     "nombre": "Alto Río Cauca",
+     "ha": 2053.6,
+     "pct": 83.4,
+     "ancla": [
+      -76.694555,
+      2.526686
+     ]
+    },
+    {
+     "id": "2602",
+     "nombre": "Río Palacé",
+     "ha": 408.6,
+     "pct": 16.6,
+     "ancla": [
+      -76.716762,
+      2.548442
+     ]
+    }
+   ],
+   "cuencas": [
+    {
+     "id": "t28",
+     "nombre": "Río Gualímbio",
+     "ha": 1238.8,
+     "pct": 50.3,
+     "ancla": [
+      -76.707104,
+      2.533544
+     ]
+    },
+    {
+     "id": "t32",
+     "nombre": "Quebrada El Pambazo",
+     "ha": 793.1,
+     "pct": 32.2,
+     "ancla": [
+      -76.677365,
+      2.517923
+     ]
+    },
+    {
+     "id": "t23",
+     "nombre": "Río Palace",
+     "ha": 420.9,
+     "pct": 17.1,
+     "ancla": [
+      -76.716054,
+      2.548198
+     ]
+    },
+    {
+     "id": "t27",
+     "nombre": null,
+     "ha": 9.3,
+     "pct": 0.4,
+     "ancla": [
+      -76.723382,
+      2.545557
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "CEM-156",
+   "instrumento": "Licencia ambiental",
+   "resolucion": "0121",
+   "fecha": "2003-02-12",
+   "proyecto": "Explotación de cantera Pisojé (CONEXPE S.A.)",
+   "ubicacion": "Planta en vereda Pisojé, Popayán",
+   "veredas_crc": [],
+   "veredas_mapa": []
+  },
+  {
+   "codigo": "SK8-09161",
+   "sin_registro_crc": true
+  },
+  {
+   "codigo": "FLV-105",
+   "sin_registro_crc": true
+  },
+  {
+   "codigo": "FCC-854",
+   "instrumento": "Licencia ambiental",
+   "resolucion": "0795",
+   "fecha": "2007-12-18",
+   "proyecto": "Explotación de arcillas, mina El Sifón",
+   "ubicacion": "Pueblillo, al oriente de Popayán",
+   "veredas_crc": [],
+   "veredas_mapa": []
+  },
+  {
+   "codigo": "SJ4-14401",
+   "sin_registro_crc": true
+  },
+  {
+   "codigo": "SIP-15281",
+   "sin_registro_crc": true
+  },
+  {
+   "codigo": "ICQ-08032",
+   "instrumento": "Licencia ambiental",
+   "resolucion": "10724",
+   "fecha": "2017-04-21",
+   "proyecto": "Explotación de yacimiento de materiales de construcción",
+   "ubicacion": "Vereda Morinda",
+   "veredas_crc": [],
+   "veredas_mapa": []
+  }
+ ],
+ "crc": {
+  "radicado": "SGA-20150-2026",
+  "fecha": "2026-10-20"
+ }
+}

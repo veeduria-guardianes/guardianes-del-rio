@@ -15,6 +15,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { municipalities, ESTADO_COLOR, type LayerId, type Municipality } from '@/lib/mapa-data'
+import { SimboloCapa } from '@/components/mapa/simbolo-capa'
+import { CAPA_DE, CAPA_DE_FAMILIA, TEMAS, type IdCapa, type TemaCapa } from '@/lib/capas'
 import { HelpTip } from '@/components/site/help-tip'
 
 type FormaBanderin = 'titulo' | 'viabilizada' | 'tramite' | 'espera'
@@ -94,52 +96,60 @@ const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[]
   },
 ]
 
-const legend = [
+type ItemDeLeyenda = { label: string; capa?: IdCapa; banderin?: FormaBanderin }
+
+/** La leyenda muestra EXACTAMENTE lo que pinta el mapa: el mismo símbolo de cada
+ *  capa (color, trama y estilo de línea) que sale del registro único
+ *  (lib/capas.ts). Va en el mismo orden que la lista de capas de las fichas. */
+const LEYENDA: { tema: TemaCapa | 'solicitud'; titulo: string; items: ItemDeLeyenda[] }[] = [
   {
-    label: 'Título vigente — derecho ya concedido para explorar y explotar',
-    swatch: <Banderin color={ESTADO_COLOR['Título vigente']} forma="titulo" />,
+    tema: 'solicitud',
+    titulo: 'Lo que se solicita',
+    items: [
+      { label: 'Título vigente — derecho ya concedido para explorar y explotar', banderin: 'titulo' },
+      { label: 'Solicitud viabilizada — la ANM la declaró viable, puede avanzar', banderin: 'viabilizada' },
+      { label: 'Solicitud en evaluación — expediente abierto ante la ANM', banderin: 'tramite' },
+      { label: 'En espera — radicada ante la ANM, aún sin evaluación (ninguna hoy)', banderin: 'espera' },
+    ],
   },
   {
-    label: 'Solicitud viabilizada — la ANM la declaró viable, puede avanzar',
-    swatch: <Banderin color={ESTADO_COLOR.Viabilizada} forma="viabilizada" />,
+    tema: 'agua',
+    titulo: 'Agua',
+    items: [
+      { label: 'Ríos y quebradas — más grueso el río Cauca', capa: 'rios' },
+      { label: 'Áreas de interés hídrico — reconocidas por Alcaldía y Acueducto (geometría de referencia)', capa: 'area-interes' },
+      { label: 'Acueductos y captaciones — círculo de ubicación generalizada, nunca un punto exacto', capa: 'acueducto' },
+    ],
   },
   {
-    label: 'Solicitud en evaluación — expediente abierto ante la ANM',
-    swatch: <Banderin color={ESTADO_COLOR['Solicitud vigente']} forma="tramite" />,
+    tema: 'suelo',
+    titulo: 'Vocación del suelo (IGAC, 2009)',
+    items: (['proteccion', 'recuperacion', 'agua', 'colectivos', 'agropecuaria'] as const).map((familia) => ({
+      label: CAPA_DE[CAPA_DE_FAMILIA[familia]].nombre,
+      capa: CAPA_DE_FAMILIA[familia],
+    })),
   },
   {
-    label: 'En espera — radicada ante la ANM, aún sin evaluación (ninguna hoy)',
-    swatch: <Banderin color={ESTADO_COLOR['En espera']} forma="espera" />,
+    tema: 'proteccion',
+    titulo: 'Protección',
+    items: [{ label: 'Reserva Forestal Central (Ley 2ª de 1959) — minería restringida por ley', capa: 'reserva' }],
   },
   {
-    label: '💧 Acueducto — sistema que abastece a las comunidades',
-    swatch: <span className="size-3 rounded-full bg-water ring-2 ring-surface" />,
-  },
-  {
-    label: '💧 Área de interés hídrico — reconocida por Alcaldía y Acueducto',
-    swatch: <span className="h-3 w-5 rounded-sm border-2 border-dashed border-[#366f77] bg-water/30" />,
-  },
-  {
-    label: '🌲 Reserva forestal Ley 2ª — minería restringida por ley',
-    swatch: <span className="size-3.5 rounded-full bg-[#6f9a1f] ring-2 ring-surface" />,
-  },
-  {
-    label: '🗺️ Vocación IGAC: agua y ecosistemas',
-    swatch: <span className="size-3.5 rounded-full bg-teal ring-2 ring-surface" />,
-  },
-  {
-    label: '🗺️ Vocación IGAC: protección',
-    swatch: <span className="size-3.5 rounded-full bg-forest ring-2 ring-surface" />,
-  },
-  {
-    label: '🗺️ Vocación IGAC: territorios colectivos',
-    swatch: <span className="size-3.5 rounded-full bg-ember ring-2 ring-surface" />,
-  },
-  {
-    label: '🗺️ Vocación IGAC: agropecuaria',
-    swatch: <span className="size-3.5 rounded-full bg-lime ring-2 ring-surface" />,
+    tema: 'territorio',
+    titulo: 'Territorio',
+    items: [
+      { label: 'Casco urbano de Popayán', capa: 'ciudad' },
+      { label: 'Límite municipal de Popayán', capa: 'limite' },
+    ],
   },
 ]
+
+const COLOR_DEL_BANDERIN: Record<FormaBanderin, string> = {
+  titulo: ESTADO_COLOR['Título vigente'],
+  viabilizada: ESTADO_COLOR.Viabilizada,
+  tramite: ESTADO_COLOR['Solicitud vigente'],
+  espera: ESTADO_COLOR['En espera'],
+}
 
 type ControlPanelProps = {
   activeLayers: Record<LayerId, boolean>
@@ -238,16 +248,29 @@ export function ControlPanel({ activeLayers, onToggle, onGoTo }: ControlPanelPro
         >
           Leyenda
         </h2>
-        <ul className="flex flex-col gap-2.5 rounded-xl border border-line bg-paper p-4">
-          {legend.map((item) => (
-            <li key={item.label} className="flex items-center gap-3 text-sm text-forest">
-              <span className="flex w-5 justify-center" aria-hidden="true">
-                {item.swatch}
-              </span>
-              {item.label}
-            </li>
+        <div className="rounded-xl border border-line bg-paper p-4">
+          {LEYENDA.map((grupo) => (
+            <section key={grupo.tema} aria-label={grupo.titulo} className="mb-4 last:mb-0">
+              <h3 className="mb-2 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-soft">
+                {grupo.titulo}
+              </h3>
+              <ul className="flex flex-col gap-2.5">
+                {grupo.items.map((item) => (
+                  <li key={item.label} data-capa={item.capa} className="flex items-center gap-3 text-sm leading-snug text-forest">
+                    <span className="flex w-[58px] shrink-0 justify-center" aria-hidden="true">
+                      {item.capa ? (
+                        <SimboloCapa capa={item.capa} />
+                      ) : (
+                        <Banderin color={COLOR_DEL_BANDERIN[item.banderin ?? 'tramite']} forma={item.banderin ?? 'tramite'} />
+                      )}
+                    </span>
+                    {item.label}
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       </section>
 
       <section aria-labelledby={`${searchId}-title`}>

@@ -1,6 +1,6 @@
 /**
  * Banderita de estado minero — compartida por el mapa del agua, /cerca y
- * los mini-mapas de ficha. Color Y forma por estado (distinguible también
+ * el mapa de cada ficha. Color Y forma por estado (distinguible también
  * con daltonismo). Ver ESTADO_COLOR en lib/mapa-data.ts.
  */
 import L from 'leaflet'

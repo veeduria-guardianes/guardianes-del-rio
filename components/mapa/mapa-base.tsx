@@ -7,15 +7,24 @@
  * muchas sesiones.
  *
  * Proporciona lo común: teselas OSM, red hídrica jerárquica, casco urbano,
- * límite municipal, brújula y encuadre. Cada página añade su capa
- * protagonista como hijos (children) y recibe una configuración.
+ * brújula y encuadre. Cada página añade su capa protagonista como hijos
+ * (children) y recibe una configuración. Cada trazo lleva la clase `capa-<id>`
+ * de su capa, con el color del registro único (lib/capas.ts).
+ *
+ * El casco y los ríos de fondo van en los mismos planos que en la ficha de
+ * concesión (ver planos-de-capas.tsx): el casco en «territorio» y los ríos en
+ * «agua». Así cada página decide si su capa va debajo (el suelo) o encima (un
+ * protagonista) sin que importe qué datos lleguen antes.
  */
-import { useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
-import { MapContainer, Polygon, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { MapContainer, Polygon, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet'
 import { cargarCascoUrbano, cargarRiosOsm, type SectorUrbano, type TramoAgua } from '@/lib/capas-igac'
 import { BrujulaNorte } from '@/components/mapa/brujula'
+import '@/components/mapa/clases-de-capa'
+import { crearPlanos, PlanosEnElMapa, type Planos } from '@/components/mapa/planos-de-capas'
+import { CAPA_DE } from '@/lib/capas'
 
 export type NivelHidroBase = 'ninguna' | 'principal' | 'todas'
 
@@ -24,25 +33,74 @@ type MapaBaseProps = {
   encuadre: L.LatLngBoundsExpression
   /** Red hídrica: principal = Cauca + ríos; todas = incluye quebradas. */
   hidro?: NivelHidroBase
-  /** Casco urbano de Popayán como referencia (contorno suave). */
+  /** La red hídrica de fondo se dibuja fina y pálida: para las fichas cuyo
+   *  protagonista es un río, que así se distingue de los demás. */
+  redAtenuada?: boolean
+  /** Casco urbano de Popayán como referencia (relleno gris claro y borde). */
   casco?: boolean
-  /** Límite municipal (trazo verde discontinuo). */
-  limite?: boolean
   /** La rueda del ratón hace zoom (false por defecto: no secuestra el scroll). */
   rueda?: boolean
   /** Brújula de norte (true por defecto). */
   brujula?: boolean
   /** Clases de alto del contenedor, p. ej. «h-[400px] w-full». */
   className?: string
-  /** Capas protagonistas de la sesión o ficha. */
+  /** Zoom máximo del encuadre inicial (13: el polígono y la ciudad juntos). */
+  zoomMaximo?: number
+  /** Zoom en pasos de medio nivel en vez de niveles enteros: el encuadre
+   *  inicial ajusta más justo (para primerísimos planos de un polígono). */
+  zoomFino?: boolean
+  /** Fondo del mapa: 'mapa' = teselas de OpenStreetMap atenuadas; 'plano' =
+   *  fondo liso, para que solo se vean las capas (útil al proyectar). */
+  base?: 'mapa' | 'plano'
+  /** Capas protagonistas de la sesión o ficha. Van en los planos de encima (ver planos-de-capas.tsx). */
   children?: ReactNode
 }
 
-function AjustarVista({ bounds }: { bounds: L.LatLngBoundsExpression }) {
+const MARGEN: [number, number] = [30, 30]
+
+/** Lleva el mapa al encuadre pedido, al montar y cada vez que cambia.
+ *
+ *  Leaflet ignora una orden de encuadre que llega mientras el mapa todavía
+ *  anima la anterior (datos que llegan uno tras otro: el polígono, luego el
+ *  casco urbano…). Por eso cada orden queda «pendiente» hasta que el mapa, ya
+ *  quieto, muestra exactamente la vista pedida; si no, se vuelve a pedir. */
+function AjustarVista({ bounds, zoomMaximo }: { bounds: L.LatLngBoundsExpression; zoomMaximo: number }) {
   const map = useMap()
+  const estado = useRef({ objetivo: null as L.LatLngBounds | null, pendiente: false, intentos: 0 })
+
+  const pedir = useCallback(() => {
+    const s = estado.current
+    if (!s.objetivo || s.intentos >= 6) return
+    s.pendiente = true
+    s.intentos++
+    map.fitBounds(s.objetivo, { padding: MARGEN, maxZoom: zoomMaximo })
+  }, [map, zoomMaximo])
+
   useEffect(() => {
-    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 13 })
-  }, [map, bounds])
+    const validos = L.latLngBounds(bounds as unknown as L.LatLngExpression[])
+    const s = estado.current
+    s.objetivo = validos.isValid() ? validos : null
+    s.intentos = 0
+    pedir()
+  }, [bounds, pedir])
+
+  useMapEvents({
+    moveend: () => {
+      const s = estado.current
+      if (!s.pendiente || !s.objetivo) return
+      const centro = map.latLngToContainerPoint(s.objetivo.getCenter())
+      const tamaño = map.getSize()
+      const zoom = Math.min(map.getBoundsZoom(s.objetivo, false, L.point(MARGEN[0] * 2, MARGEN[1] * 2)), zoomMaximo)
+      const enSuSitio =
+        tamaño.x > 0 &&
+        tamaño.y > 0 &&
+        map.getZoom() === zoom &&
+        Math.abs(centro.x - tamaño.x / 2) < 2 &&
+        Math.abs(centro.y - tamaño.y / 2) < 2
+      if (enSuSitio) s.pendiente = false
+      else setTimeout(pedir, 0)
+    },
+  })
   return null
 }
 
@@ -53,6 +111,16 @@ export function anilloMayorCasco(s: SectorUrbano): number[][] {
     g.type === 'Polygon' ? [g.coordinates as unknown as number[][][]] : (g.coordinates as unknown as number[][][][])
   const mayor = pols.reduce((m, p) => (p[0].length > m[0].length ? p : m))
   return mayor[0]
+}
+
+/** Una clase del contenedor del mapa que puede cambiar. react-leaflet fija la
+ *  clase que recibe al crear el mapa y no la actualiza: por eso se pone aquí. */
+function ClaseDelMapa({ nombre, puesta }: { nombre: string; puesta: boolean }) {
+  const map = useMap()
+  useEffect(() => {
+    map.getContainer().classList.toggle(nombre, puesta)
+  }, [map, nombre, puesta])
+  return null
 }
 
 export function aLL(coords: number[][]): [number, number][] {
@@ -72,15 +140,19 @@ export function circuloLL(centro: [number, number], radioMetros: number, pasos =
 export function MapaBase({
   encuadre,
   hidro = 'principal',
+  redAtenuada = false,
   casco = true,
-  limite = false,
   rueda = false,
   brujula = true,
   className = 'h-[340px] w-full md:h-[400px]',
+  zoomMaximo = 13,
+  zoomFino = false,
+  base = 'mapa',
   children,
 }: MapaBaseProps) {
   const [tramos, setTramos] = useState<TramoAgua[] | null>(null)
   const [cascoAnillo, setCascoAnillo] = useState<number[][] | null>(null)
+  const planos = useMemo<Planos>(crearPlanos, [])
 
   useEffect(() => {
     let vivo = true
@@ -101,30 +173,38 @@ export function MapaBase({
     hidro === 'todas'
       ? tramos ?? []
       : (tramos ?? []).filter((t) => t.properties.nivel === 'cauca' || t.properties.nivel === 'rio')
+  const rio = CAPA_DE.rios
 
   return (
-    <MapContainer center={[2.45, -76.56]} zoom={12} scrollWheelZoom={rueda} className={`z-0 bg-mist ${className}`}>
+    <MapContainer
+      center={[2.45, -76.56]}
+      zoom={12}
+      zoomSnap={zoomFino ? 0.5 : 1}
+      scrollWheelZoom={rueda}
+      className={`z-0 bg-mist ${className}`}
+    >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         maxZoom={19}
         className="map-tiles-soft"
       />
-      <AjustarVista bounds={encuadre} />
+      <PlanosEnElMapa />
+      <AjustarVista bounds={encuadre} zoomMaximo={zoomMaximo} />
       {brujula && <BrujulaNorte />}
+      <ClaseDelMapa nombre="mapa-sin-base" puesta={base === 'plano'} />
 
       {cascoAnillo && (
         <Polygon
           positions={aLL(cascoAnillo)}
-          pathOptions={{ color: '#366f77', weight: 2, fillColor: '#366f77', fillOpacity: 0.08 }}
-          interactive={false}
-        />
-      )}
-
-      {limite && (
-        <Polygon
-          positions={LIMITE_MUNICIPAL}
-          pathOptions={{ color: '#225130', weight: 2.5, dashArray: '10 6', fill: false }}
+          renderer={planos.territorio}
+          pathOptions={{
+            color: CAPA_DE.ciudad.oscuro,
+            weight: 1.8,
+            fillColor: CAPA_DE.ciudad.relleno,
+            fillOpacity: 0.6,
+            className: 'capa capa-ciudad',
+          }}
           interactive={false}
         />
       )}
@@ -133,10 +213,13 @@ export function MapaBase({
         <Polyline
           key={`base-rio-${i}`}
           positions={aLL(t.geometry.coordinates as unknown as number[][])}
+          renderer={planos.agua}
           pathOptions={{
-            color: t.properties.nivel === 'cauca' ? '#2f7fb8' : '#4f9fd4',
-            weight: t.properties.nivel === 'cauca' ? 4 : 1.6,
-            opacity: 0.75,
+            color: rio.color,
+            // el grosor dice la jerarquía del cauce: el Cauca, luego los ríos, las quebradas…
+            weight: (PESO_POR_NIVEL[t.properties.nivel] ?? 1.6) * (redAtenuada ? 0.6 : 1),
+            opacity: redAtenuada ? 0.3 : 0.8,
+            className: 'capa capa-rios',
           }}
         >
           {t.properties.nombre && <Tooltip sticky>{t.properties.nombre}</Tooltip>}
@@ -148,9 +231,5 @@ export function MapaBase({
   )
 }
 
-/** Límite municipal simplificado (marco de referencia). */
-const LIMITE_MUNICIPAL: [number, number][] = [
-  [2.31, -76.7], [2.34, -76.74], [2.38, -76.77], [2.44, -76.77], [2.5, -76.72],
-  [2.55, -76.68], [2.57, -76.62], [2.56, -76.55], [2.53, -76.47], [2.47, -76.4],
-  [2.41, -76.39], [2.35, -76.44], [2.31, -76.52], [2.3, -76.6], [2.31, -76.7],
-]
+/** Grosor de cada cauce del mapa base según su jerarquía. */
+const PESO_POR_NIVEL: Record<string, number> = { cauca: 4.5, rio: 1.8, quebrada: 1.4, menor: 1 }

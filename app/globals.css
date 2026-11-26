@@ -160,6 +160,115 @@
   animation: flujo-rio 26s linear infinite;
 }
 
+/* Rótulos de cuenca, subzona hidrográfica y vereda sobre los mini-mapas de ficha.
+   Mismo cuerpo que .rio-etiqueta; cambia el borde según lo que delimitan. */
+.cuenca-etiqueta,
+.subzona-etiqueta,
+.vereda-etiqueta,
+.ciudad-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 17px;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(31, 58, 42, 0.25);
+}
+.cuenca-etiqueta {
+  background: rgba(232, 243, 253, 0.96);
+  border: 1.5px solid #1b5e8f;
+  color: #123f63;
+}
+.subzona-etiqueta {
+  background: rgba(228, 240, 233, 0.96);
+  border: 1.5px dashed #0d3b2e;
+  color: #0d3b2e;
+}
+.vereda-etiqueta {
+  background: rgba(249, 243, 234, 0.96);
+  border: 1.5px dotted #6b4b2a;
+  color: #4a331c;
+}
+.ciudad-etiqueta {
+  background: rgba(233, 242, 243, 0.96);
+  border: 1.5px solid #366f77;
+  color: #1d4a50;
+  letter-spacing: 0.04em;
+}
+
+/* Rótulo del polígono protagonista (código del expediente, sobre su bandera) y
+   de cada trozo de suelo de vocación en el primer plano. Los colores van en
+   línea, según el estado del expediente y la familia del suelo. */
+.poligono-etiqueta,
+.suelo-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(31, 58, 42, 0.35);
+}
+.poligono-etiqueta {
+  border: 2px solid #fffdf8;
+  letter-spacing: 0.03em;
+}
+.suelo-etiqueta {
+  background: rgba(255, 253, 248, 0.95);
+  border: 1.5px solid;
+}
+
+/* Mapa de ficha: teselas más suaves todavía, para que el polígono y lo que tiene
+   debajo destaquen sobre el fondo del mapa base. */
+.mapa-ficha .map-tiles-soft {
+  filter: saturate(0.22) sepia(0.06) brightness(1.09) contrast(0.8);
+}
+
+/* Mapa sin mapa base: solo las capas sobre un fondo liso (para que los colores
+   salgan solos, p. ej. al proyectar). El interruptor pone la clase en el contenedor. */
+.mapa-sin-base .leaflet-tile-pane {
+  visibility: hidden;
+}
+.leaflet-container.mapa-sin-base {
+  background: #f6f3ec;
+}
+/* Mientras cargan las teselas (o con una conexión lenta) el mapa no queda
+   gris: el fondo es el papel de la marca y las capas se leen igual. */
+.leaflet-container.bg-mist {
+  background: #f6f3ec;
+}
+
+/* Rótulo genérico de una capa sobre el mapa: el color del borde y del texto
+   (y el estilo del borde, según la trama o el trazo de la capa) van en línea,
+   tomados del registro único de capas (lib/capas.ts). */
+/* Un trozo de capa oculta se pinta transparente (no se desmonta: Leaflet
+   dibujaría encima lo que se montara de nuevo). Así no responde al cursor. */
+.capa-oculta {
+  pointer-events: none;
+}
+
+.capa-etiqueta {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 8px;
+  border: 1.5px solid;
+  background: rgba(255, 253, 248, 0.96);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 17px;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(31, 58, 42, 0.25);
+}
+
 .leaflet-container {
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }

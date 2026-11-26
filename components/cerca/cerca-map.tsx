@@ -6,6 +6,7 @@ import { Circle, CircleMarker, Marker, Polygon, Polyline, Tooltip } from 'react-
 import { MapaBase } from '@/components/mapa/mapa-base'
 import { ESTADO_COLOR, type EstadoConcesion, type LatLng } from '@/lib/mapa-data'
 import { banderaIcon, formaDeEstado } from '@/lib/bandera'
+import { CAPA_DE, trazoDe } from '@/lib/capas'
 import { km, type ResultadoCerca } from '@/lib/cerca'
 
 
@@ -54,7 +55,7 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
           key={a.m}
           center={usuario}
           radius={a.m}
-          pathOptions={{ color: '#7fb9e6', weight: 1.5, dashArray: '6 6', fill: false }}
+          pathOptions={{ ...trazoDe(CAPA_DE.anillos), color: CAPA_DE.anillos.color, fill: false }}
         >
           <Tooltip direction="right" offset={[6, 0]}>{a.label}</Tooltip>
         </Circle>
@@ -65,12 +66,13 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
           key={r.id}
           positions={r.poligono}
           pathOptions={{
-            // Color por estado del trámite (misma escala del mapa);
-            // el más cercano (i===0) lleva borde más grueso.
-            color: ESTADO_COLOR[r.estado as EstadoConcesion] ?? '#f0b429',
-            weight: i === 0 ? 3 : 2,
+            // el polígono del expediente, como en toda la web: contorno oscuro y
+            // un velo del color de su estado (el más cercano lleva el borde más grueso)
+            color: CAPA_DE.poligono.color,
+            weight: i === 0 ? 4.5 : 3,
             fillColor: ESTADO_COLOR[r.estado as EstadoConcesion] ?? '#f0b429',
-            fillOpacity: 0.25,
+            fillOpacity: 0.22,
+            className: 'capa-poligono',
           }}
         >
           <Tooltip sticky>
@@ -120,7 +122,7 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
       <CircleMarker
         center={usuario}
         radius={9}
-        pathOptions={{ color: '#ffffff', weight: 3, fillColor: '#2f7fb8', fillOpacity: 1 }}
+        pathOptions={{ color: CAPA_DE.ubicacion.oscuro, weight: 3, fillColor: CAPA_DE.ubicacion.color, fillOpacity: 1 }}
       >
         <Tooltip direction="top" offset={[0, -10]}>Tú estás aquí</Tooltip>
       </CircleMarker>

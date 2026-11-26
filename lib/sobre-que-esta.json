@@ -1,0 +1,935 @@
+{
+ "calculado": "2026-11-26",
+ "metodo": {
+  "poligono": "shapefile de solicitudes de la ANM, corte 9 de noviembre de 2026",
+  "proyeccion": "MAGNA-SIRGAS / Colombia Oeste (EPSG:3115), áreas y distancias en metros",
+  "umbral_atraviesa_m": 100.0,
+  "umbral_toca_m": 1.0
+ },
+ "expedientes": {
+  "jit-10451": {
+   "area_ha": 9252.1,
+   "cruza": [
+    {
+     "nombre": "Río Sucio",
+     "nivel": "rio",
+     "km": 8.5,
+     "etiqueta": [
+      -76.797211,
+      2.567706
+     ]
+    },
+    {
+     "nombre": "Río Cauca",
+     "nivel": "cauca",
+     "km": 8.43,
+     "etiqueta": [
+      -76.773369,
+      2.582882
+     ]
+    },
+    {
+     "nombre": "Río Palace",
+     "nivel": "rio",
+     "km": 1.64,
+     "etiqueta": [
+      -76.76213,
+      2.570528
+     ]
+    }
+   ],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Río Hondo",
+    "nivel": "rio",
+    "m": 570
+   },
+   "vocacion": [
+    {
+     "clase": "CRE",
+     "ha": 4684.8,
+     "pct": 50.6
+    },
+    {
+     "clase": "FPR",
+     "ha": 1732.1,
+     "pct": 18.7
+    },
+    {
+     "clase": "AGS",
+     "ha": 1423.9,
+     "pct": 15.4
+    },
+    {
+     "clase": "ASP",
+     "ha": 1390.2,
+     "pct": 15.0
+    },
+    {
+     "clase": "CPS",
+     "ha": 21.1,
+     "pct": 0.2
+    }
+   ],
+   "pct_proteccion": 69.4,
+   "ha_proteccion": 6416.9,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 34120
+   },
+   "distancia_casco_m": 16420,
+   "tramos_dentro": [
+    135,
+    136,
+    137,
+    154,
+    155,
+    156
+   ],
+   "cauces_sin_nombre": 1,
+   "vocacion_partes": [
+    "ASP-02",
+    "ASP-03",
+    "ASP-04",
+    "FPR-07",
+    "AGS-01",
+    "AGS-02",
+    "CRE-02",
+    "CPS-04"
+   ],
+   "limite": {
+    "dentro_pct": 0.5,
+    "distancia_m": 0
+   }
+  },
+  "kjs-15061": {
+   "area_ha": 2093.1,
+   "cruza": [
+    {
+     "nombre": "Río Palace",
+     "nivel": "rio",
+     "km": 3.67,
+     "etiqueta": [
+      -76.657244,
+      2.563451
+     ]
+    }
+   ],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Quebrada El Pambazo",
+    "nivel": "quebrada",
+    "m": 260
+   },
+   "vocacion": [
+    {
+     "clase": "CPS",
+     "ha": 1412.7,
+     "pct": 67.5
+    },
+    {
+     "clase": "ASP",
+     "ha": 511.9,
+     "pct": 24.5
+    },
+    {
+     "clase": "AGS",
+     "ha": 119.2,
+     "pct": 5.7
+    },
+    {
+     "clase": "CRE",
+     "ha": 49.4,
+     "pct": 2.4
+    }
+   ],
+   "pct_proteccion": 2.4,
+   "ha_proteccion": 49.4,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 20590
+   },
+   "distancia_casco_m": 4640,
+   "tramos_dentro": [
+    135
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "ASP-03",
+    "ASP-04",
+    "AGS-07",
+    "CRE-07",
+    "CPS-06"
+   ],
+   "limite": {
+    "dentro_pct": 82.0,
+    "distancia_m": 0
+   }
+  },
+  "kjs-15091": {
+   "area_ha": 2082.0,
+   "cruza": [
+    {
+     "nombre": "Río Palace",
+     "nivel": "rio",
+     "km": 3.58,
+     "etiqueta": [
+      -76.683505,
+      2.562217
+     ]
+    },
+    {
+     "nombre": "Río Gualímbio",
+     "nivel": "rio",
+     "km": 0.53,
+     "etiqueta": [
+      -76.692589,
+      2.532895
+     ]
+    }
+   ],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Quebrada El Pambazo",
+    "nivel": "quebrada",
+    "m": 120
+   },
+   "vocacion": [
+    {
+     "clase": "ASP",
+     "ha": 1617.6,
+     "pct": 77.7
+    },
+    {
+     "clase": "CPS",
+     "ha": 312.9,
+     "pct": 15.0
+    },
+    {
+     "clase": "AGS",
+     "ha": 151.5,
+     "pct": 7.3
+    }
+   ],
+   "pct_proteccion": 0.0,
+   "ha_proteccion": 0,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 23900
+   },
+   "distancia_casco_m": 6470,
+   "tramos_dentro": [
+    135,
+    139
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "ASP-03",
+    "ASP-04",
+    "AGS-02",
+    "AGS-07",
+    "CPS-06"
+   ],
+   "limite": {
+    "dentro_pct": 70.0,
+    "distancia_m": 0
+   }
+  },
+  "pka-12011": {
+   "area_ha": 252.1,
+   "cruza": [
+    {
+     "nombre": "Río Cauca",
+     "nivel": "cauca",
+     "km": 1.13,
+     "etiqueta": [
+      -76.739769,
+      2.531888
+     ]
+    }
+   ],
+   "toca": [
+    "Río Gualímbio"
+   ],
+   "mas_cercano": {
+    "nombre": "Río Hondo",
+    "nivel": "rio",
+    "m": 1790
+   },
+   "vocacion": [
+    {
+     "clase": "ASP",
+     "ha": 181.0,
+     "pct": 71.8
+    },
+    {
+     "clase": "AGS",
+     "ha": 71.1,
+     "pct": 28.2
+    }
+   ],
+   "pct_proteccion": 0.0,
+   "ha_proteccion": 0,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 29750
+   },
+   "distancia_casco_m": 11390,
+   "tramos_dentro": [
+    139,
+    154
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "ASP-02",
+    "ASP-03",
+    "AGS-02"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 1800
+   }
+  },
+  "513245": {
+   "area_ha": 220.2,
+   "cruza": [
+    {
+     "nombre": "Río Cauca",
+     "nivel": "cauca",
+     "km": 1.72,
+     "etiqueta": [
+      -76.508173,
+      2.414947
+     ]
+    }
+   ],
+   "toca": [
+    "Río Vinagre"
+   ],
+   "mas_cercano": {
+    "nombre": "Río Molino",
+    "nivel": "rio",
+    "m": 1870
+   },
+   "vocacion": [
+    {
+     "clase": "FPR",
+     "ha": 96.0,
+     "pct": 43.6
+    },
+    {
+     "clase": "CPS",
+     "ha": 74.0,
+     "pct": 33.6
+    },
+    {
+     "clase": "SPA",
+     "ha": 50.1,
+     "pct": 22.8
+    }
+   ],
+   "pct_proteccion": 43.6,
+   "ha_proteccion": 96.0,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 1530
+   },
+   "distancia_casco_m": 6220,
+   "tramos_dentro": [
+    120,
+    152,
+    153
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "SPA-07",
+    "FPR-11",
+    "CPS-10"
+   ],
+   "limite": {
+    "dentro_pct": 98.2,
+    "distancia_m": 0
+   }
+  },
+  "512505": {
+   "area_ha": 97.2,
+   "cruza": [],
+   "toca": [
+    "Río Cauca"
+   ],
+   "mas_cercano": {
+    "nombre": "Río Grande",
+    "nivel": "rio",
+    "m": 140
+   },
+   "vocacion": [
+    {
+     "clase": "FPR",
+     "ha": 73.6,
+     "pct": 75.8
+    },
+    {
+     "clase": "RI",
+     "ha": 21.1,
+     "pct": 21.7
+    },
+    {
+     "clase": "CTS",
+     "ha": 2.5,
+     "pct": 2.6
+    }
+   ],
+   "pct_proteccion": 75.8,
+   "ha_proteccion": 73.6,
+   "pct_resguardo": 21.7,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 650
+   },
+   "distancia_casco_m": 9780,
+   "tramos_dentro": [
+    153
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "FPR-12",
+    "CTS-03",
+    "RI-15"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 0
+   }
+  },
+  "tls-08101": {
+   "area_ha": 81.2,
+   "cruza": [
+    {
+     "nombre": "Río Cauca",
+     "nivel": "cauca",
+     "km": 0.99,
+     "etiqueta": [
+      -76.522607,
+      2.427148
+     ]
+    }
+   ],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Río Las Piedras",
+    "nivel": "",
+    "m": 1380
+   },
+   "vocacion": [
+    {
+     "clase": "FPR",
+     "ha": 81.2,
+     "pct": 100.0
+    }
+   ],
+   "pct_proteccion": 100.0,
+   "ha_proteccion": 81.2,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 4190
+   },
+   "distancia_casco_m": 4840,
+   "tramos_dentro": [
+    152
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "FPR-11"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 1970
+   }
+  },
+  "ldl-08441": {
+   "area_ha": 76.3,
+   "cruza": [
+    {
+     "nombre": "Río Cauca",
+     "nivel": "cauca",
+     "km": 1.3,
+     "etiqueta": [
+      -76.530986,
+      2.451919
+     ]
+    }
+   ],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Río Las Piedras",
+    "nivel": "rio",
+    "m": 430
+   },
+   "vocacion": [
+    {
+     "clase": "AGS",
+     "ha": 37.2,
+     "pct": 48.8
+    },
+    {
+     "clase": "CPS",
+     "ha": 18.7,
+     "pct": 24.5
+    },
+    {
+     "clase": "ASP",
+     "ha": 11.0,
+     "pct": 14.4
+    },
+    {
+     "clase": "FPR",
+     "ha": 9.4,
+     "pct": 12.3
+    }
+   ],
+   "pct_proteccion": 12.3,
+   "ha_proteccion": 9.4,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 6340
+   },
+   "distancia_casco_m": 2900,
+   "tramos_dentro": [
+    152
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "ASP-07",
+    "FPR-11",
+    "AGS-02",
+    "CPS-10"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 4200
+   }
+  },
+  "lbj-11441": {
+   "area_ha": 57.8,
+   "cruza": [
+    {
+     "nombre": "Río Molino",
+     "nivel": "rio",
+     "km": 0.62,
+     "etiqueta": [
+      -76.573938,
+      2.439767
+     ]
+    }
+   ],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Quebrada la Cantera",
+    "nivel": "quebrada",
+    "m": 1970
+   },
+   "vocacion": [
+    {
+     "clase": "FPR",
+     "ha": 57.8,
+     "pct": 100.0
+    }
+   ],
+   "pct_proteccion": 100.0,
+   "ha_proteccion": 57.8,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 9080
+   },
+   "distancia_casco_m": 1470,
+   "tramos_dentro": [
+    124
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "FPR-09"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 3150
+   }
+  },
+  "pjv-12071": {
+   "area_ha": 50.4,
+   "cruza": [],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Río Blanco",
+    "nivel": "rio",
+    "m": 520
+   },
+   "vocacion": [
+    {
+     "clase": "ASP",
+     "ha": 46.6,
+     "pct": 92.4
+    },
+    {
+     "clase": "FPR",
+     "ha": 3.8,
+     "pct": 7.6
+    }
+   ],
+   "pct_proteccion": 7.6,
+   "ha_proteccion": 3.8,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 8100
+   },
+   "distancia_casco_m": 2280,
+   "tramos_dentro": [],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "ASP-07",
+    "FPR-14"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 3760
+   }
+  },
+  "511692": {
+   "area_ha": 45.5,
+   "cruza": [],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Río Molino",
+    "nivel": "rio",
+    "m": 30
+   },
+   "vocacion": [
+    {
+     "clase": "FPR",
+     "ha": 45.5,
+     "pct": 100.0
+    }
+   ],
+   "pct_proteccion": 100.0,
+   "ha_proteccion": 45.5,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 9890
+   },
+   "distancia_casco_m": 480,
+   "tramos_dentro": [],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "FPR-09"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 3710
+   }
+  },
+  "513383": {
+   "area_ha": 43.0,
+   "cruza": [
+    {
+     "nombre": "Río Cauca",
+     "nivel": "cauca",
+     "km": 1.55,
+     "etiqueta": [
+      -76.752155,
+      2.546978
+     ]
+    }
+   ],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Río Hondo",
+    "nivel": "rio",
+    "m": 1210
+   },
+   "vocacion": [
+    {
+     "clase": "AGS",
+     "ha": 41.4,
+     "pct": 96.2
+    },
+    {
+     "clase": "ASP",
+     "ha": 1.6,
+     "pct": 3.8
+    }
+   ],
+   "pct_proteccion": 0.0,
+   "ha_proteccion": 0,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 31950
+   },
+   "distancia_casco_m": 13730,
+   "tramos_dentro": [
+    154
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "ASP-02",
+    "AGS-02"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 1320
+   }
+  },
+  "510254": {
+   "area_ha": 28.3,
+   "cruza": [
+    {
+     "nombre": "Río Cauca",
+     "nivel": "cauca",
+     "km": 0.12,
+     "etiqueta": [
+      -76.497379,
+      2.394496
+     ]
+    }
+   ],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Río Vinagre",
+    "nivel": "rio",
+    "m": 590
+   },
+   "vocacion": [
+    {
+     "clase": "FPR",
+     "ha": 22.3,
+     "pct": 78.7
+    },
+    {
+     "clase": "RI",
+     "ha": 6.0,
+     "pct": 21.3
+    }
+   ],
+   "pct_proteccion": 78.7,
+   "ha_proteccion": 22.3,
+   "pct_resguardo": 21.3,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 600
+   },
+   "distancia_casco_m": 10380,
+   "tramos_dentro": [
+    153
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "FPR-12",
+    "RI-15"
+   ],
+   "limite": {
+    "dentro_pct": 97.3,
+    "distancia_m": 0
+   }
+  },
+  "ti5-09401": {
+   "area_ha": 23.4,
+   "cruza": [],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Río Cauca",
+    "nivel": "cauca",
+    "m": 470
+   },
+   "vocacion": [
+    {
+     "clase": "ASP",
+     "ha": 23.4,
+     "pct": 100.0
+    }
+   ],
+   "pct_proteccion": 0.0,
+   "ha_proteccion": 0,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 27340
+   },
+   "distancia_casco_m": 8950,
+   "tramos_dentro": [],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "ASP-02"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 2060
+   }
+  },
+  "506073": {
+   "area_ha": 18.4,
+   "cruza": [
+    {
+     "nombre": "Río Cauca",
+     "nivel": "cauca",
+     "km": 0.15,
+     "etiqueta": [
+      -76.755864,
+      2.545943
+     ]
+    }
+   ],
+   "toca": [],
+   "mas_cercano": {
+    "nombre": "Río Hondo",
+    "nivel": "rio",
+    "m": 1180
+   },
+   "vocacion": [
+    {
+     "clase": "ASP",
+     "ha": 13.0,
+     "pct": 70.7
+    },
+    {
+     "clase": "AGS",
+     "ha": 5.4,
+     "pct": 29.3
+    }
+   ],
+   "pct_proteccion": 0.0,
+   "ha_proteccion": 0,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 32890
+   },
+   "distancia_casco_m": 14650,
+   "tramos_dentro": [
+    154
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "ASP-02",
+    "AGS-02"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 1310
+   }
+  },
+  "503648": {
+   "area_ha": 14.8,
+   "cruza": [
+    {
+     "nombre": "Río Cauca",
+     "nivel": "cauca",
+     "km": 0.53,
+     "etiqueta": [
+      -76.524229,
+      2.442789
+     ]
+    }
+   ],
+   "toca": [
+    "Río Las Piedras"
+   ],
+   "mas_cercano": {
+    "nombre": "Río Blanco",
+    "nivel": "rio",
+    "m": 2460
+   },
+   "vocacion": [
+    {
+     "clase": "FPR",
+     "ha": 9.8,
+     "pct": 66.5
+    },
+    {
+     "clase": "CRE",
+     "ha": 4.9,
+     "pct": 33.5
+    }
+   ],
+   "pct_proteccion": 100.0,
+   "ha_proteccion": 14.8,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 5720
+   },
+   "distancia_casco_m": 4240,
+   "tramos_dentro": [
+    123,
+    152
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "FPR-11",
+    "CRE-08"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 3600
+   }
+  },
+  "nhr-11131": {
+   "area_ha": 14.8,
+   "cruza": [],
+   "toca": [
+    "Río Cauca"
+   ],
+   "mas_cercano": {
+    "nombre": "Río Las Piedras",
+    "nivel": "rio",
+    "m": 40
+   },
+   "vocacion": [
+    {
+     "clase": "CRE",
+     "ha": 8.1,
+     "pct": 55.2
+    },
+    {
+     "clase": "FPR",
+     "ha": 3.7,
+     "pct": 25.4
+    },
+    {
+     "clase": "ASP",
+     "ha": 2.9,
+     "pct": 19.4
+    }
+   ],
+   "pct_proteccion": 80.6,
+   "ha_proteccion": 11.9,
+   "pct_resguardo": 0.0,
+   "reserva": {
+    "dentro": [],
+    "distancia_m": 6040
+   },
+   "distancia_casco_m": 4060,
+   "tramos_dentro": [
+    152
+   ],
+   "cauces_sin_nombre": 0,
+   "vocacion_partes": [
+    "ASP-07",
+    "FPR-11",
+    "CRE-08"
+   ],
+   "limite": {
+    "dentro_pct": 100.0,
+    "distancia_m": 3990
+   }
+  }
+ }
+}

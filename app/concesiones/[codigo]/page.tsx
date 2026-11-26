@@ -6,7 +6,10 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { concessions, ESTADO_BADGE } from '@/lib/mapa-data'
-import { MiniMapaCliente } from '@/components/concesiones/mini-mapa-cliente'
+import { superposicionDe } from '@/lib/sobre-que-esta'
+import { MapaFichaCliente } from '@/components/concesiones/mapa-ficha-cliente'
+import { SinPoligonoParaEvaluar, SobreQueEsta } from '@/components/concesiones/sobre-que-esta'
+import { territorioDe } from '@/lib/territorio-fichas'
 
 type Params = { codigo: string }
 
@@ -32,6 +35,11 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
   const { codigo } = await params
   const c = concessions.find((item) => item.id === codigo)
   if (!c) notFound()
+
+  // qué hay debajo del polígono (cálculo de la veeduría); null si no hay polígono publicado
+  const analisis = superposicionDe(c.id)
+  // cuenca, subcuenca y vereda del polígono (mismo cálculo)
+  const territorio = analisis ? territorioDe(c.id) : null
 
   return (
     <>
@@ -130,20 +138,28 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
                 ¿Dónde queda esta solicitud?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                El expediente en su color de estado, la red hídrica que puede
-                afectar y la ciudad como referencia de distancia. Toca el
-                polígono para el detalle; el mapa no atrapa el scroll.
+                El mapa muestra este polígono y todo lo que toca —suelo, cauces, cuenca, veredas y
+                Popayán—, cada capa con su color y completa. Pasa el cursor o toca una capa en la
+                lista para verla sola; con el botón del ojo la quitas o la devuelves.
               </p>
               <div className="mt-4">
-                <MiniMapaCliente
+                <MapaFichaCliente
                   codigo={c.id}
                   nombre={c.name}
                   hectareas={c.hectares}
                   estado={c.status}
                   center={c.position}
+                  analisis={analisis}
+                  territorio={territorio}
                 />
               </div>
             </section>
+
+            {analisis ? (
+              <SobreQueEsta analisis={analisis} territorio={territorio} />
+            ) : (
+              <SinPoligonoParaEvaluar />
+            )}
 
             <div className="mt-8 rounded-xl bg-paper p-5">
               <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft">

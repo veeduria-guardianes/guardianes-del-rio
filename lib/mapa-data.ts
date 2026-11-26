@@ -630,15 +630,5 @@ export const municipalities: Municipality[] = [
   { name: 'Timbío', center: [2.35, -76.68] },
 ]
 
-export const layerColors: Record<LayerId, string> = {
-  otorgados: ESTADO_COLOR['Título vigente'],
-  viabilizadas: ESTADO_COLOR.Viabilizada,
-  tramite: ESTADO_COLOR['Solicitud vigente'],
-  rios: '#7fb9e6',
-  acueductos: '#7fb9e6',
-  protegidas: '#7fb9e6', // azul agua: interés hídrico (antes verde, confundible)
-  reservas: '#6f9a1f',
-  zonificacion: '#366f77',
-}
-
-export const layerColorsReservas = '#9dc044'
+// Los colores de las capas viven en el registro único (lib/capas.ts):
+// aquí ya no se define ninguno.
