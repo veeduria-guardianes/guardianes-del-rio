@@ -29,7 +29,7 @@ export function SignupForm() {
         className="flex flex-col items-start gap-4 rounded-2xl border border-line bg-surface p-10 shadow-[0_1px_0_rgba(34,81,48,0.04)]"
       >
         <CircleCheck className="size-10 text-teal" strokeWidth={1.5} aria-hidden="true" />
-        <h2 className="text-3xl">Ya eres parte de la veeduría</h2>
+        <h2 className="text-3xl">Registro recibido</h2>
         <p className="max-w-md text-lg text-ink-soft">{state.message}</p>
       </div>
     )
@@ -46,8 +46,8 @@ export function SignupForm() {
       aria-describedby={state.status === 'error' ? 'form-error' : undefined}
       className="rounded-2xl border border-line bg-surface p-8 md:p-10"
     >
-      <h2 className="text-2xl">Tu registro</h2>
-      <p className="mt-1 text-ink-soft">Toma menos de un minuto.</p>
+      <h2 className="text-2xl">Registro</h2>
+      <p className="mt-1 text-ink-soft">Tarda menos de un minuto.</p>
 
       {state.status === 'error' && (
         <p
@@ -108,7 +108,7 @@ export function SignupForm() {
             type="text"
             inputMode="email"
             autoComplete="email"
-            placeholder="tucorreo@ejemplo.com o +57 300 000 0000"
+            placeholder="correo@ejemplo.com o +57 300 000 0000"
             required
             defaultValue={values.contacto}
             aria-invalid={Boolean(errors.contacto)}
@@ -119,7 +119,7 @@ export function SignupForm() {
         </div>
 
         <fieldset aria-describedby={describedBy('participacion')}>
-          <legend className="font-semibold text-forest">¿Cómo quieres participar?</legend>
+          <legend className="font-semibold text-forest">Forma de participar</legend>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {PARTICIPATION_OPTIONS.map((option) => (
               <label
@@ -145,7 +145,7 @@ export function SignupForm() {
 
         <div>
           <label htmlFor="motivo" className="font-semibold text-forest">
-            Cuéntanos por qué te importa el agua{' '}
+            Por qué importa el agua{' '}
             <span className="font-normal text-ink-soft">(opcional)</span>
           </label>
           <textarea
@@ -164,12 +164,12 @@ export function SignupForm() {
         disabled={pending}
         className="mt-8 inline-flex h-14 w-full items-center justify-center rounded-full bg-ember px-8 text-lg font-semibold text-surface transition-colors hover:bg-[#a83d0e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:opacity-70 sm:w-auto"
       >
-        {pending ? 'Enviando…' : 'Enviar mi registro'}
+        {pending ? 'Enviando…' : 'Enviar el registro'}
       </button>
 
       <p className="mt-4 flex items-center gap-2 text-sm text-ink-soft">
         <Lock className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-        Usamos tus datos solo para contactarte desde la veeduría. Nunca los compartimos.
+        La veeduría usa estos datos solo para contactar a quien se registra. Nunca los comparte.
       </p>
     </form>
   )

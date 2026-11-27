@@ -34,7 +34,7 @@ export function CtaBand() {
             href="/sumate"
             className="inline-flex h-13 shrink-0 items-center rounded-full bg-ember px-7 text-base font-semibold text-surface transition-colors hover:bg-[#a83d0e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
           >
-            Conviértete en guardián o guardiana
+            Ser guardián o guardiana del río
           </a>
         </div>
 

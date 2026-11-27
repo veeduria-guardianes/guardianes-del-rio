@@ -20,6 +20,9 @@ type Nivel = 'alto' | 'medio' | 'bajo'
 
 const nivelDe = (pct: number): Nivel => (pct >= 50 ? 'alto' : pct >= 20 ? 'medio' : 'bajo')
 
+/** «Río Molino» dicho en minúscula dentro de una frase: «al río Molino». */
+const rioEnFrase = (rio: string) => rio.replace(/^R[íi]o /, 'río ')
+
 /** El mismo traje en las fichas y en /cerca: verde bosque, ámbar y gris. */
 const TRAJE: Record<Nivel, string> = {
   alto: 'bg-forest text-surface',
@@ -59,7 +62,7 @@ export function BadgesDeCruce({ codigo }: { codigo: string }) {
         <Insignia nivel="bajo">
           <Waves className="mr-1.5 size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
           {c.rio_cuenca
-            ? `Drena al ${c.rio_cuenca}${c.cuenca_compartida > 1 ? ` — ${c.cuenca_compartida - 1} expediente${c.cuenca_compartida > 2 ? 's' : ''} más en esta cuenca` : ''}`
+            ? `Drena al ${rioEnFrase(c.rio_cuenca)}${c.cuenca_compartida > 1 ? ` — ${c.cuenca_compartida - 1} expediente${c.cuenca_compartida > 2 ? 's' : ''} más en esta cuenca` : ''}`
             : 'Llega al río Cauca'}
         </Insignia>
       </li>
@@ -78,7 +81,7 @@ export function LoQueDicenLosCruces({ codigo }: { codigo: string }) {
         Lo que dicen los cruces
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-        Cruzamos el polígono oficial de esta solicitud con la vocación del suelo (IGAC, 2009) y con
+        La veeduría cruza el polígono oficial de esta solicitud con la vocación del suelo (IGAC, 2009) y con
         la clasificación normativa de Popayán (POT, Acuerdo 006 de 2002). La vocación orienta; el
         POT decide.
       </p>
@@ -131,7 +134,7 @@ export function LoQueDicenLosCruces({ codigo }: { codigo: string }) {
             Cuenca
           </h3>
           <p className="mt-3">
-            <Insignia nivel="bajo">{c.rio_cuenca ? `Drena al ${c.rio_cuenca}` : 'Llega al río Cauca'}</Insignia>
+            <Insignia nivel="bajo">{c.rio_cuenca ? `Drena al ${rioEnFrase(c.rio_cuenca)}` : 'Llega al río Cauca'}</Insignia>
           </p>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
             {c.rio_cuenca
@@ -144,9 +147,9 @@ export function LoQueDicenLosCruces({ codigo }: { codigo: string }) {
       </ul>
 
       <p className="mt-3 text-xs leading-relaxed text-ink-soft">
-        Cálculo de la veeduría: shapefile de solicitudes de la ANM (corte 9-nov-2026) cruzado con la
-        Zonificación de Tierras del Cauca (IGAC, 2009) y con la capa de Interés Ambiental del POT del
-        SIG municipal. Porcentajes redondeados.
+        Cálculo de la veeduría: capa oficial de solicitudes de la ANM (corte 9-nov-2026) cruzada con la
+        Zonificación de Tierras del Cauca (IGAC, 2009) y con la capa de Interés Ambiental del POT en el
+        sistema de información geográfica municipal. Porcentajes redondeados.
       </p>
     </section>
   )

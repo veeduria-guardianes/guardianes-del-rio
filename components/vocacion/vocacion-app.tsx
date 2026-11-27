@@ -230,7 +230,7 @@ export function VocacionApp() {
           })}
         </MapaBase>
         <p className="border-t border-line bg-paper px-4 py-2.5 text-xs text-ink-soft">
-          Toca una capa arriba para pintarla o quitarla; pasa el cursor por las zonas para ver su clase.
+          Al tocar una capa arriba se pinta o se quita; al pasar el cursor por una zona se ve su clase.
           Cada familia de vocación tiene su color y su trama, los mismos de las fichas de cada solicitud.
           Azul: ríos y quebradas. Fuente: IGAC, Zonificación de Tierras 2009 (recorte municipal).
         </p>

@@ -15,9 +15,9 @@ const NOTICIAS = [
     slug: 'conformacion-veeduria',
     fecha: '2025-02-01',
     titulo:
-      'Nos constituimos: Veeduría Ambiental Guardianes y Guardianas de los Ríos',
+      'Constitución de la Veeduría Ambiental Guardianes y Guardianas de los Ríos',
     resumen:
-      'Comunidades del oriente de Popayán conformamos la veeduría bajo la Ley 850 de 2003 para vigilar las solicitudes mineras sobre las cuencas que abastecen a la ciudad.',
+      'Las comunidades del oriente de Popayán conformaron la veeduría bajo la Ley 850 de 2003 para vigilar las solicitudes mineras sobre las cuencas que abastecen a la ciudad.',
     categoria: 'Veeduría',
   },
   {

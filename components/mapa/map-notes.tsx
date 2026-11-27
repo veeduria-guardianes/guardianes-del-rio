@@ -9,12 +9,12 @@ const notes = [
   {
     icon: Database,
     title: 'De dónde salen los datos',
-    text: 'Solicitudes mineras: ANM, sistema AnnA Minería (consulta del 10 de octubre de 2026), según el mapa oficial elaborado en QGIS. Fuentes hídricas: AAPSA — Acueducto de Popayán, Fundación Procuenca Río Las Piedras y Enciclopedia Banrepcultural.',
+    text: 'Solicitudes mineras: ANM, sistema AnnA Minería (consulta del 10 de octubre de 2026), según su mapa oficial. Fuentes hídricas: AAPSA — Acueducto de Popayán, Fundación Procuenca Río Las Piedras y Enciclopedia Banrepcultural.',
   },
   {
     icon: CalendarClock,
     title: 'Última actualización',
-    text: 'Noviembre de 2026. Las posiciones siguen los polígonos del mapa oficial; al cargar la Celda Minera de la ANM pasaremos a las geometrías exactas.',
+    text: 'Noviembre de 2026. Los polígonos de las solicitudes son los de la capa oficial de la ANM del 9 de noviembre de 2026. Los 19 títulos vigentes se muestran por vereda, porque el catastro minero todavía no publica sus áreas.',
   },
 ]
 

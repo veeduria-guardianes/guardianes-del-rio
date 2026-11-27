@@ -130,9 +130,9 @@ export default function MapaTitulos() {
           </span>
         </span>
         <br />
-        Con título vigente según Corpocauca: {lista(veredasConTitulo)}. El catastro todavía no publica los
-        polígonos de los títulos: la vereda es su ubicación más precisa disponible. Pasa el cursor por cada
-        vereda.
+        Con título vigente según Corpocauca: {lista(veredasConTitulo)}. Los polígonos de los títulos todavía
+        no son públicos en el catastro minero: la vereda es su ubicación más precisa disponible. Cada vereda se
+        identifica al pasar el cursor por ella.
       </p>
     </div>
   )

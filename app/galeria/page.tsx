@@ -7,7 +7,7 @@ import { GaleriaApp } from '@/components/galeria/galeria-app'
 export const metadata: Metadata = {
   title: 'Galería · Guardianes y Guardianas del Río',
   description:
-    'Descarga stickers, láminas coleccionables y material para imprimir de la campaña por el agua de Popayán. Sin registro, sin datos: descarga libre con licencia CC BY-NC-ND.',
+    'Stickers, láminas coleccionables y material para imprimir de la campaña por el agua de Popayán. Sin registro, sin datos: descarga libre con licencia CC BY-NC-ND.',
 }
 
 export default function GaleriaPage() {
@@ -20,10 +20,10 @@ export default function GaleriaPage() {
             Material de campaña
           </p>
           <h1 className="mt-2 text-4xl md:text-5xl">
-            Galería: descarga, imprime y comparte
+            Galería para descargar, imprimir y compartir
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
-            El hub gráfico de la campaña: láminas informativas, la serie
+            El centro gráfico de la campaña: láminas informativas, la serie
             coleccionable de las especies que viven en las cuencas, stickers
             para WhatsApp y para imprimir. Todo libre, sin registro.
           </p>

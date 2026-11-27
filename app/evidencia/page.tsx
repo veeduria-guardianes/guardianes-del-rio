@@ -20,7 +20,7 @@ import { HelpTip } from '@/components/site/help-tip'
 export const metadata: Metadata = {
   title: 'La evidencia · Guardianes y Guardianas del Río',
   description:
-    'Base jurídica y técnica de la veeduría: los tres ejes del concepto jurídico, las normas aplicables, las sentencias que nos respaldan y los documentos descargables.',
+    'Base jurídica y técnica de la veeduría: los tres ejes del concepto jurídico, las normas aplicables, las sentencias que respaldan sus exigencias y los documentos descargables.',
 }
 
 const ejes = [
@@ -171,8 +171,9 @@ export default function EvidenciaPage() {
         <header className="mx-auto w-full max-w-[1200px] px-6 pb-8 pt-10 md:px-10">
           <h1 className="text-4xl md:text-5xl">La evidencia</h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
-            Todo lo que afirmamos tiene respaldo en normas, sentencias y datos oficiales.
-            Aquí está la base jurídica en lenguaje claro, y los documentos para citar.
+            Todas las afirmaciones de la veeduría tienen respaldo en normas, sentencias y
+            datos oficiales. Aquí está la base jurídica en lenguaje claro y los documentos
+            para citar.
           </p>
         </header>
 
@@ -196,7 +197,7 @@ export default function EvidenciaPage() {
             <section className="rounded-2xl border border-line bg-surface p-8">
               <h2 className="flex items-center gap-2 text-2xl">
                 <Gavel className="size-6 text-teal" strokeWidth={1.75} aria-hidden="true" />
-                Normas que aplicamos
+                Normas que respaldan las exigencias
               </h2>
               <ul className="mt-5 divide-y divide-line">
                 {normas.map(({ norma, arts }) => (
@@ -210,7 +211,7 @@ export default function EvidenciaPage() {
             <section className="rounded-2xl border border-line bg-surface p-8">
               <h2 className="flex items-center gap-2 text-2xl">
                 <Scale className="size-6 text-teal" strokeWidth={1.75} aria-hidden="true" />
-                Jurisprudencia que nos respalda
+                Jurisprudencia que respalda a la veeduría
               </h2>
               <ul className="mt-5 space-y-3">
                 {sentencias.map((s) => (
@@ -221,7 +222,7 @@ export default function EvidenciaPage() {
                 ))}
               </ul>
               <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-                <HelpTip termino="¿Cómo usar estas sentencias?">
+                <HelpTip termino="Cómo se usan estas sentencias">
                   Son decisiones de la Corte Constitucional que fijan límites a la actividad
                   minera frente al ambiente y el territorio. Sirven para sustentar derechos
                   de petición y observaciones a los trámites.
@@ -233,8 +234,8 @@ export default function EvidenciaPage() {
           <section id="descargables" className="mt-12 scroll-mt-4 rounded-2xl bg-mist p-8 md:p-10">
             <h2 className="text-3xl">Descargables</h2>
             <p className="mt-2 max-w-2xl text-ink-soft">
-              Comparte esta información: cada lámina lleva su fuente y la dirección del
-              sitio. Úsalas en tus grupos de WhatsApp, asambleas y clases.
+              Cada lámina lleva su fuente y la dirección del sitio, lista para compartir
+              en grupos de WhatsApp, asambleas y clases.
             </p>
             <ul className="mt-8 grid gap-6 md:grid-cols-2">
               {descargables.map(({ icon: Icon, titulo, texto, href, cta, tamano }) => (

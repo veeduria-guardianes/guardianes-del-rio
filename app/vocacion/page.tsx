@@ -25,8 +25,8 @@ export default function VocacionPage() {
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">
             Antes de que alguien pida minar aquí, el Estado colombiano ya estudió estos suelos.
             La <strong>Zonificación de Tierras del IGAC (2009)</strong> define para cada metro del
-            Cauca su vocación: qué puede ser sin destruirse. En este mapa la exploras{' '}
-            <strong>capa por capa</strong> — activa una, entérate de qué es, qué significa y qué
+            Cauca su vocación: qué puede ser sin destruirse. En este mapa la zonificación se explora{' '}
+            <strong>capa por capa</strong>: al activar una aparece qué es, qué significa y qué
             recomienda el propio IGAC. Sin saturación: una pregunta, una capa.
           </p>
           <p className="mt-4 inline-flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-forest px-6 py-4 text-surface">

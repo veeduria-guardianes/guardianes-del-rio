@@ -2,14 +2,14 @@ import Image from 'next/image'
 import { EyeOff, MapPinned, ShieldCheck } from 'lucide-react'
 
 const promises = [
-  { icon: ShieldCheck, text: 'Tus datos solo los usa la veeduría' },
-  { icon: EyeOff, text: 'Nunca publicamos información personal' },
-  { icon: MapPinned, text: 'Puedes participar en línea o en territorio' },
+  { icon: ShieldCheck, text: 'Los datos solo los usa la veeduría' },
+  { icon: EyeOff, text: 'La veeduría nunca publica información personal' },
+  { icon: MapPinned, text: 'Hay dos formas de participar: en línea o en territorio' },
 ]
 
 export function TrustPanel() {
   return (
-    <aside aria-label="Nuestro compromiso contigo" className="flex flex-col gap-8">
+    <aside aria-label="El compromiso de la veeduría" className="flex flex-col gap-8">
       <Image
         src="/images/manos-agua.webp"
         alt="Grabado de dos manos que sostienen agua"

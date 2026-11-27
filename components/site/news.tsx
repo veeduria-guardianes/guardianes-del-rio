@@ -14,7 +14,7 @@ const news = [
   },
   {
     category: 'Incidencia',
-    title: 'Radicamos derecho de petición ante la ANM por las solicitudes mineras del Pisojé',
+    title: 'La veeduría radicó un derecho de petición ante la ANM por las solicitudes mineras del Pisojé',
   },
   {
     category: 'Comunidad',

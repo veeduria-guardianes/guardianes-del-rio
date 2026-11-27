@@ -9,7 +9,7 @@ import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { cifrasVeeduria, concessions, titulosVigentes, ESTADO_BADGE } from '@/lib/mapa-data'
 
 export const metadata: Metadata = {
-  title: 'Concesiones bajo vigilancia · Guardianes y Guardianas del Río',
+  title: 'Pretensiones mineras bajo vigilancia · Guardianes y Guardianas del Río',
   description:
     'Fichas de los títulos y solicitudes mineras que la veeduría sigue en Popayán: expedientes viabilizados y en trámite sobre los ríos Cauca, Las Piedras, Molino y Pisojé.',
 }
@@ -27,13 +27,12 @@ export default function ConcesionesPage() {
       <SiteHeader />
       <main id="contenido" className="bg-paper pb-20 md:pb-28">
         <header className="mx-auto w-full max-w-[1200px] px-6 pb-8 pt-10 md:px-10">
-          <h1 className="text-4xl md:text-5xl">Concesiones bajo vigilancia</h1>
+          <h1 className="text-4xl md:text-5xl">Pretensiones mineras bajo vigilancia</h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
-            Cada ficha reúne lo que sabemos de un expediente minero: titular, área,
-            veredas, ríos que pueden afectarse y su estado ante la ANM. Hoy seguimos{' '}
-            {concessions.length} expedientes con datos verificados; el inventario completo
-            de {cifrasVeeduria.titulosVigentes} títulos y {cifrasVeeduria.solicitudesTramite}{' '}
-            solicitudes se carga por fases.
+            Cada ficha reúne lo que la veeduría ha verificado de un expediente minero: titular, área,
+            veredas, ríos que pueden afectarse y su estado ante la ANM. Hoy hay{' '}
+            {concessions.length} expedientes con ficha y datos verificados; el inventario completo del municipio suma {cifrasVeeduria.titulosVigentes} títulos y {cifrasVeeduria.solicitudesTramite}{' '}
+            solicitudes.
           </p>
           <p className="mt-2 text-sm text-ink-soft">
             Fuente: {cifrasVeeduria.fuente}.
@@ -102,10 +101,11 @@ export default function ConcesionesPage() {
           </ul>
 
           <p className="mt-10 rounded-2xl border border-line bg-mist p-5 text-sm leading-relaxed text-forest">
-            <strong>Nota metodológica:</strong> las posiciones del mapa son aproximadas,
-            centradas en las veredas de cada expediente, mientras la veeduría carga los
-            polígonos oficiales de la ANM (Celda Minera). Los datos de titular, área,
-            mineral y estado provienen de la ANM (AnnA Minería) y del Acta de
+            <strong>Nota metodológica:</strong> las solicitudes se dibujan con su polígono
+            oficial, el de la capa de solicitudes de la ANM del 9 de noviembre de 2026, salvo
+            la 504153, que esa capa todavía no incluye. Los 19 títulos vigentes se ubican
+            por vereda, porque el catastro minero todavía no publica sus áreas. Los datos de
+            titular, área, mineral y estado provienen de la ANM (AnnA Minería) y del Acta de
             Concertación N.° 001 del 25 de marzo de 2025.
           </p>
         </div>
@@ -205,8 +205,8 @@ export default function ConcesionesPage() {
         <section aria-labelledby="lecturas" className="mx-auto mt-16 w-full max-w-[1200px] px-6 pb-8 md:px-10">
           <h2 id="lecturas" className="text-3xl">Lecturas del inventario</h2>
           <p className="mt-2 max-w-3xl text-ink-soft">
-            Lo que se ve al cruzar los 19 títulos con las 11 solicitudes que
-            seguimos — hechos verificables en el propio catastro del acta.
+            Lo que se ve al cruzar los 19 títulos con las 11 solicitudes que constan
+            en el acta — hechos verificables en su propio catastro.
           </p>
           <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <li className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-6">

@@ -8,9 +8,9 @@ import { adherirPacto, type EstadoPacto } from '@/app/pacto/actions'
 
 const estadoInicial: EstadoPacto = { status: 'idle' }
 
-const MENSAJE_WHATSAPP = `El agua de Popayán está en la mira: hay solicitudes mineras sobre las cuencas que nos abastecen.
-Yo ya sumé mi nombre al Pacto Ciudadano por el Agua.
-Súmate tú también, toma un minuto 👉 ${SITIO_DOMINIO}/pacto`
+const MENSAJE_WHATSAPP = `El agua de Popayán está en la mira: hay solicitudes mineras sobre las cuencas que abastecen a la ciudad.
+El Pacto Ciudadano por el Agua reúne firmas para exigir que se respete la ley.
+Firmar toma un minuto 👉 ${SITIO_DOMINIO}/pacto`
 
 export function PactoForm() {
   const [estado, accion, pendiente] = useActionState(adherirPacto, estadoInicial)
@@ -30,7 +30,7 @@ export function PactoForm() {
         </span>
         <h2 className="mt-5 text-3xl">¡Gracias{estado.nombre ? `, ${estado.nombre}` : ''}!</h2>
         <p className="mt-2 text-lg text-ink-soft">
-          Tu nombre se suma a la protección del Pisojé y el Molino.
+          El nombre se suma a la protección del Pisojé y el Molino.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <a
@@ -47,7 +47,7 @@ export function PactoForm() {
             className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-2 border-teal px-6 font-semibold text-teal transition-colors hover:bg-teal hover:text-surface"
           >
             {copiado ? <Check className="size-5" aria-hidden="true" /> : <Copy className="size-5" aria-hidden="true" />}
-            {copiado ? '¡Copiado!' : 'Copiar para tu grupo de WhatsApp'}
+            {copiado ? '¡Copiado!' : 'Copiar el mensaje para WhatsApp'}
           </button>
         </div>
         <p className="mx-auto mt-6 max-w-md whitespace-pre-line rounded-xl bg-paper p-4 text-left text-sm italic leading-relaxed text-ink-soft">
@@ -66,8 +66,8 @@ export function PactoForm() {
 
   return (
     <form action={accion} noValidate className="rounded-2xl border border-line bg-surface p-8 md:p-10">
-      <h2 className="text-2xl">Quiero proteger mi agua</h2>
-      <p className="mt-1 text-ink-soft">Toma menos de un minuto. Solo 3 datos.</p>
+      <h2 className="text-2xl">Firmar el Pacto</h2>
+      <p className="mt-1 text-ink-soft">Tarda menos de un minuto. Solo 3 datos.</p>
 
       {estado.status === 'error' && estado.mensaje && (
         <p role="alert" className="mt-6 rounded-lg bg-peach/30 px-4 py-3 text-sm font-medium text-forest">
@@ -90,7 +90,7 @@ export function PactoForm() {
             aria-describedby={errores.correo ? 'err-correo' : undefined} className={campo} />
           {errores.correo && <p id="err-correo" className="mt-1.5 text-sm font-medium text-[#b84a12]">{errores.correo}</p>}
           <p className="mt-1.5 text-xs text-ink-soft">
-            Lo protegemos con cifrado: nunca se guarda ni se publica tal cual.{' '}
+            El correo se protege con cifrado: nunca se guarda ni se publica tal cual.{' '}
             <Link href="/privacidad" className="font-semibold text-teal underline-offset-2 hover:underline">
               Ver política
             </Link>
@@ -111,12 +111,12 @@ export function PactoForm() {
         disabled={pendiente}
         className="mt-8 inline-flex h-14 w-full items-center justify-center rounded-full bg-ember px-8 text-lg font-semibold text-surface transition-colors hover:bg-[#a83d0e] disabled:opacity-70 sm:w-auto"
       >
-        {pendiente ? 'Sumando tu nombre…' : 'Quiero proteger mi agua'}
+        {pendiente ? 'Sumando la firma…' : 'Firmar el Pacto'}
       </button>
 
       <p className="mt-4 flex items-center gap-2 text-sm text-ink-soft">
         <Lock className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-        Sin cookies, sin rastreadores. Tu correo se guarda cifrado (SHA-256) y tu
+        Sin cookies, sin rastreadores. El correo se guarda cifrado (SHA-256) y el
         nombre solo se cuenta en el total público.
       </p>
     </form>

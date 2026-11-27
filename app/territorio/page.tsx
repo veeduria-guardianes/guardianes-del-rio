@@ -24,13 +24,13 @@ export default function TerritorioPage() {
       <main id="contenido" className="bg-paper pb-20 md:pb-28">
         <header className="mx-auto w-full max-w-[1200px] px-6 pb-6 pt-10 md:px-10">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
-            El territorio que defendemos
+            El territorio que la veeduría defiende
           </p>
           <h1 className="mt-2 text-4xl md:text-5xl">Fichas de ríos, áreas hídricas, reservas y acueductos</h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
             Cada ficha explica qué es, por qué importa y qué lo amenaza. La
-            ubicación de los acueductos está generalizada por seguridad: nunca
-            publicamos puntos exactos de bocatomas.
+            ubicación de los acueductos está generalizada por seguridad: la veeduría
+            nunca publica puntos exactos de bocatomas.
           </p>
         </header>
 

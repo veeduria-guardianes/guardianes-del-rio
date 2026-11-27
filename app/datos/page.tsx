@@ -168,10 +168,10 @@ export default function DatosPage() {
           {/* ── Concentración ── */}
           <section aria-labelledby="concentracion" className={SECCION} data-seccion="concentracion">
             <h2 id="concentracion" className="text-3xl">
-              ¿En manos de quién?
+              En manos de pocos titulares
             </h2>
             <p className="datos-intro mt-2 max-w-3xl leading-relaxed text-ink-soft">
-              Tres hechos del propio catastro. No señalamos a nadie: preguntamos.
+              Tres hechos del propio catastro. No son una acusación: es lo que dicen los registros.
             </p>
             <ul className="mt-8 grid gap-5 md:grid-cols-3">
               {CONCENTRACION.map((c) => (
@@ -219,7 +219,7 @@ export default function DatosPage() {
                   Los doce indicadores
                 </h2>
                 <p className="datos-intro mt-2 max-w-3xl leading-relaxed text-ink-soft">
-                  El tablero completo, para citarlo. «En verificación» quiere decir que aún estamos
+                  El tablero completo, para citarlo. «En verificación» quiere decir que la veeduría sigue
                   confirmando el dato con la fuente.
                 </p>
               </div>
@@ -265,7 +265,7 @@ export default function DatosPage() {
             </Link>
             <Link href="/exigimos" className={BOTON_SECUNDARIO}>
               <Megaphone className="size-5" aria-hidden="true" />
-              Esto es lo que exigimos
+              Lo que exige la veeduría
             </Link>
           </section>
         </div>

@@ -1,23 +1,18 @@
 /**
  * Contacto oficial de la veeduría — ÚNICO lugar donde cambiar los enlaces.
  *
- * CONFIGURACIÓN (variables de entorno, ver .env.example):
- *  - NEXT_PUBLIC_WHATSAPP_CANAL: enlace del Canal institucional de WhatsApp
- *    (https://chat.whatsapp.com/…). NUNCA un número personal.
- *    Mientras esté vacío, el botón flotante enlaza a /redes con
- *    «Canal próximamente» y los CTAS contextuales degradan a /sumate.
- *  - NEXT_PUBLIC_WHATSAPP_NUM: número wa.me del canal (57XXXXXXXXXX) — SOLO
- *    si el canal lo permite, para poder prellenar textos contextuales
- *    (ej. reportes). wa.me soporta ?text=; los enlaces de canal no.
- *
- * PENDIENTE (comité de comunicaciones): crear el Canal institucional y
- * pegar el enlace en la variable de entorno en Vercel. Con eso el botón
- * flotante pasa de «próximamente» a «únete al canal» automáticamente.
+ *  - CANAL_WHATSAPP: el canal oficial de WhatsApp («SOMOS EL RIO: Popayán
+ *    defiende el Agua»). Es un canal público de anuncios: nunca un número
+ *    personal. La variable de entorno NEXT_PUBLIC_WHATSAPP_CANAL, si se
+ *    define, tiene prioridad (por si el canal cambia de dirección).
+ *  - NUM_WHATSAPP (opcional, NEXT_PUBLIC_WHATSAPP_NUM): número wa.me SOLO si el
+ *    equipo decide recibir mensajes, para prellenar textos (por ejemplo,
+ *    reportes). wa.me admite ?text=; los enlaces de canal no.
  */
 
-/** Enlace del canal institucional (vacío = aún no existe). */
+/** Canal oficial de WhatsApp de la veeduría: «SOMOS EL RIO: Popayán defiende el Agua». */
 export const CANAL_WHATSAPP: string | null =
-  process.env.NEXT_PUBLIC_WHATSAPP_CANAL?.trim() || null
+  process.env.NEXT_PUBLIC_WHATSAPP_CANAL?.trim() || 'https://whatsapp.com/channel/0029VbDrpAnGU3BGJmzL9913'
 
 /** Número wa.me para mensajes prellenados (vacío = sin prellenado). */
 export const NUM_WHATSAPP: string | null =
@@ -46,11 +41,11 @@ export const CANALES_OFICIALES = [
     estado: 'verificado' as const,
   },
   {
-    nombre: 'Canal de WhatsApp «Guardianes del agua»',
+    nombre: 'Canal de WhatsApp «SOMOS EL RIO: Popayán defiende el Agua»',
     href: CANAL_WHATSAPP ?? '/redes',
     detalle: CANAL_WHATSAPP
       ? 'Canal institucional de anuncios y alertas'
-      : 'En creación — lo anunciaremos por Facebook',
+      : 'Todavía no abierto — la veeduría lo anunciará por su página de Facebook',
     estado: CANAL_WHATSAPP ? ('verificado' as const) : ('proximo' as const),
   },
 ]

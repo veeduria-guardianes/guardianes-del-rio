@@ -38,7 +38,7 @@ export function Hero() {
               href="/cerca"
               className="inline-flex h-13 items-center rounded-full bg-surface px-7 text-base font-bold text-ember transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
             >
-              📍 ¿Qué tan cerca está la minería de TI?
+              📍 Ver qué tan cerca está la minería
             </a>
             <a
               href="/mapa"
@@ -50,7 +50,7 @@ export function Hero() {
               href="/sumate"
               className="inline-flex h-13 items-center rounded-full border-2 border-surface px-7 text-base font-semibold text-surface transition-colors hover:bg-surface hover:text-teal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
             >
-              Conviértete en guardián o guardiana
+              Ser guardián o guardiana del río
             </Link>
           </div>
         </div>

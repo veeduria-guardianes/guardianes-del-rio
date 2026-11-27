@@ -88,12 +88,12 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
             {r.dentro ? (
               <>
                 <br />
-                <b>⚠ Estás dentro de esta área</b>
+                <b>⚠ La ubicación elegida está dentro de esta área</b>
               </>
             ) : (
               <>
                 <br />
-                A {r.distanciaKm.toFixed(1).replace('.', ',')} km de ti, hacia el <b>{r.cardinal}</b>
+                A {r.distanciaKm.toFixed(1).replace('.', ',')} km de la ubicación elegida, hacia el <b>{r.cardinal}</b>
               </>
             )}
           </Tooltip>
@@ -114,7 +114,7 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
           <Tooltip direction="top" offset={[0, -34]}>
             <b>{r.nombre}</b> — {r.estado}
             <br />
-            {r.dentro ? '⚠ Estás dentro' : `${km(r.distanciaKm)} km hacia el ${r.cardinal}`}
+            {r.dentro ? '⚠ La ubicación elegida está dentro' : `${km(r.distanciaKm)} km hacia el ${r.cardinal}`}
           </Tooltip>
         </Marker>
       ))}
@@ -124,7 +124,7 @@ export default function CercaMap({ usuario, resultados }: CercaMapProps) {
         radius={9}
         pathOptions={{ color: CAPA_DE.ubicacion.oscuro, weight: 3, fillColor: CAPA_DE.ubicacion.color, fillOpacity: 1 }}
       >
-        <Tooltip direction="top" offset={[0, -10]}>Tú estás aquí</Tooltip>
+        <Tooltip direction="top" offset={[0, -10]}>Ubicación elegida</Tooltip>
       </CircleMarker>
     </MapaBase>
   )

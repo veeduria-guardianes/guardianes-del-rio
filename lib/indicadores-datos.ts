@@ -57,7 +57,7 @@ export const INDICADORES: Indicador[] = [
   {
     indicador: 'Viviendas rurales servidas por acueductos comunitarios',
     cifra: '7.053 en 12 acueductos',
-    fuente: 'SIASAR (RAR CRC)',
+    fuente: 'SIASAR, información suministrada por Corpocauca',
     estado: 'en verificación',
   },
   {
@@ -87,7 +87,7 @@ export const INDICADORES: Indicador[] = [
   {
     indicador: 'Reserva Forestal Central dentro de Popayán',
     cifra: '≈2.219 ha',
-    fuente: 'Res. 1922/2013 (medición propia)',
+    fuente: 'Res. 1922/2013 (medición de la veeduría)',
     estado: 'verificado',
   },
   {
@@ -228,7 +228,7 @@ export const CONCENTRACION = [
   {
     cifra: '3 títulos',
     titulo: 'a nombre del propio municipio',
-    texto: 'SK8-09161, SJ4-14401 y SIP-15281 figuran a nombre de la Alcaldía de Popayán. ¿En qué estado están y qué dependencia los administra?',
+    texto: 'SK8-09161, SJ4-14401 y SIP-15281 figuran a nombre de la Alcaldía de Popayán. Su estado actual y la dependencia que los administra siguen en verificación.',
     fuente: 'Catastro de títulos del Acta 001/2025',
   },
 ]

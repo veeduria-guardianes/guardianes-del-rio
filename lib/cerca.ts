@@ -267,11 +267,11 @@ export function cuencaDel(cuenca: string): string {
 /** Texto compartible (el formato ES el mensaje). */
 export function textoCompartir(r: ResultadoCerca): string {
   if (r.dentro) {
-    return `¡Estás DENTRO del área de la solicitud minera ${r.nombre} (${ha(r.hectareas)} ha, ${cuencaDel(r.cuenca).toLowerCase()})! Mira qué tan cerca está de ti 👇 ${SITIO_DOMINIO}/cerca`
+    return `¡Esta ubicación está DENTRO del área de la solicitud minera ${r.nombre} (${ha(r.hectareas)} ha, ${cuencaDel(r.cuenca).toLowerCase()})! La distancia de cada casa: 👇 ${SITIO_DOMINIO}/cerca`
   }
-  return `A ${km(r.distanciaKm)} km hacia el ${r.cardinal} de mi casa hay una solicitud minera sobre la cuenca que abastece a Popayán. Mira la tuya 👇 ${SITIO_DOMINIO}/cerca`
+  return `A ${km(r.distanciaKm)} km hacia el ${r.cardinal} de esta ubicación hay una solicitud minera sobre la cuenca que abastece a Popayán. La distancia de cada casa: 👇 ${SITIO_DOMINIO}/cerca`
 }
 
 export const NOTA_METODOLOGICA =
-  'Distancia en línea recta al borde del polígono (aproximado según el área del expediente ANM). Tiempos estimados con velocidades urbanas promedio (carro 30 km/h, bus 18 km/h). No es la distancia real por vías.'
+  'Distancia en línea recta al borde del polígono oficial de cada solicitud (capa de la ANM del 9 de noviembre de 2026); si esa capa no está disponible, el cálculo usa una figura aproximada de la misma área. Tiempos estimados con velocidades urbanas promedio (carro 30 km/h, bus 18 km/h). No es la distancia real por vías.'
 export const FUENTE = 'Fuente: ANM y Acta de Concertación 001 de 2025 · Mapa © OpenStreetMap'

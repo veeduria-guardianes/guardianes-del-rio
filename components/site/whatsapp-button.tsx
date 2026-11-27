@@ -12,8 +12,8 @@ import { CANAL_WHATSAPP, NUM_WHATSAPP } from '@/lib/contacto'
 export function WhatsAppButton() {
   const href = CANAL_WHATSAPP ?? '/redes'
   const etiqueta = CANAL_WHATSAPP
-    ? 'Únete al Canal de los Guardianes del agua'
-    : 'Canal de WhatsApp próximamente'
+    ? 'Canal de WhatsApp «SOMOS EL RIO: Popayán defiende el Agua»'
+    : 'Canales oficiales de la veeduría'
   const externo = Boolean(CANAL_WHATSAPP)
 
   return (
@@ -30,7 +30,7 @@ export function WhatsAppButton() {
         </svg>
       </span>
       <span className="hidden max-w-0 overflow-hidden text-sm font-semibold whitespace-nowrap transition-all group-hover:max-w-48 group-focus-visible:max-w-48 md:block">
-        {CANAL_WHATSAPP ? 'Únete al canal' : 'Canal próximamente'}
+        {CANAL_WHATSAPP ? 'Unirse al canal' : 'Canales oficiales'}
       </span>
       {!CANAL_WHATSAPP && (
         <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-peach text-[10px] font-bold text-forest">

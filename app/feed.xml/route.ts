@@ -13,16 +13,16 @@ export async function GET(): Promise<Response> {
       date: new Date(n.fecha),
     })),
     {
-      title: '¿Qué tan cerca está la minería de ti?',
+      title: 'Qué tan cerca está la minería',
       description:
-        'Descubre a cuántos kilómetros de tu casa hay solicitudes mineras sobre las cuencas que abastecen a Popayán.',
+        'La distancia en kilómetros desde cualquier punto de Popayán hasta las solicitudes mineras sobre las cuencas que abastecen a la ciudad.',
       url: `${base}/cerca`,
       date: new Date('2026-11-01'),
     },
     {
       title: 'Pacto Ciudadano por el Agua',
       description:
-        'Suma tu nombre: exijamos que se respete la ley sobre el Pisojé y el Molino.',
+        'Firmar el Pacto Ciudadano por el Agua es exigir que se respete la ley sobre el Pisojé y el Molino.',
       url: `${base}/pacto`,
       date: new Date('2026-11-01'),
     },

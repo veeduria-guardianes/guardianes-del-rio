@@ -5,14 +5,14 @@ import { FACEBOOK } from '@/lib/contacto'
 
 const menu = [
   { href: '/mapa', label: 'Mapa del Agua' },
-  { href: '/concesiones', label: 'Concesiones' },
+  { href: '/concesiones', label: 'Pretensiones mineras' },
   { href: '/evidencia', label: 'La evidencia' },
-  { href: '/exigimos', label: 'Lo que exigimos' },
+  { href: '/exigimos', label: 'Lo que exige la veeduría' },
   { href: '/pacto', label: 'Pacto por el Agua' },
   { href: '/galeria', label: 'Galería' },
   { href: '/#noticias', label: 'Noticias' },
-  { href: '/quienes-somos', label: '¿Quiénes somos?' },
-  { href: '/sumate', label: 'Súmate' },
+  { href: '/quienes-somos', label: 'Quién es la veeduría' },
+  { href: '/sumate', label: 'Participar' },
 ]
 
 // Canales oficiales + páginas de transparencia (ver /redes).
@@ -50,7 +50,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="text-sm">
-          <p className="text-surface/75">Escríbenos</p>
+          <p className="text-surface/75">Correo de la veeduría</p>
           {/* TODO: correo real de la veeduría */}
           <a
             href="mailto:veeduriaguardianesdelriocauca@gmail.com"
@@ -58,7 +58,7 @@ export function SiteFooter() {
           >
             veeduriaguardianesdelriocauca@gmail.com
           </a>
-          <p className="mt-5 text-surface/75">Síguenos y verifica</p>
+          <p className="mt-5 text-surface/75">Redes y privacidad</p>
           <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-2">
             {redes.map((red) => (
               <li key={red.label}>

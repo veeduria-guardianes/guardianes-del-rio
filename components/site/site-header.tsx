@@ -10,12 +10,12 @@ const navItems = [
   { href: '/mapa', label: 'Mapa del Agua' },
   { href: '/vocacion', label: 'Vocación del suelo' },
   { href: '/datos', label: 'El agua en cifras' },
-  { href: '/concesiones', label: 'Concesiones' },
+  { href: '/concesiones', label: 'Pretensiones mineras' },
   { href: '/evidencia', label: 'La evidencia' },
-  { href: '/exigimos', label: 'Lo que exigimos' },
+  { href: '/exigimos', label: 'Lo que exige la veeduría' },
   { href: '/galeria', label: 'Galería' },
   { href: '/#noticias', label: 'Noticias' },
-  { href: '/quienes-somos', label: '¿Quiénes somos?' },
+  { href: '/quienes-somos', label: 'Quién es la veeduría' },
 ]
 
 export function SiteHeader() {
@@ -67,7 +67,7 @@ export function SiteHeader() {
             href="/sumate"
             className="inline-flex h-11 items-center rounded-full bg-ember px-6 text-[15px] font-semibold text-surface transition-colors hover:bg-[#a83d0e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
           >
-            Súmate
+            Participar
           </Link>
 
           {/* Menú móvil: hamburguesa visible por debajo de lg */}

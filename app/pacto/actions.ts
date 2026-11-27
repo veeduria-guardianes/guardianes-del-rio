@@ -30,13 +30,13 @@ export async function adherirPacto(
   const barrio = String(formData.get('barrio') ?? '').trim().slice(0, 120)
 
   const errores: Partial<Record<'nombre' | 'correo' | 'barrio', string>> = {}
-  if (nombre.length < 3) errores.nombre = 'Escribe tu nombre completo.'
-  if (!EMAIL_RE.test(correo)) errores.correo = 'Escribe un correo válido.'
-  if (barrio.length < 2) errores.barrio = 'Dinos tu barrio o vereda.'
+  if (nombre.length < 3) errores.nombre = 'Falta el nombre completo.'
+  if (!EMAIL_RE.test(correo)) errores.correo = 'El correo no es válido.'
+  if (barrio.length < 2) errores.barrio = 'Falta el barrio o la vereda.'
   if (Object.keys(errores).length > 0) {
     return {
       status: 'error',
-      mensaje: 'Revisa los campos marcados.',
+      mensaje: 'Faltan datos en los campos marcados.',
       errores,
       valores: { nombre, correo, barrio },
     }
@@ -49,7 +49,7 @@ export async function adherirPacto(
       return {
         status: 'error',
         mensaje:
-          'No pudimos registrar tu adhesión ahora. Intenta de nuevo en unos minutos.',
+          'La firma no se pudo registrar ahora. Se puede intentar de nuevo en unos minutos.',
         valores: { nombre, correo, barrio },
       }
     }

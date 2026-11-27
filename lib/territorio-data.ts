@@ -39,7 +39,7 @@ export const fichasTerritorio: FichaTerritorio[] = [
       'Sujeto de derechos desde 2019: la justicia ordenó protegerlo, conservarlo y restaurarlo',
     cuenca: 'Cauca',
     porQueImporta:
-      'El Cauca es el segundo río más grande de Colombia y la columna vertebral del agua del suroccidente del país. En 2019, el Tribunal Superior de Medellín lo declaró —junto con su cuenca y todos sus afluentes— entidad sujeto de derechos a la protección, la conservación, el mantenimiento y la restauración. La ley ya no lo trata como un recurso de uso libre: es un sujeto cuya salud debe defenderse por mandato judicial. Los tres ríos que vigilamos en Popayán —Las Piedras, Molino y Pisojé— desembocan en él: lo que les pase a ellos, le pasa al Cauca.',
+      'El Cauca es el segundo río más grande de Colombia y la columna vertebral del agua del suroccidente del país. En 2019, el Tribunal Superior de Medellín lo declaró —junto con su cuenca y todos sus afluentes— entidad sujeto de derechos a la protección, la conservación, el mantenimiento y la restauración. La ley ya no lo trata como un recurso de uso libre: es un sujeto cuya salud debe defenderse por mandato judicial. Los tres ríos que la veeduría vigila en Popayán —Las Piedras, Molino y Pisojé— desembocan en él: lo que les pase a ellos, le pasa al Cauca.',
     protege:
       'El agua del suroccidente colombiano y, en Popayán, la reserva hídrica que recibe de sus afluentes.',
     fuente:
@@ -77,7 +77,7 @@ export const fichasTerritorio: FichaTerritorio[] = [
       'El Pisojé es la fuente alterna del sistema Tablazo —el que abastece a Popayán— cuando baja el caudal en época seca. Sobre su subcuenca hay 5 expedientes mineros, incluida la solicitud de 9.277 ha para bauxita (JIT-10451), la más grande del municipio. Si su agua se degrada, la ciudad pierde su plan B y las familias de Santa Bárbara y El Sendero pierden su fuente directa.',
     protege:
       'El agua de consumo de las veredas de su cuenca y la reserva alterna de la ciudad.',
-    fuente: 'ANM — shapefile de solicitudes (9-nov-2026) · geometría: OpenStreetMap',
+    fuente: 'ANM — catastro de solicitudes (9-nov-2026) · geometría: OpenStreetMap',
     center: [2.45, -76.53],
   },
   {
@@ -91,7 +91,7 @@ export const fichasTerritorio: FichaTerritorio[] = [
       'Su subcuenca está catalogada como área de especial interés hídrico y zona de recarga del acueducto. Sobre ella caen las solicitudes LDL-08441 y PJV-12071. Es fuente directa del acueducto veredal de Las Piedras (~260 familias) y una de las fuentes del sistema de la ciudad.',
     protege:
       'El agua de consumo de las familias del corregimiento y las zonas de recarga hídrica.',
-    fuente: 'ANM — shapefile de solicitudes (9-nov-2026) · geometría: OpenStreetMap',
+    fuente: 'ANM — catastro de solicitudes (9-nov-2026) · geometría: OpenStreetMap',
     center: [2.442, -76.492],
   },
   {

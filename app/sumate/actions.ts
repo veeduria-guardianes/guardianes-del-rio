@@ -18,19 +18,19 @@ export async function submitSignup(_prev: SignupState, formData: FormData): Prom
   const motivo = clean(formData.get('motivo'), 1000)
 
   const fieldErrors: SignupState['fieldErrors'] = {}
-  if (nombre.length < 2) fieldErrors.nombre = 'Escribe tu nombre.'
-  if (municipio.length < 2) fieldErrors.municipio = 'Dinos tu municipio o vereda.'
+  if (nombre.length < 2) fieldErrors.nombre = 'Falta el nombre.'
+  if (municipio.length < 2) fieldErrors.municipio = 'Falta el municipio o la vereda.'
   if (!EMAIL_RE.test(contacto) && !PHONE_RE.test(contacto)) {
-    fieldErrors.contacto = 'Escribe un correo o un número de WhatsApp válido.'
+    fieldErrors.contacto = 'El correo o el número de WhatsApp no es válido.'
   }
   if (!VALID_PARTICIPATION.includes(participacion)) {
-    fieldErrors.participacion = 'Elige una forma de participar.'
+    fieldErrors.participacion = 'Falta elegir la forma de participar.'
   }
 
   if (Object.keys(fieldErrors).length > 0) {
     return {
       status: 'error',
-      message: 'Revisa los campos marcados.',
+      message: 'Faltan datos en los campos marcados.',
       fieldErrors,
       values: { nombre, municipio, contacto, participacion, motivo },
     }
@@ -38,6 +38,6 @@ export async function submitSignup(_prev: SignupState, formData: FormData): Prom
 
   return {
     status: 'success',
-    message: `Gracias, ${nombre.split(' ')[0]}. Te escribiremos pronto para contarte cómo empezar.`,
+    message: `Gracias, ${nombre.split(' ')[0]}. La veeduría escribirá pronto para explicar cómo empezar.`,
   }
 }

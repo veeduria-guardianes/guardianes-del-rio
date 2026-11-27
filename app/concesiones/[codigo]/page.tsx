@@ -52,7 +52,7 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
             className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-teal underline-offset-4 hover:underline"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Todas las concesiones
+            Todas las pretensiones mineras
           </Link>
 
           <article className="mt-6 rounded-2xl border border-line bg-surface p-8 md:p-10">
@@ -144,12 +144,12 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
 
             <section aria-labelledby="donde-queda" className="mt-10">
               <h2 id="donde-queda" className="text-2xl">
-                ¿Dónde queda esta solicitud?
+                Dónde queda esta solicitud
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                 El mapa muestra este polígono y todo lo que toca —suelo, cauces, cuenca, veredas y
-                Popayán—, cada capa con su color y completa. Pasa el cursor o toca una capa en la
-                lista para verla sola; con el botón del ojo la quitas o la devuelves.
+                Popayán—, cada capa con su color y completa. Al pasar el cursor o tocar una capa en la
+                lista se ve sola; con el botón del ojo se quita o se devuelve.
               </p>
               <div className="mt-4">
                 <MapaFichaCliente
@@ -199,7 +199,7 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
           </article>
 
           <p className="mt-6 text-sm leading-relaxed text-ink-soft">
-            Si encuentras un error en estos datos, escríbenos:{' '}
+            Para reportar un error en estos datos, el correo de la veeduría es:{' '}
             <a
               href="mailto:veeduriaguardianesdelriocauca@gmail.com"
               className="font-semibold text-teal underline-offset-4 hover:underline"

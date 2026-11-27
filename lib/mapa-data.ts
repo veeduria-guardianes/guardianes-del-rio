@@ -123,8 +123,8 @@ export const cifrasVeeduria = {
  * titulares «únicamente los del ANM 2026-11-09».
  */
 const NOTA_TITULAR_KJS =
-  'Titular según el shapefile de solicitudes de la ANM del 9 de noviembre de 2026 (código 42211). ' +
-  'La presentación de octubre de 2026 lo registra con otro nombre: verificación en curso.'
+  'Titular según el catastro de solicitudes de la ANM del 9 de noviembre de 2026 (código 42211). ' +
+  'La presentación de octubre de 2026 lo registra con otro nombre: la diferencia sigue en verificación.'
 
 export const concessions: Concession[] = [
   {
@@ -330,7 +330,7 @@ export const concessions: Concession[] = [
     position: [2.632, -76.7595],
     summary:
       'LA MÁS GRANDE DE TODAS: 9.277 hectáreas para extraer BAUXITA (aluminio) entre Popayán, Cajibío, El Tambo y Morales. Clasificación: Gran Minería. Está activa según la ANM.',
-    fuente: 'ANM shapefile 9-nov-2026 · solicitud activa',
+    fuente: 'ANM, catastro de solicitudes (9-nov-2026) · solicitud activa',
   },
   {
     id: 'kjs-15061',
@@ -348,7 +348,7 @@ export const concessions: Concession[] = [
     position: [2.542, -76.6575],
     summary:
       'Hermana de KJS-15091 (mismo titular): 2.098 ha adicionales para ORO Y PLATINO al noroccidente. Entre las dos suman más de 4.100 ha del mismo solicitante sobre la cuenca alta del Cauca.',
-    fuente: 'ANM shapefile 9-nov-2026 · solicitud activa',
+    fuente: 'ANM, catastro de solicitudes (9-nov-2026) · solicitud activa',
   },
   {
     id: 'ti5-09401',
@@ -365,7 +365,7 @@ export const concessions: Concession[] = [
     position: [2.503, -76.722],
     summary:
       'Solicitud de 23,4 ha para recebo de la empresa Reforestadora Andina S.A. (reforestación con minería de materiales).',
-    fuente: 'ANM shapefile 9-nov-2026 · solicitud activa',
+    fuente: 'ANM, catastro de solicitudes (9-nov-2026) · solicitud activa',
   },
   {
     id: '510254',
@@ -382,7 +382,7 @@ export const concessions: Concession[] = [
     position: [2.3935, -76.5005],
     summary:
       'Solicitud de CONCESIÓN DIFERENCIAL (modalidad especial) de 28,3 ha para rocas volcánicas y recebo, al sur del municipio.',
-    fuente: 'ANM shapefile 9-nov-2026 · solicitud activa',
+    fuente: 'ANM, catastro de solicitudes (9-nov-2026) · solicitud activa',
   },
   {
     id: '513383',
@@ -398,8 +398,8 @@ export const concessions: Concession[] = [
     rivers: ['Cauca'],
     position: [2.543, -76.7505],
     summary:
-      'Solicitud RADICADA EN SEPTIEMBRE DE 2026 — la más reciente del shapefile: 43,2 ha para materiales de construcción al noroccidente. También aparece como titular del título vigente AJD-121 (10 ha).',
-    fuente: 'ANM shapefile 9-nov-2026 · solicitud activa',
+      'Solicitud RADICADA EN SEPTIEMBRE DE 2026 — la más reciente del catastro de solicitudes: 43,2 ha para materiales de construcción al noroccidente. También aparece como titular del título vigente AJD-121 (10 ha).',
+    fuente: 'ANM, catastro de solicitudes (9-nov-2026) · solicitud activa',
   },
   {
     id: '506073',
@@ -416,7 +416,7 @@ export const concessions: Concession[] = [
     position: [2.5435, -76.7555],
     summary:
       'Solicitud de 18,5 ha para materiales de construcción de la empresa CONCREINSA S.A.S. al noroccidente.',
-    fuente: 'ANM shapefile 9-nov-2026 · solicitud activa',
+    fuente: 'ANM, catastro de solicitudes (9-nov-2026) · solicitud activa',
   },
   {
     id: 'nhr-11131',
@@ -433,7 +433,7 @@ export const concessions: Concession[] = [
     position: [2.4495, -76.523],
     summary:
       'Solicitud de LEGALIZACIÓN (modalidad para minería informal preexistente) de 14,8 ha. Mencionada en el concepto jurídico de la veeduría. No está activa según la ANM.',
-    fuente: 'ANM shapefile 9-nov-2026 · solicitud NO activa',
+    fuente: 'ANM, catastro de solicitudes (9-nov-2026) · solicitud NO activa',
   },
 ]
 

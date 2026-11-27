@@ -49,7 +49,7 @@ export function ListaDeCapas({ filas, ocultas, fija, sobrevolada, onFijar, onSob
 
   return (
     <div role="group" aria-label="Capas de este polígono" onKeyDown={teclas} ref={contenedor} className="border-t border-line">
-      <p className="sr-only">Usa las flechas arriba y abajo para recorrer las capas y Escape para volver a verlas todas.</p>
+      <p className="sr-only">Con las flechas arriba y abajo se recorren las capas; con Escape vuelven a verse todas.</p>
       {TEMAS.map((tema) => {
         const delTema = filas.filter((f) => f.tema === tema.id)
         if (delTema.length === 0) return null

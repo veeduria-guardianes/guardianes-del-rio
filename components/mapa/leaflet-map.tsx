@@ -227,9 +227,9 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
                 {s.properties.area_km2.toLocaleString('es-CO')} km² de ciudad
                 <br />
                 <span style={{ fontSize: '0.85em' }}>
-                  Fuente: IGAC — sectores censales urbanos disueltos. La
-                  división oficial en 9 comunas se integrará cuando
-                  Planeación la publique.
+                  Fuente: IGAC — sectores censales urbanos agrupados. La
+                  división oficial en 9 comunas aparecerá cuando
+                  Planeación Municipal la haga pública.
                 </span>
               </Tooltip>
             </Polygon>
@@ -353,7 +353,7 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
                     <span style={{ fontSize: '0.85em', color: capa.oscuro }}>{fam.titulo}</span>
                     <br />
                     <span style={{ fontSize: '0.8em' }}>
-                      Vocación según IGAC, Zonificación 2009 · activa «Cauca completo» para el departamento
+                      Vocación según IGAC, Zonificación 2009 · con «Cauca completo» activa se ve todo el departamento
                     </span>
                   </Tooltip>
                 </Polygon>

@@ -27,10 +27,10 @@ export function AguaTenueSection() {
         </span>
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
-            ¿De dónde viene tu agua?
+            De dónde viene el agua de Popayán
           </p>
           <h2 id="agua-tenue-title" className="mt-2 text-3xl md:text-4xl">
-            El agua que sale de tu llave nace donde hoy piden minar.
+            El agua que sale de las llaves de Popayán nace donde hoy piden minar.
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-ink-soft">
             Las subcuencas del Molino-Pubús y del Pisojé abastecen a Popayán: el
@@ -43,9 +43,9 @@ export function AguaTenueSection() {
           href="/mapa"
           className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border-2 border-teal px-6 font-semibold text-teal transition-colors hover:bg-teal hover:text-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
         >
-          Haz el recorrido
+          Ver el recorrido
           <ArrowRight className="size-4" aria-hidden="true" />
-          <span className="sr-only">: descubre de dónde viene el agua de Popayán</span>
+          <span className="sr-only">: el origen del agua de Popayán, paso a paso</span>
         </Link>
       </div>
     </section>
@@ -66,7 +66,7 @@ export function AguaFuerteSection() {
             El mapa del agua
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-            Cruzamos las solicitudes mineras con los cuatro ríos que abastecen a
+            La veeduría cruza las solicitudes mineras con los cuatro ríos que abastecen a
             Popayán —<strong className="text-forest">Cauca, Las Piedras, Molino
             y Pisojé</strong>, con su cauce real— para que cualquiera pueda ver
             dónde está el riesgo sobre el agua que bebe la ciudad.
@@ -102,7 +102,7 @@ export function AguaFuerteSection() {
             </div>
             <p className="mt-2 text-xs text-ink-soft">
               Fuente: ANM, sistema AnnA Minería — consulta del 10 de octubre de
-              2026 · elaboración propia en QGIS.
+              2026 · elaboración de la veeduría.
             </p>
           </figcaption>
         </figure>
@@ -135,7 +135,7 @@ export function MapaVocacionSection() {
           <p className="mt-3 text-base leading-relaxed text-forest">
             El Estado ya estudió estos suelos:{' '}
             <strong>0 hectáreas del Cauca con vocación minera</strong> y un{' '}
-            <strong>61%</strong> de protección. Explóralo capa por capa.
+            <strong>61%</strong> de protección. Cada capa se puede explorar por separado.
           </p>
           <Link
             href="/vocacion"

@@ -1,7 +1,7 @@
 {
  "calculado": "2026-11-26",
  "metodo": {
-  "poligono": "shapefile de solicitudes de la ANM, corte 9 de noviembre de 2026",
+  "poligono": "capa oficial de solicitudes de la ANM, corte 9 de noviembre de 2026",
   "proyeccion": "MAGNA-SIRGAS / Colombia Oeste (EPSG:3115), áreas y distancias en metros",
   "umbral_atraviesa_m": 100.0,
   "umbral_toca_m": 1.0

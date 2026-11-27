@@ -44,7 +44,7 @@ const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[]
     label: 'Ríos con minería en su cuenca',
     icon: Waves,
     porQue:
-      'Los 4 ríos que abastecen a Popayán tienen títulos o solicitudes mineras radicadas sobre sus subcuencas. El Pisojé lleva 5 expedientes y Las Piedras 2 (ANM, shapefile nov-2026). Las quebradas menores aparecen al acercar el mapa.',
+      'Los 4 ríos que abastecen a Popayán tienen títulos o solicitudes mineras radicadas sobre sus subcuencas. El Pisojé lleva 5 expedientes y Las Piedras 2 (ANM, catastro minero, nov-2026). Las quebradas menores aparecen al acercar el mapa.',
   },
   {
     id: 'viabilizadas',
@@ -72,7 +72,7 @@ const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[]
     label: 'Acueductos y captaciones',
     icon: Droplets,
     porQue:
-      'Sistemas que abastecen de agua a las comunidades. Ubicación generalizada por seguridad: nunca publicamos puntos exactos de bocatomas.',
+      'Sistemas que abastecen de agua a las comunidades. Ubicación generalizada por seguridad: la veeduría nunca publica puntos exactos de bocatomas.',
   },
   {
     id: 'protegidas',
@@ -93,7 +93,7 @@ const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[]
     label: 'Zonificación IGAC — Cauca completo (2,7 MB)',
     icon: Trees,
     porQue:
-      'La vocación del suelo de Popayán ya se ve pintada siempre (tonos suaves). Este interruptor añade TODO el departamento: el 61% del Cauca tiene vocación de protección; 0 hectáreas de vocación minera. Escala departamental, no sustituye el POT.',
+      'La vocación del suelo de Popayán ya se ve pintada siempre (tonos suaves). Esta opción añade todo el departamento: el 61% del Cauca tiene vocación de protección; 0 hectáreas de vocación minera. Escala departamental, no sustituye el POT.',
   },
   {
     id: 'pot',
@@ -232,8 +232,8 @@ export function ControlPanel({ activeLayers, onToggle, onGoTo }: ControlPanelPro
       <fieldset>
         <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
           <HelpTip termino="Capas">
-            Activa o desactiva la información que ves sobre el mapa. Cada capa es un tipo
-            de dato: minero, hídrico o de protección.
+            Información que se muestra sobre el mapa. Cada capa es un tipo de dato:
+            minero, hídrico o de protección.
           </HelpTip>
         </legend>
         <ul className="flex flex-col gap-2">
@@ -258,13 +258,13 @@ export function ControlPanel({ activeLayers, onToggle, onGoTo }: ControlPanelPro
           ))}
         </ul>
         <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-xs leading-relaxed text-ink-soft">
-          La geometría de las 17 solicitudes es el shapefile oficial de la
-          ANM (9-nov-2026). Los 19 títulos vigentes se agregan cuando el
-          catastro publique sus polígonos. Las reservas forestales, el
+          La geometría de las 17 solicitudes es la capa oficial de la
+          ANM (9-nov-2026). Los 19 títulos vigentes aparecerán en el mapa cuando el
+          catastro minero haga públicos sus polígonos. Las reservas forestales, el
           límite municipal y la zonificación son capas oficiales del IGAC.
           La zonificación de tierras es un estudio de vocación a escala
           departamental (2009): no sustituye el POT. Las capas del POT
-          (Acuerdo 006 de 2002) salen del SIG municipal.
+          (Acuerdo 006 de 2002) salen del sistema de información geográfica municipal.
         </p>
       </fieldset>
 

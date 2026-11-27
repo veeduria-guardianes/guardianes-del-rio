@@ -1,8 +1,8 @@
 export const PARTICIPATION_OPTIONS = [
-  { value: 'difundir', label: 'Difundir', hint: 'Comparto información con mi comunidad' },
-  { value: 'voluntariado', label: 'Voluntariado', hint: 'Acompaño recorridos y asambleas' },
-  { value: 'juridico', label: 'Apoyo jurídico', hint: 'Aporto conocimiento legal o técnico' },
-  { value: 'donacion', label: 'Donación', hint: 'Ayudo a sostener la veeduría' },
+  { value: 'difundir', label: 'Difundir', hint: 'Compartir información con la comunidad' },
+  { value: 'voluntariado', label: 'Voluntariado', hint: 'Acompañar recorridos y asambleas' },
+  { value: 'juridico', label: 'Apoyo jurídico', hint: 'Aportar conocimiento legal o técnico' },
+  { value: 'donacion', label: 'Donación', hint: 'Ayudar a sostener la veeduría' },
 ] as const
 
 export type Participation = (typeof PARTICIPATION_OPTIONS)[number]['value']

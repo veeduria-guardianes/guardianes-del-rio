@@ -109,12 +109,12 @@ export function SobreQueEsta({ analisis, territorio }: { analisis: Superposicion
   return (
     <section aria-labelledby="sobre-que-esta" className="mt-10">
       <h2 id="sobre-que-esta" className="text-2xl">
-        ¿Sobre qué está este polígono?
+        Sobre qué está este polígono
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-        Cruzamos el polígono oficial del expediente con las capas del territorio —el suelo, la red
-        hídrica, la cuenca, la Reserva Forestal y las veredas— para ver qué hay debajo. Va en el
-        mismo orden que la lista de capas del mapa. Esto es lo que sale.
+        La veeduría cruza el polígono oficial del expediente con las capas del territorio —el suelo, la
+        red hídrica, la cuenca, la Reserva Forestal y las veredas— para ver qué hay debajo. El texto
+        sigue el mismo orden de la lista de capas del mapa. Esto es lo que arroja el cruce.
         <Cita id="veeduria" numeradas={numeradas} />
       </p>
 
@@ -284,7 +284,7 @@ export function SobreQueEsta({ analisis, territorio }: { analisis: Superposicion
             })}
             {toca.length > 0 && (
               <li>
-                Toca el borde con <strong>{primeraMayus(enLista(toca))}</strong> (menos de{' '}
+                Toca el borde con <strong>{enLista(toca)}</strong> (menos de{' '}
                 {METODO_CRUCES.umbralAtraviesaM} metros dentro del área).
                 <Cita id="osm" numeradas={numeradas} />
                 {toca.map((n) =>
@@ -477,7 +477,7 @@ export function SinPoligonoParaEvaluar() {
   return (
     <section aria-labelledby="sin-poligono" className="mt-10">
       <h2 id="sin-poligono" className="text-2xl">
-        ¿Sobre qué está este polígono?
+        Sobre qué está este polígono
       </h2>
       <p className="mt-3 rounded-xl bg-paper px-4 py-3 text-sm leading-relaxed text-forest">
         La capa de solicitudes de la ANM del 9 de noviembre de 2026 no trae el polígono de este

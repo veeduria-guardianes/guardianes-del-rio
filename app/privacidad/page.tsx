@@ -8,34 +8,34 @@ import { EMAIL } from '@/lib/contacto'
 export const metadata: Metadata = {
   title: 'Privacidad · Guardianes y Guardianas del Río',
   description:
-    'Qué datos guardamos, cómo los protegemos y cómo ejercer tu derecho al olvido. Sin cookies, sin rastreadores, sin venta de datos.',
+    'Qué datos guarda la veeduría, cómo los protege y cómo ejercer el derecho al olvido. Sin cookies, sin rastreadores, sin venta de datos.',
   robots: { index: true },
 }
 
 const bloques = [
   {
     icono: Eye,
-    titulo: 'Qué guardamos',
+    titulo: 'Qué se guarda',
     texto:
-      'Solo lo mínimo: tu nombre, barrio o vereda y el correo cifrado cuando firmas el Pacto Ciudadano por el Agua; y los reportes que decides enviarnos voluntariamente. Nada más.',
+      'Solo lo mínimo: el nombre, el barrio o vereda y el correo cifrado cuando una persona firma el Pacto Ciudadano por el Agua; y los reportes que se envían de manera voluntaria. Nada más.',
   },
   {
     icono: Lock,
-    titulo: 'Cómo lo protegemos',
+    titulo: 'Cómo se protege',
     texto:
-      'El correo nunca se guarda tal cual: se cifra con sal aleatoria y SHA-256 antes de salir del servidor. No vendemos ni cedemos datos, no usamos publicidad ni rastreadores — puedes comprobarlo con cualquier escáner de rastreadores: nos da cero.',
+      'El correo nunca se guarda tal cual: se cifra con sal aleatoria y SHA-256 antes de salir del servidor. La veeduría no vende ni cede datos y no usa publicidad ni rastreadores — cualquier escáner de rastreadores da cero.',
   },
   {
     icono: Trash2,
     titulo: 'Derecho al olvido',
     texto:
-      'Escríbenos al canal oficial y borramos todos tus datos en máximo 15 días hábiles (Ley 1581 de 2012). No hacemos preguntas: pides, se borra.',
+      'Con una solicitud al correo oficial, la veeduría borra todos los datos en máximo 15 días hábiles (Ley 1581 de 2012). Sin preguntas: se pide, se borra.',
   },
   {
     icono: ShieldCheck,
     titulo: 'Quién responde',
     texto:
-      'Responsable del tratamiento y canal de datos (habeas data): la Veeduría Ambiental Guardianes y Guardianas de los Ríos, a través de su correo oficial.',
+      'Responsable del tratamiento y canal de datos (habeas data): la Veeduría Ambiental Guardianes y Guardianas de los Ríos Cauca, Las Piedras, Molino y Pisojé, a través de su correo oficial.',
   },
 ]
 
@@ -48,10 +48,10 @@ export default function PrivacidadPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
             Transparencia
           </p>
-          <h1 className="mt-2 text-4xl md:text-5xl">Tu privacidad, en claro</h1>
+          <h1 className="mt-2 text-4xl md:text-5xl">La privacidad, en claro</h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
-            Una sola pantalla, sin letra pequeña. Cómo tratamos los pocos datos
-            que nos confías.
+            Una sola pantalla, sin letra pequeña. Cómo trata la veeduría los pocos datos
+            que recibe.
           </p>
         </header>
 
@@ -69,12 +69,12 @@ export default function PrivacidadPage() {
           </ul>
 
           <section className="mt-8 rounded-2xl border-2 border-teal/30 bg-mist p-6 md:p-8">
-            <h2 className="text-2xl">La ubicación de «¿Qué tan cerca está?»</h2>
+            <h2 className="text-2xl">La ubicación en «Qué tan cerca está la minería»</h2>
             <p className="mt-3 leading-relaxed text-forest">
-              Cuando usas la página de proximidad, tu ubicación se calcula{' '}
-              <strong>solo dentro de tu navegador</strong>: nunca se guarda, nunca
-              se envía a ningún servidor, nunca se registra. Puedes verificarlo en
-              la pestaña de red de tu navegador mientras la usas.
+              En la página de proximidad, la ubicación se calcula{' '}
+              <strong>solo dentro del navegador</strong>: nunca se guarda, nunca
+              se envía a ningún servidor, nunca se registra. Se puede comprobar en
+              la pestaña de red del navegador mientras se usa.
             </p>
           </section>
 
@@ -87,7 +87,7 @@ export default function PrivacidadPage() {
               {EMAIL}
             </a>
             <p className="mt-3 text-sm text-ink-soft">
-              Escríbenos para ejercer acceso, corrección o borrado de tus datos.
+              Para ejercer acceso, corrección o borrado de los datos, este es el canal.
             </p>
           </section>
         </div>

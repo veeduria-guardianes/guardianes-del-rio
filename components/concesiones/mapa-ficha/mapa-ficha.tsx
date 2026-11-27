@@ -483,7 +483,7 @@ export default function MapaFicha({ codigo, nombre, hectareas, estado, center, a
           </>
         ) : (
           <span className="text-ink-soft">
-            {vista === 'todo' ? 'Todo lo que toca este polígono, cada capa con su color. Pasa el cursor o toca una capa en la lista para verla sola.' : `Solo las capas de ${temasConCapas.find((t) => t.id === vista)?.nombre.toLowerCase()}. Pasa el cursor o toca una capa para encenderla.`}
+            {vista === 'todo' ? 'Todo lo que toca este polígono, cada capa con su color. Al pasar el cursor o tocar una capa en la lista se ve sola.' : `Solo las capas de ${temasConCapas.find((t) => t.id === vista)?.nombre.toLowerCase()}. Al pasar el cursor o tocar una capa se enciende.`}
           </span>
         )}
       </p>

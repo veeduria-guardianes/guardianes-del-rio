@@ -19,7 +19,7 @@ export function Concessions() {
       <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="concesiones-title" className="text-4xl md:text-5xl">
-            Concesiones bajo vigilancia
+            Pretensiones mineras bajo vigilancia
           </h2>
           <Link
             href="/concesiones"

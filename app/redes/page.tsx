@@ -9,7 +9,7 @@ import { CANALES_OFICIALES, EMAIL } from '@/lib/contacto'
 export const metadata: Metadata = {
   title: 'Canales oficiales · Guardianes y Guardianas del Río',
   description:
-    'Lista verificable de los canales oficiales de la veeduría. Si recibes mensajes desde otro lado, no somos nosotros.',
+    'Lista verificable de los canales oficiales de la veeduría. Un mensaje que venga de cualquier otro lado no es de la veeduría.',
 }
 
 export default function RedesPage() {
@@ -19,13 +19,13 @@ export default function RedesPage() {
       <main id="contenido" className="bg-paper pb-20 md:pb-28">
         <header className="mx-auto w-full max-w-[900px] px-6 pb-6 pt-10 md:px-10">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
-            Verifica antes de creer
+            Verificar antes de creer
           </p>
           <h1 className="mt-2 text-4xl md:text-5xl">Canales oficiales de la veeduría</h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
-            Estos son los únicos perfiles y canales que usamos. Esta página es
-            la referencia permanente: compártela cuando alguien dude de un
-            mensaje que dice venir de nosotros.
+            Estos son los únicos perfiles y canales de la veeduría. Esta página es
+            la referencia permanente para comprobar un mensaje que dice venir
+            de la veeduría.
           </p>
         </header>
 
@@ -51,7 +51,7 @@ export default function RedesPage() {
                   </a>
                 ) : (
                   <span className="rounded-full bg-peach/40 px-4 py-1.5 text-sm font-semibold text-forest">
-                    {c.estado === 'proximo' ? 'En creación' : 'Interno'}
+                    {c.estado === 'proximo' ? 'Todavía no abierto' : 'Uso interno de la veeduría'}
                   </span>
                 )}
               </li>
@@ -76,17 +76,17 @@ export default function RedesPage() {
           <section className="mt-10 rounded-2xl border-2 border-ember/50 bg-surface p-6 md:p-8" role="alert">
             <h2 className="flex items-center gap-2 text-2xl text-forest">
               <ShieldAlert className="size-6 text-ember" strokeWidth={1.75} aria-hidden="true" />
-              Si recibes un mensaje «nuestro» desde otro lado, no somos nosotros
+              Un mensaje que dice venir de la veeduría desde otra cuenta no es de la veeduría
             </h2>
             <p className="mt-3 leading-relaxed text-ink-soft">
-              Nuestra única comunicación es a través de los canales listados
-              arriba. Si alguien te escribe por WhatsApp, Facebook o cualquier
-              red <strong>desde una cuenta que no está aquí</strong>, es una
-              suplantación: no compartas datos, no hagas clic en enlaces y
-              repórtalo al canal oficial.
+              La veeduría se comunica únicamente por los canales listados
+              arriba. Un mensaje por WhatsApp, Facebook o cualquier
+              red <strong>desde una cuenta que no está aquí</strong> es una
+              suplantación: no se comparten datos, no se abren sus enlaces y
+              se reporta al correo oficial.
             </p>
             <p className="mt-3 text-sm font-medium text-teal">
-              Verifica siempre en esta página: {SITIO_DOMINIO}/redes
+              La referencia permanente está en esta página: {SITIO_DOMINIO}/redes
             </p>
           </section>
         </div>

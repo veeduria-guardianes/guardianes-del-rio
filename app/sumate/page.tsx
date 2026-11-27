@@ -7,9 +7,9 @@ import { TrustPanel } from '@/components/sumate/trust-panel'
 import { OtherWays } from '@/components/sumate/other-ways'
 
 export const metadata: Metadata = {
-  title: 'Súmate · Guardianes y Guardianas del Río',
+  title: 'Participar · Guardianes y Guardianas del Río',
   description:
-    'Regístrate en la veeduría ciudadana del río Cauca en Popayán: difunde, haz voluntariado, apoya jurídicamente o dona.',
+    'Formulario para hacer parte de la veeduría ciudadana del río Cauca en Popayán: difundir, hacer voluntariado, aportar conocimiento jurídico o donar.',
 }
 
 export default function SumatePage() {
@@ -19,7 +19,7 @@ export default function SumatePage() {
       <main id="contenido">
         <header className="bg-paper">
           <div className="mx-auto w-full max-w-[1200px] px-6 pt-10 pb-6 md:px-10">
-            <h1 className="text-4xl md:text-5xl">Súmate a la defensa del agua</h1>
+            <h1 className="text-4xl md:text-5xl">Participar en la defensa del agua</h1>
             <p className="mt-3 max-w-2xl text-lg text-ink-soft">
               Cada persona que se informa y participa hace más fuerte la veeduría.
             </p>

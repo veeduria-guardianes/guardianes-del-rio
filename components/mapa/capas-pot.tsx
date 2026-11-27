@@ -73,7 +73,7 @@ export function CapasPot({ prefijo, planos, datos }: Props) {
               <Tooltip sticky>
                 <b>POT — {clase}</b>
                 <br />
-                Sin clasificación de uso en la capa del SIG municipal.
+                Sin clasificación de uso en la capa oficial del municipio.
                 <br />
                 {pie}
               </Tooltip>

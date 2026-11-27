@@ -98,7 +98,7 @@ export function MapExplorer() {
 
         {!selected && tourStep === null && (
           <p className="pointer-events-none absolute bottom-6 left-1/2 z-[500] -translate-x-1/2 rounded-full bg-forest/90 px-4 py-2 text-center text-sm text-surface shadow-md">
-            Toca una banderita para ver el expediente minero
+            Cada banderita abre un expediente minero
           </p>
         )}
         {selected && (

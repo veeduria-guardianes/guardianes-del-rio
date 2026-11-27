@@ -6,20 +6,20 @@ import { cifrasVeeduria } from '@/lib/mapa-data'
 /** Escenas del recorrido guiado: texto + centro del mapa + zoom. */
 export const tourSteps = [
   {
-    title: '¿De dónde viene el agua de Popayán?',
-    text: `Los ríos gruesos del mapa son los cuatro que abastecen a Popayán y tienen minería radicada sobre su cuenca: Cauca, Las Piedras, Molino y Pisojé. El Pisojé (subcuenca de 1.885 hectáreas) es la fuente alterna del sistema Tablazo cuando baja el caudal en época seca. Toca un río para abrir su ficha.`,
+    title: 'De dónde viene el agua de Popayán',
+    text: `Los ríos gruesos del mapa son los cuatro que abastecen a Popayán y tienen minería radicada sobre su cuenca: Cauca, Las Piedras, Molino y Pisojé. El Pisojé (subcuenca de 1.885 hectáreas) es la fuente alterna del sistema Tablazo cuando baja el caudal en época seca. Al tocar un río se abre su ficha.`,
     center: [2.44, -76.55] as [number, number],
     zoom: 12,
   },
   {
     title: 'La presión minera sobre la cuenca',
-    text: `Cada banderita es un expediente minero: naranja = viabilizada por la ANM, ámbar = en evaluación. Hoy hay ${cifrasVeeduria.titulosVigentes} títulos vigentes y ${cifrasVeeduria.solicitudesTramite} solicitudes en trámite (ANM, shapefile del 9 de noviembre de 2026).`,
+    text: `Cada banderita es un expediente minero: naranja = viabilizada por la ANM, ámbar = en evaluación. Hoy hay ${cifrasVeeduria.titulosVigentes} títulos vigentes y ${cifrasVeeduria.solicitudesTramite} solicitudes en trámite (ANM, catastro minero del 9 de noviembre de 2026).`,
     center: [2.46, -76.56] as [number, number],
     zoom: 11,
   },
   {
     title: 'El hallazgo: 53% de traslape',
-    text: `La solicitud LBJ-11441 (57,9 ha, veredas El Sendero y El Hogar) se traslapa en un ${cifrasVeeduria.traslapeLBJ}% con las áreas que la Alcaldía y el Acueducto de Popayán reconocen como de interés para el recurso hídrico. Toca su banderita naranja para ver la ficha del expediente.`,
+    text: `La solicitud LBJ-11441 (57,9 ha, veredas El Sendero y El Hogar) se traslapa en un ${cifrasVeeduria.traslapeLBJ}% con las áreas que la Alcaldía y el Acueducto de Popayán reconocen como de interés para el recurso hídrico. Su banderita naranja abre la ficha del expediente.`,
     center: [2.4495, -76.5505] as [number, number],
     zoom: 13,
   },
@@ -30,8 +30,8 @@ export const tourSteps = [
     zoom: 13,
   },
   {
-    title: 'Explora libremente',
-    text: 'Activa y desactiva capas, busca tu vereda o municipio. Toca un río para su ficha, una banderita para el expediente minero, un pin azul para el acueducto de tu vereda o el área azul para conocer por qué la protegen.',
+    title: 'Recorrido libre',
+    text: 'Desde aquí las capas se activan y desactivan a voluntad, y el buscador encuentra cualquier vereda o municipio. Al tocar un río se abre su ficha; una banderita, el expediente minero; un pin azul, el acueducto de esa vereda; y el área azul, el motivo por el que se protege.',
     center: [2.45, -76.56] as [number, number],
     zoom: 12,
   },

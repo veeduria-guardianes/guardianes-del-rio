@@ -93,11 +93,11 @@ export default async function FichaTerritorioPage({
 
           <section aria-labelledby="donde-queda-ficha" className="mt-6">
             <h2 id="donde-queda-ficha" className="text-2xl">
-              ¿Dónde queda?
+              Dónde queda
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               Con la red hídrica y el casco urbano de Popayán como referencia:
-              así ves si queda lejos o cerca de la ciudad. La brújula orienta.
+              así se ve si queda lejos o cerca de la ciudad. La brújula orienta.
             </p>
             <div className="mt-4">
               <MapaFichaCliente ficha={ficha} />
@@ -131,7 +131,7 @@ export default async function FichaTerritorioPage({
               </ul>
               <p className="mt-4 text-xs leading-relaxed text-ink-soft">
                 Cada afirmación de esta ficha se apoya en documentos oficiales.
-                Si un enlace no funciona, repórtalo al canal de la veeduría.
+                Si un enlace no funciona, el aviso va al correo de la veeduría.
               </p>
             </section>
           )}
@@ -154,7 +154,7 @@ export default async function FichaTerritorioPage({
 
           <p className="mt-6 flex items-center gap-2 text-sm text-ink-soft">
             <Lock className="size-4" aria-hidden="true" />
-            Ubicación generalizada por seguridad: nunca publicamos puntos exactos
+            Ubicación generalizada por seguridad: la veeduría nunca publica puntos exactos
             de bocatomas o instalaciones. Fuente: {ficha.fuente}.
           </p>
 

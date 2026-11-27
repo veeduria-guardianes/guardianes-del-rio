@@ -69,7 +69,7 @@ async function generarPng(r: ResultadoCerca, nombreUbicacion: string) {
   ctx.fillStyle = 'rgba(255,253,248,0.85)'
   ctx.fillText('Veeduría ciudadana · Popayán', 220, 138)
   ctx.font = '24px sans-serif'
-  ctx.fillText('¿A CUÁNTO ESTÁS?', 220, 182)
+  ctx.fillText('A CUÁNTO ESTÁ LA MINERÍA', 220, 182)
 
   // distancia protagonista
   ctx.fillStyle = FOREST
@@ -110,16 +110,16 @@ async function generarPng(r: ResultadoCerca, nombreUbicacion: string) {
   ctx.textAlign = 'center'
   ctx.fillStyle = TEAL
   ctx.font = 'bold 46px sans-serif'
-  ctx.fillText('El agua de tu casa', W / 2, 1095)
+  ctx.fillText('El agua de esta zona', W / 2, 1095)
   ctx.fillText('nace en esta cuenca.', W / 2, 1155)
 
   // CTA + fuentes
   ctx.fillStyle = FOREST
   ctx.font = 'bold 36px sans-serif'
-  ctx.fillText(`Mira la tuya 👇 ${SITIO_DOMINIO}/cerca`, W / 2, 1235)
+  ctx.fillText(`La distancia de cada casa 👇 ${SITIO_DOMINIO}/cerca`, W / 2, 1235)
   ctx.font = '22px sans-serif'
   ctx.fillStyle = INK
-  ctx.fillText('Polígonos aproximados · Fuente: ANM y Acta 001 de 2025 · Mapa © OpenStreetMap', W / 2, 1295)
+  ctx.fillText('Polígonos de la ANM · Mapa © OpenStreetMap', W / 2, 1295)
   if (nombreUbicacion) {
     ctx.fillText(`Ubicación: ${nombreUbicacion}`, W / 2, 1328)
   }
@@ -191,7 +191,7 @@ export function CercaApp() {
       const dataUrl = await generarPng(masCercana, nombreUbicacion)
       const a = document.createElement('a')
       if (dataUrl) a.href = dataUrl
-      a.download = `a-cuanto-estas-${masCercana.id}.png`
+      a.download = `a-cuanto-esta-la-mineria-${masCercana.id}.png`
       a.click()
     } finally {
       setGenerandoPng(false)
@@ -203,7 +203,7 @@ export function CercaApp() {
       {/* ── Entrada ── */}
       {!usuario && (
         <div className="rounded-2xl border border-line bg-surface p-8">
-          <h2 className="text-2xl">Empieza por tu ubicación</h2>
+          <h2 className="text-2xl">Empezar por la ubicación</h2>
           <div className="mt-6 flex flex-col gap-4 sm:flex-row">
             <button
               type="button"
@@ -213,7 +213,7 @@ export function CercaApp() {
                 pedirGps(
                   (pos) => {
                     setUsuario(pos)
-                    setNombreUbicacion('mi ubicación actual')
+                    setNombreUbicacion('posición actual por GPS')
                   },
                   () => setEstadoGps('error'),
                 )
@@ -221,7 +221,7 @@ export function CercaApp() {
               className="inline-flex h-14 flex-1 items-center justify-center gap-3 rounded-full bg-ember px-6 text-lg font-semibold text-surface transition-colors hover:bg-[#a83d0e]"
             >
               <Crosshair className="size-6" aria-hidden="true" />
-              Usar mi ubicación
+              Usar la ubicación actual
             </button>
             <label className="inline-flex h-14 flex-1 items-center gap-3 rounded-full border-2 border-teal px-6 font-semibold text-teal has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-teal">
               <PenLine className="size-5" aria-hidden="true" />
@@ -251,12 +251,12 @@ export function CercaApp() {
           )}
           {modo === 'gps' && estadoGps === 'error' && (
             <p className="mt-4 rounded-xl bg-peach/30 px-4 py-3 text-sm font-medium text-forest">
-              No pudimos usar el GPS (permiso denegado o no disponible). Elige un punto conocido.
+              El GPS no se pudo usar (permiso denegado o no disponible). La alternativa es elegir un punto conocido.
             </p>
           )}
           <p className="mt-4 text-sm text-ink-soft">
-            Si estás en el celular, dale «Permitir» al aviso. También puedes elegir tu barrio
-            o vereda en la lista.
+            En el celular, el aviso pide el permiso («Permitir»). La lista permite elegir el barrio
+            o la vereda sin usar el GPS.
           </p>
         </div>
       )}
@@ -266,11 +266,11 @@ export function CercaApp() {
         <div className="flex flex-col gap-8">
           <article className="rounded-2xl border-2 border-ember/50 bg-surface p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
-              Desde donde estás{nombreUbicacion ? ` · ${nombreUbicacion}` : ''}:
+              Desde la ubicación elegida{nombreUbicacion ? ` · ${nombreUbicacion}` : ''}:
             </p>
             <h2 className="mt-3 font-display text-4xl text-forest md:text-5xl">
               {masCercana.dentro ? (
-                <>Estás DENTRO de la solicitud {masCercana.nombre}</>
+                <>La ubicación está DENTRO de la solicitud {masCercana.nombre}</>
               ) : (
                 <>A {km(masCercana.distanciaKm)} km: solicitud {masCercana.nombre}</>
               )}
@@ -289,7 +289,7 @@ export function CercaApp() {
               </li>
             </ul>
             <p className="mt-5 font-display text-2xl text-teal">
-              El agua de tu casa nace en esta cuenca.
+              El agua de esta zona nace en esta cuenca.
             </p>
             {masCercana.traslape && (
               <p className="mt-3 rounded-xl bg-peach/30 px-4 py-3 text-sm font-medium text-forest">
@@ -315,8 +315,8 @@ export function CercaApp() {
 
           {/* Compartir */}
           <div className="rounded-2xl bg-mist p-6">
-            <h3 className="text-xl">Comparte tu distancia</h3>
-            <p className="mt-1 text-sm text-ink-soft">Cada persona comparte SU cifra: el formato es el mensaje.</p>
+            <h3 className="text-xl">Compartir la distancia</h3>
+            <p className="mt-1 text-sm text-ink-soft">Cada persona comparte su propia cifra.</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <button
                 type="button"
@@ -384,8 +384,8 @@ export function CercaApp() {
             </p>
             <p className="mt-2">{FUENTE}</p>
             <p className="mt-2">
-              🔒 Tu ubicación se procesa solo en tu navegador: no se guarda, no se registra,
-              no se envía. Verifícalo en la pestaña de red de tu navegador.
+              🔒 La ubicación se procesa solo en el navegador: no se guarda, no se registra,
+              no se envía. Se puede comprobar en la pestaña de red del navegador.
             </p>
           </div>
 

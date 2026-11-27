@@ -244,10 +244,10 @@ function LeyendaDeLaFicha({ ficha, protagonista }: { ficha: FichaLite; protagoni
       </ul>
       {ficha.tipo === 'acueducto' && (
         <p className="mt-1.5">
-          Ubicación GENERALIZADA por seguridad (±1,2 km): nunca publicamos puntos exactos de bocatomas.
+          Ubicación GENERALIZADA por seguridad (±1,2 km): la veeduría nunca publica puntos exactos de bocatomas.
         </p>
       )}
-      {ficha.tipo === 'area-hidrica' && <p className="mt-1.5">Geometría de referencia: la figura se ajustará cuando el municipio publique la capa oficial.</p>}
+      {ficha.tipo === 'area-hidrica' && <p className="mt-1.5">Ubicación de referencia: la figura se ajustará cuando el municipio haga pública la capa oficial.</p>}
     </div>
   )
 }

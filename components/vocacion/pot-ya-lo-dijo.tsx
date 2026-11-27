@@ -81,12 +81,13 @@ export function PotYaLoDijo() {
           href="/exigimos"
           className="mt-5 inline-flex h-12 items-center gap-2 rounded-full bg-ember px-6 font-semibold text-surface transition-colors hover:bg-[#a83d0e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
         >
-          Esto es lo que exigimos
+          Lo que exige la veeduría
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
         <p className="mt-5 text-xs leading-relaxed text-ink-soft">
-          Cálculo de la veeduría: shapefile de solicitudes de la ANM (corte 9-nov-2026) cruzado
-          con la capa de Interés Ambiental del POT del SIG municipal (Acuerdo 006 de 2002). Se
+          Cálculo de la veeduría: capa oficial de solicitudes de la ANM (corte 9-nov-2026) cruzada
+          con la capa de Interés Ambiental del POT en el sistema de información geográfica
+          municipal (Acuerdo 006 de 2002). Se
           cuentan como protección la conservación activa, la recuperación, el páramo, la
           protección de los ríos y la cuenca de Las Piedras. Porcentajes redondeados.
         </p>

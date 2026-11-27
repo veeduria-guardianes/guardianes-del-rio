@@ -80,15 +80,15 @@ export function GaleriaApp() {
             y datos en versión visual.
           </p>
           <div className="mt-4 flex flex-col gap-3 rounded-xl bg-surface p-5 text-sm text-ink-soft">
-            <p className="font-semibold text-forest">Cómo agregarlos (próximamente el pack):</p>
+            <p className="font-semibold text-forest">Cómo se agregan (el paquete aún no está disponible):</p>
             <ol className="ml-4 list-decimal space-y-1">
-              <li><strong>Android:</strong> descarga el pack → abre WhatsApp → pegar como sticker desde la galería (Android 14+ lo permite nativo; si tu versión no lo soporta, descarga la app «Sticker Maker»)</li>
-              <li><strong>iPhone:</strong> descarga → abre WhatsApp → toca + en stickers → importa desde Fotos</li>
+              <li><strong>Android:</strong> descargar el paquete → abrir WhatsApp → pegar como sticker desde la galería (Android 14 o posterior lo permite; con versiones anteriores hace falta la app «Sticker Maker»)</li>
+              <li><strong>iPhone:</strong> descargar → abrir WhatsApp → tocar + en stickers → importar desde Fotos</li>
             </ol>
           </div>
           <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-peach/40 px-4 py-2 text-sm font-semibold text-forest">
             <HandHeart className="size-4" aria-hidden="true" />
-            Pack en producción — el equipo de ilustración está preparándolo
+            El paquete de stickers aún no está disponible
           </p>
         </section>
       )}
@@ -101,8 +101,8 @@ export function GaleriaApp() {
             Stickers para imprimir
           </h2>
           <p className="mt-2 text-ink-soft">
-            PDFs A4 con círculos de 5–8 cm para cascos, PCs y cuadernos.
-            Incluye versión fotocopiable en blanco y negro.
+            Hojas PDF A4 previstas, con círculos de 5–8 cm para cascos, PCs y cuadernos
+            y con versión fotocopiable en blanco y negro.
           </p>
           <div className="mt-4 flex flex-col gap-3 rounded-xl bg-surface p-5 text-sm text-ink-soft">
             <p className="font-semibold text-forest">El QR para incluir en cualquier impresión:</p>
@@ -116,8 +116,8 @@ export function GaleriaApp() {
               />
               <div className="text-sm">
                 <p className="font-semibold text-forest">URL: {SITIO_DOMINIO}?ref=sticker</p>
-                <p className="mt-1 text-ink-soft">Estable: las impresiones viejas nunca se rompen.</p>
-                <p className="mt-1 text-ink-soft">Zona de silencio garantizada · mínimo 2×2 cm.</p>
+                <p className="mt-1 text-ink-soft">Dirección estable: las impresiones antiguas nunca dejan de funcionar.</p>
+                <p className="mt-1 text-ink-soft">Lleva su margen blanco · tamaño mínimo 2×2 cm.</p>
                 <a
                   href="/galeria/qr-sticker.png"
                   download
@@ -131,7 +131,7 @@ export function GaleriaApp() {
           </div>
           <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-peach/40 px-4 py-2 text-sm font-semibold text-forest">
             <Printer className="size-4" aria-hidden="true" />
-            Hojas A4 con stickers en producción — el QR ya está listo para usar
+            Las hojas A4 con stickers aún no están disponibles — el QR ya se puede usar
           </p>
         </section>
       )}
@@ -163,12 +163,12 @@ export function GaleriaApp() {
         </h2>
         <div className="mt-4 grid gap-6 md:grid-cols-3">
           <div className="rounded-xl bg-surface p-5">
-            <h3 className="font-sans text-lg font-semibold text-forest">Cómo enviar tu aporte</h3>
+            <h3 className="font-sans text-lg font-semibold text-forest">Cómo enviar un aporte</h3>
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-soft">
               <li>• Formato: PNG con fondo transparente, mínimo 800×800 px</li>
               <li>• Estilo: línea continua (linograbado andino)</li>
               <li>• Paleta: la oficial de la veeduría</li>
-              <li>• Envía a: <a href="mailto:veeduriaguardianesdelriocauca@gmail.com" className="font-semibold text-teal hover:underline">veeduriaguardianesdelriocauca@gmail.com</a></li>
+              <li>• Correo: <a href="mailto:veeduriaguardianesdelriocauca@gmail.com" className="font-semibold text-teal hover:underline">veeduriaguardianesdelriocauca@gmail.com</a></li>
             </ul>
           </div>
           <div className="rounded-xl bg-surface p-5">
@@ -179,7 +179,7 @@ export function GaleriaApp() {
               sin modificaciones. Cada pieza lleva el crédito:
             </p>
             <p className="mt-3 rounded-lg bg-paper px-3 py-2 font-mono text-xs text-forest">
-              Ilustración: [nombre] · Veeduría Guardianes del Agua
+              Ilustración: nombre del autor o autora · Veeduría Guardianes y Guardianas del Río
             </p>
           </div>
           <div className="rounded-xl bg-surface p-5">
@@ -190,7 +190,7 @@ export function GaleriaApp() {
               <strong> ninguna pieza con rostros ni nombres de personas</strong>.
             </p>
             <p className="mt-3 text-sm font-medium text-teal">
-              Aportes aceptados se publican aquí con tu crédito visible.
+              Los aportes aceptados se publican aquí con el crédito de su autor o autora.
             </p>
           </div>
         </div>
@@ -199,13 +199,13 @@ export function GaleriaApp() {
       {/* ── CTA final ── */}
       <div className="mt-10 rounded-2xl bg-forest p-6 text-center md:p-8">
         <p className="font-display text-2xl text-surface">
-          ¿Ya viste qué tan cerca está la minería de ti?
+          Qué tan cerca está la minería de las casas de Popayán
         </p>
         <Link
           href="/cerca?ref=galeria"
           className="mt-4 inline-flex h-12 items-center gap-2 rounded-full bg-ember px-6 font-semibold text-surface transition-colors hover:bg-[#a83d0e]"
         >
-          Descúbrelo
+          Ver la distancia
           <ExternalLink className="size-4" aria-hidden="true" />
         </Link>
       </div>

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 }
 
 const asistentes = [
-  'ANM: lideresa jurídica y su equipo (derecho étnico, SIG y comunicaciones)',
+  'ANM: lideresa jurídica y su equipo (derecho étnico, sistemas de información geográfica y comunicaciones)',
   'Alcaldía de Popayán: el alcalde Juan Carlos Muñoz Bravo, la personera municipal y los equipos de Planeación y Coordinación Ambiental',
 ]
 
@@ -219,19 +219,19 @@ export default function ActaCoordinacionPage() {
           <div className="mt-10 rounded-2xl bg-mist p-6 md:p-8">
             <h2 className="flex items-center gap-2 text-2xl">
               <ArrowRight className="size-6 text-teal" aria-hidden="true" />
-              Relación con nuestras exigencias
+              Relación con las exigencias de la veeduría
             </h2>
             <p className="mt-3 max-w-3xl leading-relaxed text-forest">
               Los puntos 2 y 3 del acta (determinantes ambientales, recarga hídrica
-              e impactos acumulativos) son exactamente los fundamentos de nuestra
-              propuesta política. La diferencia: el acta los deja como
-              recomendaciones; nosotros exigimos que sean condición para viabilizar.
+              e impactos acumulativos) son los fundamentos de las exigencias de la
+              veeduría. La diferencia: el acta los deja como
+              recomendaciones; la veeduría exige que sean condición para viabilizar.
             </p>
             <Link
               href="/exigimos"
               className="mt-4 inline-flex items-center gap-2 font-semibold text-teal underline-offset-4 hover:underline"
             >
-              Ver la propuesta política completa
+              Ver las exigencias completas
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>

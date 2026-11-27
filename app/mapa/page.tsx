@@ -20,13 +20,12 @@ export default function MapaPage() {
           <div className="mx-auto w-full max-w-[1200px] px-6 py-6 md:px-10 md:py-8">
             <h1 className="text-3xl md:text-4xl">El mapa del agua</h1>
             <p className="mt-2 max-w-2xl text-base text-ink-soft">
-              Títulos y solicitudes mineras, ríos, acueductos y zonas protegidas. Si es tu
-              primera vez, usa el <strong>recorrido guiado</strong>: el mapa te cuenta la
-              historia paso a paso.
+              Títulos y solicitudes mineras, ríos, acueductos y zonas protegidas. El{' '}
+              <strong>recorrido guiado</strong> cuenta la historia paso a paso.
             </p>
             <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-mist px-4 py-2 text-sm font-medium text-teal">
-              🗺️ Nueva capa: activa <strong>«Zonificación de tierras (IGAC)»</strong> en el
-              panel para ver la vocación oficial del suelo — el 61% del Cauca es de
+              🗺️ Nueva capa: <strong>«Zonificación de tierras (IGAC)»</strong>, en el
+              panel, trae la vocación oficial del suelo — el 61% del Cauca es de
               protección, 0 hectáreas de minería.
             </p>
           </div>

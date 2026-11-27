@@ -10,11 +10,11 @@ import { contarFirmas, pactoConfigurado } from '@/lib/backend-pacto'
 export const metadata: Metadata = {
   title: 'Pacto Ciudadano por el Agua · Guardianes y Guardianas del Río',
   description:
-    'El agua de Popayán está en la mira. Suma tu nombre al Pacto Ciudadano por el Agua: exijamos que se respete la ley sobre el Pisojé y el Molino. Toma un minuto.',
+    'El agua de Popayán está en la mira. El Pacto Ciudadano por el Agua reúne firmas para exigir que se respete la ley sobre el Pisojé y el Molino. Firmar tarda menos de un minuto.',
   openGraph: {
     title: 'Pacto Ciudadano por el Agua · Guardianes y Guardianas del Río',
     description:
-      'Una solicitud minera se traslapa al 53% con las zonas que protegen el agua de Popayán. Suma tu nombre: exijamos que se respete la ley.',
+      'Una solicitud minera se traslapa al 53% con las zonas que protegen el agua de Popayán. Firmar el Pacto Ciudadano por el Agua es exigir que se respete la ley.',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'El agua no se negocia, se defiende' }],
     type: 'website',
   },
@@ -44,7 +44,7 @@ export default async function PactoPage() {
               Pacto Ciudadano por el Agua
             </p>
             <h1 className="mt-3 max-w-3xl text-4xl md:text-5xl">
-              El agua de Popayán está en la mira. Exijamos que se respete la ley.
+              El agua de Popayán está en la mira. Es hora de exigir que se respete la ley.
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-surface/85">
               La solicitud minera LBJ-11441 se traslapa en un{' '}
@@ -57,7 +57,7 @@ export default async function PactoPage() {
             </p>
             {firmas !== null && (
               <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 font-display text-xl text-surface">
-                Ya somos {firmas.toLocaleString('es-CO')} personas
+                {firmas.toLocaleString('es-CO')} personas ya firmaron
               </p>
             )}
           </div>
@@ -67,13 +67,13 @@ export default async function PactoPage() {
           <PactoForm />
 
           <section className="mt-10 rounded-2xl bg-mist p-6 md:p-8">
-            <h2 className="text-xl">¿Qué pide el Pacto?</h2>
+            <h2 className="text-xl">Lo que pide el Pacto</h2>
             <p className="mt-3 leading-relaxed text-forest">
               Que la ANM y la CRC verifiquen, polígono por polígono, la
               compatibilidad de las solicitudes mineras con el ordenamiento
               territorial y las zonas que protegen el agua —antes de seguir
               tramitándolas—, y que se evalúen los impactos acumulativos de las{' '}
-              {cifrasVeeduria.titulosVigentes} títulos vigentes y{' '}
+              los {cifrasVeeduria.titulosVigentes} títulos vigentes y las{' '}
               {cifrasVeeduria.solicitudesTramite} solicitudes en trámite como un
               solo conjunto, no una por una.
             </p>

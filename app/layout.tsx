@@ -33,10 +33,11 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description:
-    'Veeduría ciudadana ambiental de Popayán, Cauca. Vigilamos los proyectos mineros que amenazan los ríos Cauca, Las Piedras, Molino y Pisojé, con información pública y verificable.',
+    'Veeduría ciudadana ambiental de Popayán, Cauca. La veeduría vigila los proyectos mineros que amenazan los ríos Cauca, Las Piedras, Molino y Pisojé, con información pública y verificable.',
   keywords: [
     'veeduría ambiental Popayán',
     'concesiones mineras Cauca',
+    'pretensiones mineras Popayán',
     'protección río Pisojé',
     'río Cauca sujeto de derechos',
     'minería Popayán',
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Guardianes y Guardianas del Río · Veeduría ciudadana',
     description:
-      'Vigilancia ciudadana sobre los ríos Cauca, Las Piedras, Molino y Pisojé. Mapa del riesgo, fichas de concesiones y propuesta política.',
+      'Vigilancia ciudadana sobre los ríos Cauca, Las Piedras, Molino y Pisojé. Mapa del riesgo, fichas de las pretensiones mineras y exigencias de la veeduría.',
     locale: 'es_CO',
     type: 'website',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Guardianes y Guardianas del Río: el agua no se negocia, se defiende' }],

@@ -1,30 +1,30 @@
 import { SITIO_URL } from '@/lib/sitio'
 import { ArrowUpRight, Megaphone, MessageCircle, Search } from 'lucide-react'
-import { enlaceWhatsApp } from '@/lib/contacto'
+import { EMAIL, NUM_WHATSAPP, enlaceWhatsApp } from '@/lib/contacto'
 
 const ways = [
   {
     icon: MessageCircle,
-    title: 'Comparte el sitio por WhatsApp',
-    text: 'Envía el mapa del agua a tu familia y a los grupos de tu vereda.',
+    title: 'Compartir el sitio por WhatsApp',
+    text: 'El mapa del agua, listo para enviar a la familia y a los grupos de la vereda.',
     cta: 'Compartir',
     href: `https://wa.me/?text=${encodeURIComponent(
-      `Mira qué títulos mineros hay cerca de nuestros ríos: ${SITIO_URL}/mapa`,
+      `Qué títulos mineros hay cerca de los ríos que abastecen a Popayán: ${SITIO_URL}/mapa`,
     )}`,
   },
   {
     icon: Megaphone,
-    title: 'Invita a una asamblea',
-    text: 'Llevamos la información a tu junta de acción comunal o acueducto.',
+    title: 'Invitar a la veeduría a una asamblea',
+    text: 'La veeduría lleva la información a la junta de acción comunal o al acueducto que la invite.',
     cta: 'Proponer una fecha',
-    href: enlaceWhatsApp('Hola, quiero invitar a la veeduría a una asamblea en mi comunidad.'),
+    href: enlaceWhatsApp('Hola, quiero invitar a la veeduría a una asamblea en mi comunidad.', `mailto:${EMAIL}?subject=${encodeURIComponent('Invitación a una asamblea')}`),
   },
   {
     icon: Search,
-    title: 'Reporta un hallazgo',
-    text: 'Maquinaria, vertimientos o cambios en el río: cuéntanos con una foto.',
+    title: 'Reportar un hallazgo',
+    text: 'Maquinaria, vertimientos o cambios en el río: el reporte se envía con una foto.',
     cta: 'Enviar reporte',
-    href: enlaceWhatsApp('Hola, quiero reportar un hallazgo en el territorio.'),
+    href: enlaceWhatsApp('Hola, quiero reportar un hallazgo en el territorio.', `mailto:${EMAIL}?subject=${encodeURIComponent('Reporte de un hallazgo en el territorio')}`),
   },
 ]
 
@@ -55,7 +55,7 @@ export function OtherWays() {
                     className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
-                  <span className="sr-only">(abre WhatsApp)</span>
+                  <span className="sr-only">{NUM_WHATSAPP ? '(se abre WhatsApp)' : '(se abre el correo)'}</span>
                 </span>
               </a>
             </li>
