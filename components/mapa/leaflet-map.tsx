@@ -215,11 +215,11 @@ export default function LeafletMap({ activeLayers, selectedId, focus, onSelect }
               renderer={planos.territorio}
               pathOptions={{
                 color: CAPA_DE.ciudad.oscuro,
-                weight: 1.8,
+                weight: 2.2,
                 fillColor: CAPA_DE.ciudad.relleno,
-                fillOpacity: 0.6,
+                fillOpacity: CAPA_DE.ciudad.opacidadRelleno ?? 0.6,
               }}
-              className="capa-ciudad"
+              className="capa-ciudad capa-con-halo"
             >
               <Tooltip sticky>
                 <b>Casco urbano de Popayán</b>

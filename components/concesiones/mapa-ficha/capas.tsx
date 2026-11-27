@@ -93,7 +93,8 @@ function estiloDeArea(capa: Capa, estado: EstadoCapa) {
     weight: estado === 'activa' ? 2.6 : 1.3,
     opacity: estado === OCULTA ? 0 : estado === 'atenuada' ? 0.15 : 0.95,
     fillColor: capa.relleno ?? capa.color,
-    fillOpacity: estado === OCULTA ? 0 : estado === 'atenuada' ? 0.08 : 1,
+    // las áreas de referencia (el casco urbano) casi no rellenan: dicen dónde están sin tapar
+    fillOpacity: (estado === OCULTA ? 0 : estado === 'atenuada' ? 0.08 : 1) * (capa.opacidadRelleno ?? 1),
   }
 }
 
@@ -184,8 +185,8 @@ export function CapasDeLaFicha(p: CapasProps) {
           interactive={false}
           pathOptions={{
             ...estiloDeArea(CAPA_DE.ciudad, estadoCiudad),
-            weight: 1.8,
-            className: `capa capa-ciudad${oculto(estadoCiudad)}`,
+            weight: 2.2,
+            className: `capa capa-ciudad capa-con-halo${oculto(estadoCiudad)}`,
           }}
         />
       )}

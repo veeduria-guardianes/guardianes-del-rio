@@ -246,6 +246,13 @@
   background: #f6f3ec;
 }
 
+/* Perímetro de referencia (el casco urbano): un filete del color del papel bajo
+   la línea, para que se lea encima de capas ocupadas. Lo pide la capa con
+   `halo` en el registro único. */
+.capa-con-halo {
+  filter: drop-shadow(0 0 1.2px #fffdf8) drop-shadow(0 0 1.2px #fffdf8);
+}
+
 /* Rótulo genérico de una capa sobre el mapa: el color del borde y del texto
    (y el estilo del borde, según la trama o el trazo de la capa) van en línea,
    tomados del registro único de capas (lib/capas.ts). */

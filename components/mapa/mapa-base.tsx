@@ -200,10 +200,10 @@ export function MapaBase({
           renderer={planos.territorio}
           pathOptions={{
             color: CAPA_DE.ciudad.oscuro,
-            weight: 1.8,
+            weight: 2.2,
             fillColor: CAPA_DE.ciudad.relleno,
-            fillOpacity: 0.6,
-            className: 'capa capa-ciudad',
+            fillOpacity: CAPA_DE.ciudad.opacidadRelleno ?? 0.6,
+            className: 'capa capa-ciudad capa-con-halo',
           }}
           interactive={false}
         />

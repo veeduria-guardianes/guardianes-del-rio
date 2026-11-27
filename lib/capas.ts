@@ -48,8 +48,17 @@ export type Capa = {
   tipo: FormaCapa
   /** Trazo de la línea; en un área, su tono pleno. */
   color: string
-  /** Relleno claro y opaco de un área. */
+  /** Relleno claro de un área. */
   relleno?: string
+  /**
+   * Cuánto se deja ver ese relleno sobre el mapa (1 = tan opaco como su tono).
+   * Solo la llevan las áreas de referencia, que marcan dónde está algo sin
+   * tapar lo que tienen debajo: hoy, el casco urbano.
+   */
+  opacidadRelleno?: number
+  /** Un filete del color del papel bajo el borde, para que un perímetro
+   *  destaque encima de capas ocupadas. */
+  halo?: boolean
   /** Borde de área, textos y tramas. */
   oscuro: string
   estilo: Trama | Trazo
@@ -146,7 +155,8 @@ export const CAPAS = {
   'ciudad': {
     id: 'ciudad', nombre: 'Casco urbano de Popayán', tema: 'territorio', tipo: 'area',
     color: '#6B7280', relleno: '#D3D5D3', oscuro: '#3F4650', estilo: 'liso-gris',
-    dibujo: 'relleno gris claro con borde',
+    opacidadRelleno: 0.06, halo: true,
+    dibujo: 'perímetro gris oscuro con filete claro y un velo casi invisible: marca dónde está la ciudad sin taparla',
   },
   // POT de Popayán: la clasificación normativa del suelo (Acuerdo 006 de 2002).
   // Solo en /mapa, con carga diferida. Se agrupan por lo que deciden sobre el suelo.

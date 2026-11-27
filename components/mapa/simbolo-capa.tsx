@@ -134,23 +134,29 @@ function dibujo(capa: Capa) {
       </>
     )
   }
-  // áreas: relleno claro + trama + borde
+  // áreas: relleno claro + trama + borde. Las de referencia casi no rellenan
+  // (opacidadRelleno) y llevan un filete claro bajo el borde (halo), igual que
+  // en el mapa; con filete el dibujo se mete hacia dentro para que no se corte.
+  const m = capa.halo ? 3.4 : 0.7
+  const w = ANCHO - 2 * m
+  const h = ALTO - 2 * m
   const borde =
     capa.estilo === 'punteado'
       ? { stroke: capa.color, strokeWidth: 1.8, strokeDasharray: '2 4' }
-      : { stroke: capa.oscuro, strokeWidth: 1.4 }
+      : { stroke: capa.oscuro, strokeWidth: capa.halo ? 2 : 1.4 }
   return (
     <>
       <defs>
         <clipPath id={`recorte-${capa.id}`}>
-          <rect x="0.7" y="0.7" width={ANCHO - 1.4} height={ALTO - 1.4} rx="2" />
+          <rect x={m} y={m} width={w} height={h} rx="2" />
         </clipPath>
       </defs>
       <g clipPath={`url(#recorte-${capa.id})`}>
-        <rect x="0.7" y="0.7" width={ANCHO - 1.4} height={ALTO - 1.4} fill={capa.relleno ?? capa.color} />
-        {tieneTrama(capa) && <rect x="0.7" y="0.7" width={ANCHO - 1.4} height={ALTO - 1.4} fill={`url(#simbolo-${capa.id})`} />}
+        <rect x={m} y={m} width={w} height={h} fill={capa.relleno ?? capa.color} fillOpacity={capa.opacidadRelleno ?? 1} />
+        {tieneTrama(capa) && <rect x={m} y={m} width={w} height={h} fill={`url(#simbolo-${capa.id})`} />}
       </g>
-      <rect x="0.7" y="0.7" width={ANCHO - 1.4} height={ALTO - 1.4} rx="2" fill="none" {...borde} />
+      {capa.halo && <rect x={m} y={m} width={w} height={h} rx="2" fill="none" stroke="#FFFDF8" strokeWidth="5" />}
+      <rect x={m} y={m} width={w} height={h} rx="2" fill="none" {...borde} />
     </>
   )
 }
