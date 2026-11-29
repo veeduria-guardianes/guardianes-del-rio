@@ -127,12 +127,6 @@ export const fichasTerritorio: FichaTerritorio[] = [
         descripcion:
           'Documento que soporta el reconocimiento de estas áreas por la Alcaldía de Popayán y el Acueducto, y el cálculo del 53% de traslape de LBJ-11441. Disponible para consulta con la veeduría.',
       },
-      {
-        titulo: 'Concepto jurídico de la veeduría (PDF)',
-        descripcion:
-          'Por qué una solicitud minera que se traslapa con un área de interés hídrico viola el principio de precaución y la función ecológica de la propiedad.',
-        url: '/documentos/concepto-juridico.pdf',
-      },
     ],
     center: [2.456, -76.557],
   },
@@ -203,14 +197,7 @@ export const fichasTerritorio: FichaTerritorio[] = [
     protege:
       'El agua potable de Popayán y la salud pública de su área urbana y rural.',
     fuente: 'AAPSA — Acueducto y Alcantarillado de Popayán S.A. E.S.P.',
-    documentos: [
-      {
-        titulo: 'Concepto jurídico de la veeduría (PDF)',
-        descripcion:
-          'Los tres ejes jurídicos de la veeduría: ordenamiento territorial, sujeto de derechos y principio de precaución — por qué las solicitudes mineras son incompatibles con las fuentes del sistema.',
-        url: '/documentos/concepto-juridico.pdf',
-      },
-    ],
+    documentos: [],
     center: [2.446, -76.6],
   },
   // ── Acueductos comunitarios ──
@@ -258,12 +245,6 @@ export const fichasTerritorio: FichaTerritorio[] = [
         titulo: 'Acta 001/2025 de la veeduría',
         descripcion:
           'Catálogo de la subcuenca de Las Piedras como área de especial interés hídrico y zona de recarga. Disponible para consulta con la veeduría.',
-      },
-      {
-        titulo: 'Concepto jurídico de la veeduría (PDF)',
-        descripcion:
-          'Por qué una solicitud minera sobre un área de interés hídrico es incompatible con la función ecológica de la propiedad y el principio de precaución.',
-        url: '/documentos/concepto-juridico.pdf',
       },
     ],
     center: [2.442, -76.492],

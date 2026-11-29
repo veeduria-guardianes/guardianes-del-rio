@@ -20,7 +20,7 @@ import { HelpTip } from '@/components/site/help-tip'
 export const metadata: Metadata = {
   title: 'La evidencia · Guardianes y Guardianas del Río',
   description:
-    'Base jurídica y técnica de la veeduría: los tres ejes del concepto jurídico, las normas aplicables, las sentencias que respaldan sus exigencias y los documentos descargables.',
+    'Base jurídica y técnica de la veeduría: los tres ejes de su argumento, las normas aplicables, las sentencias que respaldan sus exigencias y los documentos descargables.',
 }
 
 const ejes = [
@@ -77,14 +77,8 @@ type Descargable = {
 }
 
 const descargables: Descargable[] = [
-  {
-    icon: FileText,
-    titulo: 'Concepto jurídico de la veeduría',
-    texto: 'Los tres ejes completos en un PDF para citar, imprimir o anexar a un derecho de petición.',
-    href: '/documentos/concepto-juridico.pdf',
-    cta: 'Descargar PDF',
-    tamano: '117 KB',
-  },
+  // (El concepto jurídico de la veeduría no se publica: es documento de
+  // trabajo interno — regla 11 de REGLAS-EDITORIALES.md.)
   // ── documentos oficiales verificados ──
   {
     icon: Gavel,

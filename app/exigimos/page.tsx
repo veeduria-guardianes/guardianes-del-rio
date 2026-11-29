@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, FileCheck2, FileDown, Gavel, Handshake } from 'lucide-react'
+import { ArrowRight, FileCheck2, FileDown, FileSearch, Gavel, Handshake } from 'lucide-react'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
+import { NotaCorte } from '@/components/site/nota-corte'
 import { cifrasVeeduria } from '@/lib/mapa-data'
-import { peticionesRadicadas, peticionesActualizadas } from '@/lib/datos-campana'
 
 export const metadata: Metadata = {
   title: 'Lo que exige la veeduría · Guardianes y Guardianas del Río',
   description:
-    'Exigencias de la veeduría ciudadana Guardianes y Guardianas del Río: verificación polígono por polígono antes de viabilizar, evaluación de impactos acumulativos y mesa interinstitucional con participación ciudadana.',
+    'Exigencias de la veeduría ciudadana Guardianes y Guardianas del Río: verificación polígono por polígono antes de viabilizar, evaluación de impactos acumulativos, aclaración de las licencias que no aparecen y mesa interinstitucional con participación ciudadana.',
 }
 
 const niveles = [
@@ -18,27 +18,36 @@ const niveles = [
     icon: FileCheck2,
     nivel: 'Nivel 1 · Lo que los datos ya prueban',
     exigencia:
-      'La veeduría exige la suspensión de la viabilización de nuevas solicitudes mineras hasta que la ANM y la CRC verifiquen, polígono por polígono, su incompatibilidad con el POT y con las áreas de interés hídrico.',
+      'La veeduría exige que la ANM y la CRC verifiquen, polígono por polígono, cada solicitud antes de seguir viabilizando — empezando por las once con la mitad o más de su área sobre suelo de protección del POT.',
     fundamento:
-      `El traslape del ${cifrasVeeduria.traslapeLBJ}% del polígono LBJ-11441 con predios adquiridos por el municipio para protección hídrica es la prueba de que la evaluación individualizada está fallando.`,
+      'El cruce de la veeduría entre la capa oficial de la ANM (corte 9 de noviembre de 2026) y el POT (Acuerdo 006 de 2002) deja 11 de 17 solicitudes con el 50 % o más de su área en suelo de protección. El 48 % de las 14.451 hectáreas solicitadas (6.883 ha) cae sobre vocación de protección del IGAC (2009), y LBJ-11441 se traslapa en un 53 % con predios que el municipio adquirió para proteger el agua (Acta 001 del 25 de marzo de 2025). Verificar es posible: todo el material es público.',
     tone: 'bg-ember text-surface',
   },
   {
     icon: Gavel,
     nivel: 'Nivel 2 · Lo que la ley ordena y no se aplica',
     exigencia:
-      'La veeduría exige que la autoridad ambiental evalúe los impactos acumulativos y sinérgicos de los títulos y solicitudes en su conjunto, no de forma fragmentada, aplicando los principios de prevención y precaución.',
+      'La veeduría exige que la autoridad ambiental evalúe los impactos acumulativos y sinérgicos de los 19 títulos y las 17 solicitudes en su conjunto — cuencas que entregan cerca del 90 % del agua tratada que consume Popayán —, no expediente por expediente.',
     fundamento:
-      'La evaluación fragmentada oculta los efectos sobre la cuenca. La Ley 99 de 1993 y la Ley 1523 de 2012 ya obligan a hacerlo; la jurisprudencia constitucional lo ha reiterado (C-123 de 2014, SU-095 de 2018).',
+      'La Ley 99 de 1993 (art. 1.6) y la Ley 1523 de 2012 obligan a prevención y precaución; la jurisprudencia constitucional lo ha reiterado (C-123 de 2014, SU-095 de 2018). La planta El Tablazo toma el agua de estas cuencas para cerca de 90.086 usuarios del acueducto urbano (AAPSA): cada decisión fragmentada los deja fuera del cálculo.',
     tone: 'bg-teal text-surface',
   },
   {
-    icon: Handshake,
-    nivel: 'Nivel 3 · Lo que la veeduría propone construir',
+    icon: FileSearch,
+    nivel: 'Nivel 3 · Lo que la transparencia obliga a aclarar',
     exigencia:
-      'La veeduría propone una Mesa de Coordinación Interinstitucional vinculante (ANM, CRC, Alcaldía y Gobernación) con participación ciudadana efectiva, para que las decisiones sobre el territorio se tomen con información completa.',
+      'La veeduría pide a la CRC, a la ANM y a la Alcaldía aclarar el estado ambiental de los 7 títulos que no aparecen con licencia en la respuesta de Corpocauca — tres de ellos figuran a nombre de la propia Alcaldía de Popayán.',
     fundamento:
-      'El Acuerdo de Escazú (Ley 2273 de 2022) garantiza el acceso a la información y la participación en asuntos ambientales antes de que se tomen las decisiones.',
+      'La respuesta de Corpocauca al derecho de petición de la veeduría (SGA-20150-2026) reporta licencia ambiental solo para 12 de los 19 títulos vigentes; los 7 restantes no aparecen en su listado. La misma respuesta permitió ubicar 7.053 viviendas rurales que dependen de 12 acueductos comunitarios (SIASAR): sobre esas casas no cabe la ambigüedad.',
+    tone: 'bg-peach text-forest',
+  },
+  {
+    icon: Handshake,
+    nivel: 'Nivel 4 · Lo que la veeduría propone construir',
+    exigencia:
+      'La veeduría propone una Mesa de Coordinación Interinstitucional vinculante (ANM, CRC, Alcaldía y Gobernación) con participación ciudadana efectiva, y que cada decisión sobre las cuencas se publique con su expediente antes de tomarse.',
+    fundamento:
+      'El Acuerdo de Escazú (Ley 2273 de 2022) garantiza el acceso a la información y la participación en asuntos ambientales antes de que se tomen las decisiones. La comunidad ya demostró que quiere decidir con datos: 444 comentarios ciudadanos entraron al proceso de participación minera de la ANM solo entre el 7 y el 14 de septiembre de 2026.',
     tone: 'bg-forest text-surface',
   },
 ]
@@ -52,12 +61,14 @@ export default function ExigimosPage() {
           <h1 className="text-4xl md:text-5xl">Lo que exige la veeduría</h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
             Ninguna exigencia de la veeduría es abstracta: cada una nace de un dato
-            verificado y de una norma vigente. Tres niveles, tres caminos de acción.
+            verificado y de una norma vigente. Cuatro niveles, cuatro caminos de
+            acción — de lo que los datos ya muestran a lo que la veeduría propone
+            construir.
           </p>
         </header>
 
         <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
-          <ul className="grid gap-6 lg:grid-cols-3">
+          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {niveles.map(({ icon: Icon, nivel, exigencia, fundamento, tone }) => (
               <li
                 key={nivel}
@@ -76,6 +87,12 @@ export default function ExigimosPage() {
               </li>
             ))}
           </ul>
+
+          {/* Nota de corte estándar (regla 3): las cifras de los niveles vienen
+              de los cruces y respuestas citados en cada fundamento. */}
+          <div className="mt-6">
+            <NotaCorte corte="capa oficial de la ANM del 9 de noviembre de 2026" calculo="Cálculo propio de la veeduría, salvo la cifra de licencias (Corpocauca) y la de comentarios (ANM)" />
+          </div>
 
           <section className="mt-16 rounded-2xl bg-mist p-8 md:p-10">
             <h2 className="text-3xl">Cómo puede participar cada persona</h2>
@@ -129,39 +146,16 @@ export default function ExigimosPage() {
             </ul>
           </section>
 
-          {/* ── Actúa: derecho de petición descargable ── */}
+          {/* ── Actúa: el manifiesto, listo para imprimir ── */}
           <section id="actua" aria-labelledby="actua-title" className="mt-16 scroll-mt-4 rounded-2xl bg-mist p-8 md:p-10">
-            <h2 id="actua-title" className="text-3xl">El derecho de petición, listo para radicar</h2>
+            <h2 id="actua-title" className="text-3xl">El manifiesto, listo para imprimir</h2>
             <p className="mt-2 max-w-3xl text-ink-soft">
-              La herramienta ciudadana más directa: una plantilla con los fundamentos
-              legales, lista para radicar ante la ANM o la CRC.
+              Las cinco razones para defender el agua de Popayán en una sola página:
+              las cuencas, el traslape, los impactos acumulados, la participación y el
+              Pacto Ciudadano por el Agua. Imprímelo y compártelo en veredas y asambleas.
             </p>
 
-            <ol className="mt-6 grid gap-4 md:grid-cols-3">
-              {[
-                { n: 1, t: 'Diligenciar la plantilla', d: 'La plantilla se descarga y se completa con los datos de quien la firma, más un párrafo con su experiencia en la vereda o el barrio.' },
-                { n: 2, t: 'Radicarla', d: 'Se imprime en dos copias y se entregan en la oficina de correspondencia de la entidad (o por su PQRS en línea). Una copia vuelve con el sello de recibido.' },
-                { n: 3, t: 'Reportar el sello', d: 'Con una foto del sello enviada al correo oficial, la veeduría suma cada petición al contador público de la campaña. La foto solo sirve para contar: nunca se publica ni se comparte, y quien la envía puede pedir reserva de su identidad.' },
-              ].map(({ n, t, d }) => (
-                <li key={n} className="flex gap-3 rounded-xl bg-surface p-5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-forest font-display text-lg text-surface">{n}</span>
-                  <div>
-                    <h3 className="font-sans text-lg font-semibold text-forest">{t}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">{d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="/documentos/derecho-de-peticion-plantilla.pdf"
-                download
-                className="inline-flex h-13 items-center gap-2 rounded-full bg-ember px-7 text-base font-semibold text-surface transition-colors hover:bg-[#a83d0e]"
-              >
-                <FileDown className="size-5" aria-hidden="true" />
-                Descargar el derecho de petición
-              </a>
               <a
                 href="/documentos/manifiesto-por-el-agua.pdf"
                 download
@@ -170,15 +164,12 @@ export default function ExigimosPage() {
                 <FileDown className="size-5" aria-hidden="true" />
                 Manifiesto imprimible (1 página)
               </a>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-surface p-5">
-              <p className="font-display text-2xl text-forest">
-                {peticionesRadicadas.toLocaleString('es-CO')} peticiones radicadas
-              </p>
-              <p className="text-sm text-ink-soft">
-                Contador manual de la veeduría, actualizado: {peticionesActualizadas}.
-              </p>
+              <Link
+                href="/pacto"
+                className="inline-flex h-13 items-center gap-2 rounded-full bg-ember px-7 text-base font-semibold text-surface transition-colors hover:bg-[#a83d0e]"
+              >
+                Firmar el Pacto en línea
+              </Link>
             </div>
           </section>
         </div>

@@ -3,7 +3,7 @@
 import { SITIO_DOMINIO } from '@/lib/sitio'
 import { useActionState, useState } from 'react'
 import Link from 'next/link'
-import { Check, Copy, Download, Lock } from 'lucide-react'
+import { Check, Copy, Lock } from 'lucide-react'
 import { adherirPacto, type EstadoPacto } from '@/app/pacto/actions'
 
 const estadoInicial: EstadoPacto = { status: 'idle' }
@@ -33,14 +33,6 @@ export function PactoForm() {
           El nombre se suma a la protección del Pisojé y el Molino.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a
-            href="/documentos/derecho-de-peticion-plantilla.pdf"
-            download
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ember px-6 font-semibold text-surface transition-colors hover:bg-[#a83d0e]"
-          >
-            <Download className="size-5" aria-hidden="true" />
-            Descargar el derecho de petición
-          </a>
           <button
             type="button"
             onClick={copiar}

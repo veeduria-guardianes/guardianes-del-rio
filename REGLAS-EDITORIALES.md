@@ -95,6 +95,23 @@ tumbar por detalles técnicos, sin debilitar la exigencia política por el agua.
   escritos radicados; cuando los cortes difieren, se explica. Antes de publicar
   se revisa la correspondencia (p. ej. el 53 % de LBJ-11441 en `/pacto`,
   `/exigimos`, `/datos` y el manifiesto).
+- La propuesta de `/exigimos` se actualiza con cada resultado nuevo verificado
+  (cruces, respuestas de las entidades): exigencia nueva = dato nuevo que la
+  respalda, citado en el fundamento.
+
+## 11. Qué se publica y qué no
+
+- **Lo interno no se publica**: conceptos jurídicos, documentos de trabajo y
+  estrategia de la veeduría no se suben a la web. El concepto jurídico se
+  retiró el 29-nov-2026; su argumento público vive en `/evidencia` como texto
+  propio, con las normas y sentencias que lo respaldan.
+- **Las piezas de campaña entran solo cuando la campaña está activa**. La
+  plantilla del derecho de petición se retiró el 29-nov-2026 hasta que la
+  campaña de peticiones arranque: se regenera con
+  `documentos-proyecto/herramientas/generar_pdfs_campana.py` y el contador
+  vive en `lib/datos-campana.ts` (en 0).
+- El manifiesto por el agua **sí está publicado** (pieza viva del Pacto, con
+  dominio propio desde el 28-nov-2026).
 
 ## Estilo de voz (reglas ya acordadas)
 
@@ -106,7 +123,9 @@ tumbar por detalles técnicos, sin debilitar la exigencia política por el agua.
 Aplicados el 28-nov-2026 en los commits `7c62b9c` (PDFs con dominio propio),
 `c3cd075` (IGAC recomienda), `af94071` (etiquetas de trámite), `9b36a06`
 (reserva de identidad), `3332d49` (cierre institucional) y `e49994c` (nota de
-corte). Pendiente de decisión del comité: descripción del manifiesto en las
-fichas de territorio, cédula opcional en el manifiesto impreso, nombre
-corto/largo unificado en piezas, concepto jurídico con dominio viejo (pedir
-versión actualizada a quien lo firmó).
+corte). El 29-nov-2026: retiro del concepto jurídico y de la plantilla del
+derecho de petición, restauración del manifiesto y propuesta de `/exigimos`
+actualizada a cuatro niveles con los últimos resultados. Pendiente de
+decisión del comité: descripción del manifiesto en las fichas de territorio,
+cédula opcional en el manifiesto impreso, nombre corto/largo unificado en
+piezas, totales = filtros de la galería.
