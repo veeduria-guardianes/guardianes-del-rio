@@ -93,7 +93,7 @@ const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[]
     label: 'Zonificación IGAC — Cauca completo (2,7 MB)',
     icon: Trees,
     porQue:
-      'La vocación del suelo de Popayán ya se ve pintada siempre (tonos suaves). Esta opción añade todo el departamento: el 61% del Cauca tiene vocación de protección; 0 hectáreas de vocación minera. Escala departamental, no sustituye el POT.',
+      'La vocación del suelo de Popayán ya se ve pintada siempre (tonos suaves). Esta opción añade todo el departamento: el 61% del Cauca tiene vocación de protección; 0 hectáreas de vocación minera. Escala departamental, no sustituye el POT. Dentro del perímetro urbano no se pinta la vocación: ahí se ve la ciudad.',
   },
   {
     id: 'pot',

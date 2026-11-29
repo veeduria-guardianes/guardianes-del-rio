@@ -35,7 +35,7 @@ let cacheSitios: SitiosMinerosPot | null = null
 export async function cargarPot(): Promise<PotGeoJSON | null> {
   if (cachePot) return cachePot
   try {
-    const resp = await fetch('/data/pot-interes-ambiental.geojson?v=1')
+    const resp = await fetch('/data/pot-interes-ambiental.geojson?v=2')
     if (!resp.ok) return null
     cachePot = (await resp.json()) as PotGeoJSON
     return cachePot
@@ -48,7 +48,7 @@ export async function cargarPot(): Promise<PotGeoJSON | null> {
 export async function cargarSitiosMinerosPot(): Promise<SitiosMinerosPot | null> {
   if (cacheSitios) return cacheSitios
   try {
-    const resp = await fetch('/data/pot-extraccion-minera.geojson?v=1')
+    const resp = await fetch('/data/pot-extraccion-minera.geojson?v=2')
     if (!resp.ok) return null
     cacheSitios = (await resp.json()) as SitiosMinerosPot
     return cacheSitios

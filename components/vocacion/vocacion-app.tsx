@@ -117,7 +117,7 @@ export function VocacionApp() {
   const [cargando, setCargando] = useState(true)
   useEffect(() => {
     Promise.all([
-      fetch('/data/zonificacion-popayan.geojson?v=1')
+      fetch('/data/zonificacion-popayan.geojson?v=2')
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => { if (d) setZon(d.features) })
         .catch(() => {}),

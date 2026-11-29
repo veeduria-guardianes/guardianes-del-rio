@@ -138,7 +138,7 @@ export default function MapaFicha({ codigo, nombre, hectareas, estado, center, a
   useEffect(() => {
     if (idsDeSuelo.size === 0) return
     let vivo = true
-    fetch('/data/vocacion-zona-solicitudes.geojson?v=2')
+    fetch('/data/vocacion-zona-solicitudes.geojson?v=3')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!vivo || !d) return

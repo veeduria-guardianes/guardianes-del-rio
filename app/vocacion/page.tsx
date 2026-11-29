@@ -70,6 +70,10 @@ export default function VocacionPage() {
                 El azul de la red hídrica recuerda el vínculo: lo que pase en cada vocación termina
                 en el agua que bebe Popayán.
               </li>
+              <li>
+                El casco urbano <strong>no lleva vocación pintada</strong>: dentro de su perímetro se
+                ve la ciudad.
+              </li>
             </ul>
           </div>
         </section>

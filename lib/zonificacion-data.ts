@@ -83,7 +83,7 @@ let cache: ZonificacionGeoJSON | null = null
 export async function cargarZonificacion(): Promise<ZonificacionGeoJSON | null> {
   if (cache) return cache
   try {
-    const resp = await fetch('/data/zonificacion.geojson?v=2')
+    const resp = await fetch('/data/zonificacion.geojson?v=3')
     if (!resp.ok) return null
     cache = (await resp.json()) as ZonificacionGeoJSON
     return cache
@@ -100,7 +100,7 @@ let cachePopayan: ZonificacionGeoJSON | null = null
 export async function cargarZonificacionPopayan(): Promise<ZonificacionGeoJSON | null> {
   if (cachePopayan) return cachePopayan
   try {
-    const resp = await fetch('/data/zonificacion-popayan.geojson?v=1')
+    const resp = await fetch('/data/zonificacion-popayan.geojson?v=2')
     if (!resp.ok) return null
     cachePopayan = (await resp.json()) as ZonificacionGeoJSON
     return cachePopayan

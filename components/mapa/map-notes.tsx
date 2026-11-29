@@ -4,7 +4,7 @@ const notes = [
   {
     icon: BookOpenText,
     title: 'Cómo leer el mapa',
-    text: 'Cada pin es una solicitud minera; las zonas verdes punteadas son áreas de interés hídrico reconocidas por el Acueducto de Popayán. Si un pin cae dentro de una zona verde, esa fuente de agua queda en riesgo.',
+    text: 'Cada pin es una solicitud minera; las zonas verdes punteadas son áreas de interés hídrico reconocidas por el Acueducto de Popayán. Si un pin cae dentro de una zona verde, esa fuente de agua queda en riesgo. Dentro del perímetro urbano no se pinta ninguna capa de relleno: ahí se ve la ciudad.',
   },
   {
     icon: Database,
