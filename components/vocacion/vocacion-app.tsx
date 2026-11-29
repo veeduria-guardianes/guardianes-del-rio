@@ -69,7 +69,7 @@ const GRUPOS: GrupoVocacion[] = [
     contexto:
       'En el oriente de Popayán viven resguardos como Poblazón y Polindara. Cualquier proyecto sobre estos suelos pasa por la consulta previa.',
     recomienda:
-      'Usos definidos por cada comunidad según sus planes de vida y la ley de resguardos.',
+      'Usos definidos por cada comunidad según sus planes de vida y la ley de resguardos. La capa es informativa: no implica vocería ni representación de sus autoridades.',
   },
   {
     id: 'agropecuaria',
