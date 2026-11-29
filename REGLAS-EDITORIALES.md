@@ -94,7 +94,18 @@ tumbar por detalles técnicos, sin debilitar la exigencia política por el agua.
 - Cifras, fechas y pedidos coinciden entre la web, los PDFs descargables y los
   escritos radicados; cuando los cortes difieren, se explica. Antes de publicar
   se revisa la correspondencia (p. ej. el 53 % de LBJ-11441 en `/pacto`,
-  `/exigimos`, `/datos` y el manifiesto).
+  `/exigimos` y `/datos`).
+
+## 11. Piezas solo cuando existan
+
+- **Nada entra a la web antes de que la pieza sea real**: ni PDFs, ni
+  contadores, ni campañas «en preparación». Publicar algo que aún no ocurre es
+  presentar como hecho lo que no lo es.
+- El manifiesto por el agua y la plantilla del derecho de petición se
+  **retiraron de la web el 29-nov-2026** por esa regla. Cuando la campaña
+  arranque, vuelven: los PDFs se regeneran con
+  `documentos-proyecto/herramientas/generar_pdfs_campana.py` y el contador vive
+  en `lib/datos-campana.ts` (hoy en 0).
 
 ## Estilo de voz (reglas ya acordadas)
 
