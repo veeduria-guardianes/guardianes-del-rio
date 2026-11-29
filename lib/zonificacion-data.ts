@@ -22,7 +22,7 @@ export type FamiliaZonificacion = {
 const DESCRIPCION: Record<FamiliaVocacion, string> = {
   agua: 'Páramos, subpáramos y humedales',
   proteccion: 'Bosques, parques y áreas protegidas',
-  recuperacion: 'Suelos degradados que el IGAC manda a recuperar',
+  recuperacion: 'Suelos degradados que el IGAC recomienda recuperar',
   colectivos: 'Resguardos indígenas',
   agropecuaria: 'Cultivos, ganadería y sistemas agroforestales',
 }

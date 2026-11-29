@@ -54,9 +54,9 @@ const GRUPOS: GrupoVocacion[] = [
     nombre: 'Recuperación',
     clases: ['CRE'],
     queEs:
-      'Suelos ya degradados que el IGAC manda a RECUPERAR: la prioridad legal es devolverles su cobertura y su función ecológica.',
+      'Suelos ya degradados: el IGAC recomienda devolverles su cobertura y su función ecológica.',
     contexto:
-      'Un suelo en recuperación no es tierra libre para intervenir: es tierra con una orden implícita de sanarse primero.',
+      'Un suelo en recuperación no es tierra libre para intervenir: para el IGAC es tierra que conviene sanar antes de cualquier uso productivo.',
     recomienda:
       'Restauración con especies nativas y obras de estabilización antes de cualquier uso productivo.',
   },
