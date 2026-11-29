@@ -154,6 +154,12 @@ export const fichasTerritorio: FichaTerritorio[] = [
         descripcion:
           'Catálogo de la subcuenca como área de especial interés hídrico y zona de recarga del acueducto. Disponible para consulta con la veeduría.',
       },
+      {
+        titulo: 'Manifiesto por el agua de Popayán (PDF)',
+        descripcion:
+          'El pronunciamiento comunitario que exige protección efectiva de las zonas de recarga.',
+        url: '/documentos/manifiesto-por-el-agua.pdf',
+      },
     ],
     center: [2.442, -76.482],
   },
@@ -226,6 +232,12 @@ export const fichasTerritorio: FichaTerritorio[] = [
         descripcion:
           'Inventario de títulos y solicitudes mineras del municipio con su ubicación por corregimiento. Documento de trabajo de la veeduría, disponible para consulta.',
       },
+      {
+        titulo: 'Manifiesto por el agua de Popayán (PDF)',
+        descripcion:
+          'El pronunciamiento de las comunidades: «El agua que bebemos nace en las subcuencas… sobre esas mismas cuencas hay hoy solicitudes mineras ya viabilizadas».',
+        url: '/documentos/manifiesto-por-el-agua.pdf',
+      },
     ],
     center: [2.455, -76.551],
   },
@@ -289,7 +301,14 @@ export const fichasTerritorio: FichaTerritorio[] = [
     protege:
       'El agua de consumo directo de 420 familias de la vereda.',
     fuente: 'Datos de referencia de la veeduría · ubicación generalizada',
-    documentos: [],
+    documentos: [
+      {
+        titulo: 'Manifiesto por el agua de Popayán (PDF)',
+        descripcion:
+          'El pronunciamiento comunitario que nombra las cuencas y exige protección efectiva del agua de las veredas.',
+        url: '/documentos/manifiesto-por-el-agua.pdf',
+      },
+    ],
     center: [2.5, -76.57],
   },
 ]
