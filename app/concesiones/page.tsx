@@ -40,6 +40,12 @@ export default function ConcesionesPage() {
         </header>
 
         <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
+          <p className="mb-6 max-w-3xl text-sm leading-relaxed text-ink-soft">
+            Las etiquetas de estado (solicitud vigente, viabilizada, título otorgado) muestran cómo
+            avanza cada trámite según el documento de la ANM o el reporte consultado: todavía no
+            son una licencia ambiental ni un permiso de explotación. Justamente porque el
+            expediente avanza y el agua está de por medio, la veeduría vigila cada uno desde ahora.
+          </p>
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {lista.map((item) => (
               <li

@@ -64,6 +64,11 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
               </span>
               <span className="font-mono text-sm text-ink-soft">Expediente {c.name}</span>
             </div>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              El estado viene del catastro minero y de los documentos consultados: indica cómo va
+              el trámite, no que exista ya una licencia ambiental ni un permiso de explotación.
+              La veeduría lo vigila desde ahora por su cercanía al agua.
+            </p>
 
             <h1 className="mt-5 text-4xl md:text-5xl">{c.titular}</h1>
             <p className="mt-2 text-ink-soft">
