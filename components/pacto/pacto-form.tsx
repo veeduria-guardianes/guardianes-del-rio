@@ -117,7 +117,8 @@ export function PactoForm() {
       <p className="mt-4 flex items-center gap-2 text-sm text-ink-soft">
         <Lock className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
         Sin cookies, sin rastreadores. El correo se guarda cifrado (SHA-256) y el
-        nombre solo se cuenta en el total público.
+        nombre solo se cuenta en el total público. Puedes pedir reserva de tu
+        identidad o retirar tu firma cuando quieras.
       </p>
     </form>
   )

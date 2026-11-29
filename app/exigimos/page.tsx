@@ -141,7 +141,7 @@ export default function ExigimosPage() {
               {[
                 { n: 1, t: 'Diligenciar la plantilla', d: 'La plantilla se descarga y se completa con los datos de quien la firma, más un párrafo con su experiencia en la vereda o el barrio.' },
                 { n: 2, t: 'Radicarla', d: 'Se imprime en dos copias y se entregan en la oficina de correspondencia de la entidad (o por su PQRS en línea). Una copia vuelve con el sello de recibido.' },
-                { n: 3, t: 'Reportar el sello', d: 'Con una foto del sello enviada al correo oficial, la veeduría suma cada petición al contador público de la campaña.' },
+                { n: 3, t: 'Reportar el sello', d: 'Con una foto del sello enviada al correo oficial, la veeduría suma cada petición al contador público de la campaña. La foto solo sirve para contar: nunca se publica ni se comparte, y quien la envía puede pedir reserva de su identidad.' },
               ].map(({ n, t, d }) => (
                 <li key={n} className="flex gap-3 rounded-xl bg-surface p-5">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-forest font-display text-lg text-surface">{n}</span>
