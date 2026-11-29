@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { BarraQueCrece, Contador, Dona } from '@/components/datos/animaciones'
+import { NotaCorte } from '@/components/site/nota-corte'
 import {
   CIFRAS_HERO,
   CONCENTRACION,
@@ -256,6 +257,13 @@ export default function DatosPage() {
               </tbody>
             </table>
           </section>
+
+          {/* Nota de corte estándar (asesoría jurídica): cada cifra lleva su
+              fuente y su corte; esta línea unifica el resto. */}
+          <NotaCorte
+            corte="el que indica cada cifra"
+            calculo="Cálculo propio de la veeduría"
+          />
 
           {/* ── Cierre ── */}
           <section aria-label="Qué hacer ahora" className="datos-cierre mt-10 flex flex-wrap gap-4">

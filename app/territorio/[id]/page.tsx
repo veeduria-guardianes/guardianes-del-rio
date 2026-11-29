@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { fichasTerritorio } from '@/lib/territorio-data'
 import { MapaFichaCliente } from '@/components/territorio/mapa-ficha-cliente'
+import { NotaCorte } from '@/components/site/nota-corte'
 
 type Params = { id: string }
 
@@ -157,6 +158,9 @@ export default async function FichaTerritorioPage({
             Ubicación generalizada por seguridad: la veeduría nunca publica puntos exactos
             de bocatomas o instalaciones. Fuente: {ficha.fuente}.
           </p>
+          <div className="mt-3">
+            <NotaCorte corte="noviembre de 2026" />
+          </div>
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link

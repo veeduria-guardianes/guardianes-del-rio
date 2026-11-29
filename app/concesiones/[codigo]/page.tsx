@@ -11,6 +11,7 @@ import { MapaFichaCliente } from '@/components/concesiones/mapa-ficha-cliente'
 import { SinPoligonoParaEvaluar, SobreQueEsta } from '@/components/concesiones/sobre-que-esta'
 import { territorioDe } from '@/lib/territorio-fichas'
 import { LoQueDicenLosCruces } from '@/components/concesiones/cruces'
+import { NotaCorte } from '@/components/site/nota-corte'
 
 type Params = { codigo: string }
 
@@ -185,6 +186,9 @@ export default async function FichaConcesionPage({ params }: { params: Promise<P
             </div>
 
             <p className="mt-4 text-sm text-ink-soft">Fuente: {c.fuente}.</p>
+            <div className="mt-2">
+              <NotaCorte corte="capa oficial de la ANM del 9 de noviembre de 2026" />
+            </div>
 
             <div className="mt-8 flex flex-wrap gap-4 border-t border-line pt-8">
               <Link
