@@ -191,7 +191,9 @@ export function CuerpoAudienciaAmbientalPopular() {
         className="rounded-2xl border-2 border-teal/30 bg-surface p-6 md:p-8"
       >
         <div className="grid gap-6 sm:grid-cols-[minmax(0,170px)_1fr]">
-          <Link
+          {/* Enlaces a un archivo, no a una página: con el enlace interno de Next el
+              navegador pedía el PDF «por adelantado» y en producción daba 404. */}
+          <a
             href={ACTA_PDF.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -205,17 +207,17 @@ export function CuerpoAudienciaAmbientalPopular() {
               alt="Primera página del acta: nuestro encabezado, el título y los primeros compromisos, con una firma reservada"
               className="h-full w-full object-cover object-top"
             />
-          </Link>
+          </a>
           <div>
             <h2 id="documento-title" className="text-2xl">
               Leer el acta completa
             </h2>
             <p className="mt-2 leading-relaxed text-ink-soft">{TEXTO.documento}</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href={ACTA_PDF.href} target="_blank" rel="noopener noreferrer" className={BOTON_PRINCIPAL}>
+              <a href={ACTA_PDF.href} target="_blank" rel="noopener noreferrer" className={BOTON_PRINCIPAL}>
                 <FileText className="size-5" aria-hidden="true" />
                 Leer el acta (PDF)
-              </Link>
+              </a>
               <a
                 href={ACTA_PDF.href}
                 download
