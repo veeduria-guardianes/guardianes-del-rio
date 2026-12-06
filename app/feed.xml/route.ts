@@ -1,17 +1,20 @@
 import { SITIO_URL } from '@/lib/sitio'
-import { noticiasFeed } from '@/lib/noticias-data'
+import { noticiasConPagina } from '@/lib/noticias-data'
 
 export const dynamic = 'force-static'
 
 export async function GET(): Promise<Response> {
   const base = SITIO_URL
   const items = [
-    ...noticiasFeed.map((n) => ({
-      title: n.titulo,
-      description: n.resumen,
-      url: `${base}/noticias/${n.slug}`,
-      date: new Date(n.fecha),
-    })),
+    // Solo las noticias con página propia y con fecha: el canal va por fecha.
+    ...noticiasConPagina
+      .filter((n) => n.publicada ?? n.fecha)
+      .map((n) => ({
+        title: n.titulo,
+        description: n.resumen ?? n.titulo,
+        url: `${base}/noticias/${n.slug}`,
+        date: new Date(n.publicada ?? n.fecha ?? ''),
+      })),
     {
       title: 'Qué tan cerca está la minería',
       description:

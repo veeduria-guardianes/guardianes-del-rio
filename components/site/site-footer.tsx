@@ -32,17 +32,13 @@ export function SiteFooter() {
             Veeduría Ambiental Guardianes y Guardianas de los Ríos Cauca, Las Piedras, Molino y Pisojé
           </p>
           <p className="mt-3 text-sm text-surface/75">Popayán, Cauca — Ley 850 de 2003</p>
-          {/* Cierre institucional (asesoría jurídica preventiva): qué es este
-              portal, qué no es, y el respeto por la autonomía de los actores. */}
+          {/* Cierre institucional (regla 9), en versión corta: qué es este portal,
+              qué no es y qué pasa con los datos. El texto completo vive en /privacidad. */}
           <p className="mt-4 max-w-sm text-xs leading-relaxed text-surface/60">
-            La información geográfica, las cifras y los análisis de este portal corresponden al
-            ejercicio de veeduría ciudadana bajo la Ley 850 de 2003, a partir de fuentes públicas
-            consultadas en las fechas indicadas: no constituyen decisiones administrativas ni
-            judiciales. La visualización de territorios indígenas o comunitarios es informativa y
-            no implica vocería ni representación de sus autoridades. Una solicitud minera en
-            trámite no equivale a una explotación autorizada ni a un permiso ambiental vigente.
-            Si nos escribes, tus datos se emplean solo para contacto y seguimiento ciudadano, y
-            puedes pedir reserva de tu identidad (
+            Portal de veeduría ciudadana (Ley 850 de 2003). Los mapas y las cifras son informativos:
+            no son decisiones oficiales, no hablan en nombre de las comunidades y una solicitud minera
+            en trámite no es un permiso para minar. Los datos de contacto se usan solo para
+            seguimiento y pueden reservarse o retirarse (
             <Link href="/privacidad" className="underline underline-offset-2 hover:text-surface">
               política de datos
             </Link>

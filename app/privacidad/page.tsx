@@ -17,13 +17,13 @@ const bloques = [
     icono: Eye,
     titulo: 'Qué se guarda',
     texto:
-      'Solo lo mínimo: el nombre, el barrio o vereda y el correo cifrado cuando una persona firma el Pacto Ciudadano por el Agua; y los reportes que se envían de manera voluntaria. Nada más.',
+      'Solo lo mínimo: el nombre, el barrio o vereda y el correo cifrado cuando una persona firma el Pacto Ciudadano por el Agua en línea; los datos que cada persona decide incluir cuando escribe al correo oficial; y los reportes que se envían de manera voluntaria. Nada más.',
   },
   {
     icono: Lock,
     titulo: 'Cómo se protege',
     texto:
-      'El correo nunca se guarda tal cual: se cifra con sal aleatoria y SHA-256 antes de salir del servidor. La veeduría no vende ni cede datos y no usa publicidad ni rastreadores — cualquier escáner de rastreadores da cero.',
+      'En el formulario en línea el correo nunca se guarda tal cual: se cifra con sal aleatoria y SHA-256 antes de salir del servidor. Lo que llega al correo oficial se usa solo para contacto y seguimiento ciudadano. La veeduría no vende ni cede datos y no usa publicidad ni rastreadores — cualquier escáner de rastreadores da cero.',
   },
   {
     icono: Trash2,

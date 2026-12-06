@@ -105,7 +105,7 @@ const QUE_ES: Record<FamiliaVocacion, { esProteccion: boolean; queEs: string }> 
   },
   recuperacion: {
     esProteccion: true,
-    queEs: 'suelos ya degradados que el IGAC manda a recuperar antes de cualquier otro uso',
+    queEs: 'suelos ya degradados que el IGAC recomienda recuperar antes de cualquier uso',
   },
   agua: {
     esProteccion: true,

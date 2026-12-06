@@ -133,5 +133,5 @@ export const DATO_ZONIFICACION = {
   haMinera: 0,
   fuente: 'IGAC, Zonificación de Tierras del Cauca, 2009',
   descargo:
-    'Estudio de vocación a escala departamental. No sustituye el POT: la exclusión minera la determinan el POT y la ley, no la zonificación.',
+    'Estudio de vocación a escala departamental. No sustituye el Plan de Ordenamiento Territorial (POT): la exclusión minera la determinan el POT y la ley, no la zonificación.',
 }

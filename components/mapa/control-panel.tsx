@@ -93,14 +93,14 @@ const layers: { id: LayerId; label: string; icon: LucideIcon; porQue: string }[]
     label: 'Zonificación IGAC — Cauca completo (2,7 MB)',
     icon: Trees,
     porQue:
-      'La vocación del suelo de Popayán ya se ve pintada siempre (tonos suaves). Esta opción añade todo el departamento: el 61% del Cauca tiene vocación de protección; 0 hectáreas de vocación minera. Escala departamental, no sustituye el POT. Dentro del perímetro urbano no se pinta la vocación: ahí se ve la ciudad.',
+      'La vocación del suelo de Popayán ya se ve pintada siempre (tonos suaves). Esta opción añade todo el departamento: el 61% del Cauca tiene vocación de protección; 0 hectáreas de vocación minera. Escala departamental, no sustituye el Plan de Ordenamiento Territorial (POT). Dentro del perímetro urbano no se pinta la vocación: ahí se ve la ciudad.',
   },
   {
     id: 'pot',
     label: 'POT — Interés ambiental (Acuerdo 006 de 2002)',
     icon: LandPlot,
     porQue:
-      'La clasificación normativa del suelo de Popayán. La vocación del IGAC orienta; el POT decide. 11 de las 17 solicitudes mineras tienen la mitad o más de su área sobre la protección del POT. Solo se descarga al encenderlo (1,6 MB).',
+      'El Plan de Ordenamiento Territorial de Popayán (POT): la clasificación normativa del suelo. La vocación del IGAC orienta; el POT decide. 11 de las 17 solicitudes mineras tienen la mitad o más de su área sobre la protección del POT. Solo se descarga al encenderlo (1,6 MB).',
   },
   {
     id: 'potMinas',
@@ -263,7 +263,8 @@ export function ControlPanel({ activeLayers, onToggle, onGoTo }: ControlPanelPro
           catastro minero haga públicos sus polígonos. Las reservas forestales, el
           límite municipal y la zonificación son capas oficiales del IGAC.
           La zonificación de tierras es un estudio de vocación a escala
-          departamental (2009): no sustituye el POT. Las capas del POT
+          departamental (2009): no sustituye el Plan de Ordenamiento Territorial (POT). Las capas
+          del POT
           (Acuerdo 006 de 2002) salen del sistema de información geográfica municipal.
         </p>
       </fieldset>

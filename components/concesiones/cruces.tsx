@@ -82,7 +82,7 @@ export function LoQueDicenLosCruces({ codigo }: { codigo: string }) {
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         La veeduría cruza el polígono oficial de esta solicitud con la vocación del suelo (IGAC, 2009) y con
-        la clasificación normativa de Popayán (POT, Acuerdo 006 de 2002). La vocación orienta; el
+        el Plan de Ordenamiento Territorial de Popayán (POT, Acuerdo 006 de 2002). La vocación orienta; el
         POT decide.
       </p>
 

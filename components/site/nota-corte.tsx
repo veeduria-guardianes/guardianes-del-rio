@@ -8,14 +8,17 @@
 export function NotaCorte({
   corte,
   calculo = 'Cálculo propio de la veeduría, noviembre de 2026',
+  cierre = 'Las hectáreas, porcentajes y distancias son cifras aproximadas y redondeadas.',
 }: {
   corte: string
   calculo?: string
+  /** La última frase. Solo se cambia cuando el bloque no mide hectáreas, porcentajes
+   *  ni distancias (p. ej. un recuento exacto), para no prometer redondeos que no hubo. */
+  cierre?: string
 }) {
   return (
     <p className="text-xs leading-relaxed text-ink-soft">
-      Corte de datos: {corte} · {calculo} · Las hectáreas, porcentajes y distancias son
-      cifras aproximadas y redondeadas.
+      Corte de datos: {corte} · {calculo} · {cierre}
     </p>
   )
 }

@@ -169,9 +169,14 @@ export function SignupForm() {
 
       <p className="mt-4 flex items-center gap-2 text-sm text-ink-soft">
         <Lock className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-        La veeduría usa estos datos solo para contactar a quien se registra. Nunca los comparte.
-        Puedes pedir reserva de tu identidad o retirarlos cuando quieras — cómo se manejan, en
-        la <a href="/privacidad" className="font-semibold text-teal underline-offset-2 hover:underline">política de datos</a>.
+        {/* Texto y enlace en un solo bloque: como hijos sueltos de un «flex», el enlace se
+            partía en tres renglones al lado del texto. */}
+        <span>
+          La veeduría usa estos datos solo para contactar a quien se registra. Nunca los
+          comparte. Se puede pedir reserva de identidad o retirar los datos en cualquier
+          momento; cómo se manejan, en la{' '}
+          <a href="/privacidad" className="font-semibold text-teal underline-offset-2 hover:underline">política de datos</a>.
+        </span>
       </p>
     </form>
   )

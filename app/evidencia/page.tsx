@@ -1,3 +1,4 @@
+import { ACTA_PDF, TOTAL_COMPROMISOS } from '@/lib/noticias/audiencia-ambiental-popular'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
@@ -28,7 +29,7 @@ const ejes = [
     icon: MapIcon,
     titulo: 'Incompatibilidad con el ordenamiento territorial',
     texto:
-      'El POT de Popayán (Acuerdo 006 de 2002) clasifica suelos de protección y conservación sobre los que recaen varias solicitudes. La ANM no puede ignorar las determinantes ambientales de superior jerarquía (art. 10, Ley 388 de 1997) ni las zonas excluibles y restringidas de los artículos 34 y 35 del Código de Minas.',
+      'El Plan de Ordenamiento Territorial de Popayán (POT, Acuerdo 006 de 2002) clasifica suelos de protección y conservación sobre los que recaen varias solicitudes. La ANM no puede ignorar las determinantes ambientales de superior jerarquía (art. 10, Ley 388 de 1997) ni las zonas excluibles y restringidas de los artículos 34 y 35 del Código de Minas.',
     detalle:
       'Caso probado: LBJ-11441, sobre predios adquiridos por el municipio para protección hídrica, con 53% de traslape.',
   },
@@ -80,6 +81,14 @@ const descargables: Descargable[] = [
   // (El concepto jurídico de la veeduría no se publica: es documento de
   // trabajo interno — regla 11 de REGLAS-EDITORIALES.md.)
   // ── documentos oficiales verificados ──
+  {
+    icon: FileText,
+    titulo: 'Acta de la Audiencia Ambiental Popular (27-nov-2026)',
+    texto: `Los ${TOTAL_COMPROMISOS} compromisos que el acta dirige a la Alcaldía, la CRC, el Concejo Municipal, el Ministerio Público y el Acueducto para defender el agua de Popayán. Copia con las firmas reservadas y la transcripción completa al final.`,
+    href: ACTA_PDF.href,
+    cta: 'Descargar PDF',
+    tamano: ACTA_PDF.tamano,
+  },
   {
     icon: Gavel,
     titulo: 'Resolución ANM 1242 de 2026',

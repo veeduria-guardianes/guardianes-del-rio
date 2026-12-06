@@ -1,0 +1,90 @@
+{
+  "slug": "audiencia-ambiental-popular-popayan",
+  "fecha": "2026-11-27",
+  "publicada": "2026-12-06",
+  "documento": "Acta de la Audiencia Ambiental Popular – Popayán, 27 de noviembre de 2026",
+  "tituloImpreso": "AUDIENCIA AMBIENTAL POPULAR – POPAYÁN - 27 de noviembre 2026",
+  "apartados": [
+    {
+      "id": "alcaldia",
+      "destinatarioImpreso": "A la Alcaldía Municipal",
+      "puntos": [
+        "Garantizar la participación real de las comunidades, bajo el marco normativo, en las decisiones que puedan afectar a los territorios, especialmente a los corregimientos de la parte alta de Popayán, donde nacen los principales afluentes hídricos que abastecen el municipio.",
+        "Priorizar y agilizar la adquisición de predios para la conservación del recurso hídrico en las áreas de influencia de las Cuencas y Subcuencas Cauca, Pisoje, Molino y Las Piedras, el aislamiento, la restauración y conservación de los ecosistemas de páramo, sub páramos, bosques, nacimientos con acuerdos con las comunidades.",
+        "Realizar la solicitud de declaración de una Reserva de Recursos Naturales de Carácter Temporal con fundamento en el artículo 47 del Decreto Ley 2811 de 1974 y el Decreto 044 de 2024.",
+        "Implementar incentivos comunitarios de reconocimiento a las comunidades para el fortalecimiento de la conservación ambiental, bajo el marco del Plan de Desarrollo Municipal y las asignaciones presupuestales.",
+        "Generar una ruta de participación con la Veeduría para conocer y obtener la información sobre los avances de la actualización del POT de Popayán, así como la socialización de las iniciativas de protección ambiental que vienen implementando las organizaciones de manera autónoma, teniendo en cuenta prioritariamente el principio de prevención y precaución ambiental.",
+        "Dar cumplimiento a la Directiva 004 de 2020 de la Procuraduría General de la Nación sobre la protección del suelo rural de producción agropecuaria y de conservación"
+      ]
+    },
+    {
+      "id": "crc",
+      "destinatarioImpreso": "A la Corporación Autónoma Regional del Cauca – CRC",
+      "puntos": [
+        "Actualizar los POMCH (Plan de Ordenación y Manejo de la Cuenca Hidrográfica) con información hidrológica propia y con balances hídricos que incluyan el caudal ecológico y el escenario climático.",
+        "Declarar a las cuencas Pisojé, Molino, las Piedras y Cauca como áreas de importancia estratégica ambiental y asegurar su incorporación como determinantes del POT de Popayán, teniendo en cuenta todos los determinantes ambientales y la red hídrica que se contempla en el PDS (Planes de Desarrollo Sontenible) de las ZRC como mecanismos de protección del territorio, para salvaguardar la vida desde el páramo.",
+        "Dar cumplimiento a la Directiva 004 de 2020 de la Procuraduría General de la Nación sobre la protección del suelo rural de producción agropecuaria y de conservación",
+        "Verificación, monitoreo y seguimiento estricto y permanente a las licencias ambientales y títulos mineros ya otorgados en el municipio de Popayán, teniendo en cuenta un enfoque en salud humana comunitaria y de protección al medio ambiente."
+      ]
+    },
+    {
+      "id": "concejo",
+      "destinatarioImpreso": "Al Concejo Municipal",
+      "puntos": [
+        "Convocar e impulsar mesas técnicas con la comisión ambiental y las que considere para dar a conocer las denuncias y exigencias de la veeduría y las comunidades, así como debatir asuntos ambientales de conservación y protección ambiental.",
+        "Convocar una sesión del Concejo Municipal para dar a conocer los desarrollos y compromisos de la presente audiencia con la corporación en pleno.",
+        "Realizar una observancia permanente y convocar a los espacios necesarios para hacerle seguimiento a los compromisos adquiridos."
+      ]
+    },
+    {
+      "id": "ministerio-publico",
+      "destinatarioImpreso": "Al Ministerio Público (Defensoría del Pueblo – Procuraduría General de la Nación – Personería Municipal)",
+      "puntos": [
+        "Brindar el acompañamiento y seguimiento a los compromisos suscritos por las instituciones en la presente audiencia",
+        "Iniciar las actuaciones correspondientes en el marco de sus competencias por el actuar de instituciones como la Agencia Nacional Minera con las comunidades"
+      ]
+    },
+    {
+      "id": "acueducto",
+      "destinatarioImpreso": "Al Acueducto y Alcantarillado de la Ciudad de Popayán",
+      "puntos": [
+        "Garantizar inversión social y ambiental en las zonas de protección para fortalecer la conservación de los ecosistemas, compensando el esfuerzo de las comunidades",
+        "Apoyar a las comunidades de todo el municipio mediante el análisis y monitoreo de la calidad del agua de todos los acueductos y redes de distribución de agua."
+      ]
+    }
+  ],
+  "cierre": {
+    "introduccion": "Finalmente, la Alcaldía de Popayán, la CRC, el Concejo Municipal, la Gobernación del Cauca, el Ministerio Público, el Acueducto y la presente Veeduría Guardianes del río Cauca, Piedras, Molino y Pisojé, que somos todos los seres humanos que estamos presentes, nos comprometemos a:",
+    "compromiso": "Instalar mesas técnicas amplias de trabajo en torno a la pertinencia territorial, las acciones reales de cuidado, la Política Pública del campesinado para el municipio de Popayán y el escenario jurídico en torno al derecho del agua y el territorio. Estas mesas técnicas de trabajo garantizan un seguimiento real a estos compromisos de la actual Audiencia Popular y Ambiental, y debe por tanto movilizar e impulsar una ruta de trabajo para defender las aguas y propender acciones puntuales de defensa de la vida, que diga con la verdadera firmeza, que es la nuestra, la de los pueblos, organizaciones, comunidades y ciudadanos de a pie que defendiendo la vida cotidianamente, decimos \"NO A LA MINERÍA\"."
+  },
+  "firmas": {
+    "pagina2": [
+      [
+        { "rotulo": "Alcalde Municipal Popayán", "firma": "reservada" },
+        { "rotulo": "Gobernación del Cauca", "firma": "sin firma" }
+      ],
+      [
+        { "rotulo": "Corporación Autónoma Regional del Cauca CRC", "firma": "reservada" },
+        { "rotulo": "Secretaría DAFE", "firma": "reservada" }
+      ]
+    ],
+    "pagina3": [
+      [
+        { "rotulo": "Concejal Luis Inchima", "firma": "reservada" },
+        { "rotulo": "Concejal Andrés Duque", "firma": "reservada" },
+        { "rotulo": "Concejal Silvia León", "firma": "reservada" }
+      ],
+      [
+        { "rotulo": "Ministerio Público/Procuraduría", "firma": "reservada" },
+        { "rotulo": "Acueducto y Alcantarillado Popayán", "firma": "reservada", "nombresManuscritos": true },
+        { "rotulo": "Ministerio Público/Personería", "firma": "reservada", "anotacion": "Vicepresidenta, Veeduría Guardianes Río Cauca" }
+      ],
+      [
+        { "rotulo": "Ministerio Público/Defensoría", "firma": "reservada", "nombresManuscritos": true },
+        { "rotulo": "Veeduría Guardianes Del Río Cauca", "firma": "reservada", "nombresManuscritos": true }
+      ]
+    ]
+  },
+  "notaManuscrita": "En el siguiente Concejo los compromisos serán impulsados por los concejales asistentes, ya que la corporación en pleno no participó.",
+  "notaManuscritaAclaracion": "La palabra «siguiente» aparece abreviada en el original."
+}

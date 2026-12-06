@@ -196,7 +196,7 @@ export const MIRADAS = {
     detalle: '6.883 de las 14.451 hectáreas.',
   },
   pot: {
-    titulo: 'Según la clasificación del municipio',
+    titulo: 'Según el Plan de Ordenamiento Territorial (POT)',
     fuente: 'POT de Popayán, Acuerdo 006 de 2002',
     porcentaje: Math.round((100 * CON_MITAD_O_MAS_POT) / SOLICITUDES_CON_CRUCE),
     centro: `${CON_MITAD_O_MAS_POT} de ${SOLICITUDES_CON_CRUCE}`,

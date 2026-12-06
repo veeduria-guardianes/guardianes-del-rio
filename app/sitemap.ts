@@ -1,6 +1,7 @@
 import { SITIO_URL } from '@/lib/sitio'
 import type { MetadataRoute } from 'next'
 import { concessions } from '@/lib/mapa-data'
+import { rutasDeNoticias } from '@/lib/noticias-data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITIO_URL
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/evidencia`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/quienes-somos`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/sumate`, changeFrequency: 'yearly', priority: 0.7 },
+    ...rutasDeNoticias,
   ]
   for (const c of concessions) {
     rutas.push({

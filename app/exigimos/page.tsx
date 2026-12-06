@@ -18,7 +18,7 @@ const niveles = [
     icon: FileCheck2,
     nivel: 'Nivel 1 · Lo que los datos ya prueban',
     exigencia:
-      'La veeduría exige que la ANM y la CRC verifiquen, polígono por polígono, cada solicitud antes de seguir viabilizando — empezando por las once con la mitad o más de su área sobre suelo de protección del POT.',
+      'La veeduría exige que la ANM y la CRC verifiquen, polígono por polígono, cada solicitud antes de seguir viabilizando — empezando por las once con la mitad o más de su área sobre suelo de protección del Plan de Ordenamiento Territorial (POT).',
     fundamento:
       'El cruce de la veeduría entre la capa oficial de la ANM (corte 9 de noviembre de 2026) y el POT (Acuerdo 006 de 2002) deja 11 de 17 solicitudes con el 50 % o más de su área en suelo de protección. El 48 % de las 14.451 hectáreas solicitadas (6.883 ha) cae sobre vocación de protección del IGAC (2009), y LBJ-11441 se traslapa en un 53 % con predios que el municipio adquirió para proteger el agua (Acta 001 del 25 de marzo de 2025). Verificar es posible: todo el material es público.',
     tone: 'bg-ember text-surface',
@@ -47,7 +47,7 @@ const niveles = [
     exigencia:
       'La veeduría propone una Mesa de Coordinación Interinstitucional vinculante (ANM, CRC, Alcaldía y Gobernación) con participación ciudadana efectiva, y que cada decisión sobre las cuencas se publique con su expediente antes de tomarse.',
     fundamento:
-      'El Acuerdo de Escazú (Ley 2273 de 2022) garantiza el acceso a la información y la participación en asuntos ambientales antes de que se tomen las decisiones. La comunidad ya demostró que quiere decidir con datos: 444 comentarios ciudadanos entraron al proceso de participación minera de la ANM solo entre el 7 y el 14 de septiembre de 2026.',
+      'El Acuerdo de Escazú (Ley 2273 de 2022) garantiza el acceso a la información y la participación en asuntos ambientales antes de que se tomen las decisiones. La comunidad ya demostró que quiere decidir con datos: 444 comentarios ciudadanos entraron al proceso de participación minera de la ANM solo entre el 7 y el 14 de septiembre de 2026. Y el 27 de noviembre de 2026, el acta de la Audiencia Ambiental Popular de Popayán dejó por escrito un compromiso común de todas las partes: instalar mesas técnicas amplias de trabajo con seguimiento real a lo acordado.',
     tone: 'bg-forest text-surface',
   },
 ]

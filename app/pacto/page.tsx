@@ -4,13 +4,14 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { WhatsAppButton } from '@/components/site/whatsapp-button'
 import { PactoForm } from '@/components/pacto/pacto-form'
+import { FirmaPorCorreo } from '@/components/pacto/firma-por-correo'
 import { cifrasVeeduria } from '@/lib/mapa-data'
 import { contarFirmas, pactoConfigurado } from '@/lib/backend-pacto'
 
 export const metadata: Metadata = {
   title: 'Pacto Ciudadano por el Agua · Guardianes y Guardianas del Río',
   description:
-    'El agua de Popayán está en la mira. El Pacto Ciudadano por el Agua reúne firmas para exigir que se respete la ley sobre el Pisojé y el Molino. Firmar tarda menos de un minuto.',
+    'El agua de Popayán está en la mira. El Pacto Ciudadano por el Agua reúne firmas para exigir que se respete la ley sobre el Pisojé y el Molino.',
   openGraph: {
     title: 'Pacto Ciudadano por el Agua · Guardianes y Guardianas del Río',
     description:
@@ -24,7 +25,10 @@ export const metadata: Metadata = {
 export const revalidate = 60
 
 export default async function PactoPage() {
-  const firmas = pactoConfigurado() ? await contarFirmas() : null
+  // Mientras la base de datos del Pacto no esté conectada, no se muestra un
+  // formulario que no guardaría la firma: se ofrece el camino por correo.
+  const registroActivo = pactoConfigurado()
+  const firmas = registroActivo ? await contarFirmas() : null
 
   return (
     <>
@@ -64,7 +68,7 @@ export default async function PactoPage() {
         </header>
 
         <div className="mx-auto mt-10 w-full max-w-[900px] px-6 md:px-10">
-          <PactoForm />
+          {registroActivo ? <PactoForm /> : <FirmaPorCorreo />}
 
           <section className="mt-10 rounded-2xl bg-mist p-6 md:p-8">
             <h2 className="text-xl">Lo que pide el Pacto</h2>
@@ -72,8 +76,8 @@ export default async function PactoPage() {
               Que la ANM y la CRC verifiquen, polígono por polígono, la
               compatibilidad de las solicitudes mineras con el ordenamiento
               territorial y las zonas que protegen el agua —antes de seguir
-              tramitándolas—, y que se evalúen los impactos acumulativos de las{' '}
-              los {cifrasVeeduria.titulosVigentes} títulos vigentes y las{' '}
+              tramitándolas—, y que se evalúen los impactos acumulativos de los{' '}
+              {cifrasVeeduria.titulosVigentes} títulos vigentes y las{' '}
               {cifrasVeeduria.solicitudesTramite} solicitudes en trámite como un
               solo conjunto, no una por una.
             </p>

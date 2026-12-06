@@ -502,7 +502,8 @@ export default function MapaFicha({ codigo, nombre, hectareas, estado, center, a
       {/* de dónde sale cada capa */}
       <p className="mt-3 text-xs leading-relaxed text-ink-soft">
         Polígono: Agencia Nacional de Minería, corte del 9 de noviembre de 2026. Suelo: IGAC, Zonificación de Tierras del
-        Cauca (2009); es un estudio a escala departamental y no reemplaza al POT. Cauces: OpenStreetMap. Cuenca:
+        Cauca (2009); es un estudio a escala departamental y no reemplaza al Plan de Ordenamiento Territorial (POT).
+        Cauces: OpenStreetMap. Cuenca:
         delimitación de la veeduría a partir de un modelo de elevación (no es la oficial de Corpocauca). Subzona
         hidrográfica: IDEAM. Veredas, Reserva Forestal, límite municipal y casco urbano: capas oficiales.
       </p>

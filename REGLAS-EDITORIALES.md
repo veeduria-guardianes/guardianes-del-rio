@@ -31,6 +31,8 @@ tumbar por detalles técnicos, sin debilitar la exigencia política por el agua.
   distancias aproximadas y redondeadas**.
 - Nunca se publica una cifra sin su fuente y su fecha. Unificar números y
   fechas entre bloques; si dos cortes difieren, se explica la diferencia.
+- Si el bloque solo trae recuentos exactos (no hectáreas ni porcentajes), la última
+  frase de la nota se ajusta con `cierre` para no hablar de redondeos que no hubo.
 
 ## 4. El IGAC recomienda; el POT y la ley ordenan
 
@@ -52,6 +54,12 @@ tumbar por detalles técnicos, sin debilitar la exigencia política por el agua.
 - Nunca se publican rostros ni nombres de personas en las ilustraciones, ni
   puntos exactos de bocatomas o instalaciones (ubicación generalizada por
   seguridad). Sin rostros es regla de seguridad fundada.
+- Un documento retocado para reservar firmas o datos (actas, oficios) se publica
+  solo si el retoque está **pintado dentro de la imagen**. Un recuadro blanco
+  encima solo tapa: el archivo conserva todo lo de abajo y `pdfimages` (gratis)
+  lo extrae. Antes de publicarlo, extraer sus imágenes y comprobar que las zonas
+  reservadas son blancas; el generador del acta y su prueba lo hacen solos
+  (`acta_retocos.js`).
 
 ## 6. Exigencias: solicitudes ciudadanas, no fallos
 
@@ -82,10 +90,13 @@ tumbar por detalles técnicos, sin debilitar la exigencia política por el agua.
 
 ## 9. Cierre institucional
 
-- El pie de página lleva el párrafo institucional: portal de veeduría ciudadana
-  bajo la Ley 850 de 2003, no constituye decisiones administrativas ni
-  judiciales, una solicitud en trámite no equivale a explotación autorizada,
-  visualización informativa sin vocería, datos protegidos con reserva posible.
+- El pie de página lleva el cierre institucional, con cinco ideas: portal de
+  veeduría ciudadana bajo la Ley 850 de 2003, no son decisiones oficiales, una
+  solicitud en trámite no es un permiso para minar, los mapas no hablan en
+  nombre de las comunidades, y los datos de contacto se pueden reservar o
+  retirar. **En versión corta** (tres frases, decisión del comité del 2-dic-2026:
+  ningún sitio lleva un párrafo largo al pie); el texto completo vive en
+  `/privacidad`.
 - Las piezas imprimibles (láminas, PDFs) llevan una versión compacta del mismo
   párrafo.
 
@@ -113,11 +124,40 @@ tumbar por detalles técnicos, sin debilitar la exigencia política por el agua.
 - El manifiesto por el agua **sí está publicado** (pieza viva del Pacto, con
   dominio propio desde el 28-nov-2026).
 
+## 12. El agua se recolecta en la parte alta; los ríos no nacen allí
+
+- En la parte alta de Popayán **no nacen los ríos** que abastecen a la ciudad:
+  allí se **recolecta el agua** para Popayán y para los acueductos comunitarios.
+  El río Cauca no nace en la parte alta ni dentro del municipio.
+- Corrección del usuario (5-dic-2026). Pendiente de aplicar en las páginas que
+  todavía dicen «donde nacen los ríos» (`/vocacion`) y en frases como «el agua de
+  Popayán nace donde piden minar» (portada, galería, `/cerca`).
+
 ## Estilo de voz (reglas ya acordadas)
 
-- Todo el texto público habla de «la veeduría» en **tercera persona**; botones
+- Las páginas del portal hablan de «la veeduría» en **tercera persona**; botones
   en infinitivo; títulos sin «¿?»; sin jerga ni restos de lenguaje interno.
+- **Las noticias las cuenta la propia veeduría** (5-dic-2026): en **primera
+  persona plural** («convocamos», «publicamos», «nuestras exigencias») y con
+  **lenguaje formal**, sin frases coloquiales. El acta y los documentos citados
+  se transcriben tal cual, sin adaptarlos a esa voz.
+- **La voz no se mezcla** (corrección del 5-dic-2026): dentro de una misma noticia la
+  veeduría nunca se nombra a sí misma en tercera persona. No vale «celebramos… y la
+  veeduría firmó»; se escribe «celebramos… y firmamos». En tercera persona aparecen
+  solo las demás personas e instituciones.
 - El canal de WhatsApp **solo difunde**: escribir o reportar va al correo.
+- **Las noticias se escriben para cualquier persona de a pie** (2-dic-2026):
+  se cuenta qué pasó como un relato —quiénes estaban, qué dijeron, cómo
+  terminó—, cada sigla se escribe la primera vez con su **nombre completo**
+  (Plan de Ordenamiento Territorial (POT), Corporación Autónoma Regional del
+  Cauca (CRC), Ministerio Público, Agencia Nacional de Minería (ANM)), los
+  compromisos se dicen en palabras sencillas; el texto exacto del acta se
+  publica en su PDF y no se repite en la página (decisión del 5-dic-2026). Se
+  busca enganchar con hechos, no con adjetivos.
+- **Las noticias no se atribuyen a medios** (2-dic-2026): nada de «según los
+  medios», «informaciones de medios» ni «esta nota se basa en…». Lo que pasó en
+  una actividad de la veeduría se cuenta como relato propio; el acta se cita
+  como documento.
 
 ---
 Aplicados el 28-nov-2026 en los commits `7c62b9c` (PDFs con dominio propio),
@@ -125,7 +165,11 @@ Aplicados el 28-nov-2026 en los commits `7c62b9c` (PDFs con dominio propio),
 (reserva de identidad), `3332d49` (cierre institucional) y `e49994c` (nota de
 corte). El 29-nov-2026: retiro del concepto jurídico y de la plantilla del
 derecho de petición, restauración del manifiesto y propuesta de `/exigimos`
-actualizada a cuatro niveles con los últimos resultados. Pendiente de
+actualizada a cuatro niveles con los últimos resultados. El 5-dic-2026: las
+noticias pasan a narrarse desde la veeduría, en primera persona plural y con
+lenguaje formal, y cada sigla se escribe con su nombre completo. Ese mismo día el
+usuario afinó la nota: sin mezclar personas, sin el acta repetida en la página (se
+lee en el PDF) y con la precisión de la regla 12. Pendiente de
 decisión del comité: descripción del manifiesto en las fichas de territorio,
 cédula opcional en el manifiesto impreso, nombre corto/largo unificado en
 piezas, totales = filtros de la galería.
